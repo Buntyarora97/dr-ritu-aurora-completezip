@@ -99,9 +99,9 @@ try {
 <section class="section soft">
   <div class="container">
     <div class="center" style="margin-bottom:48px">
-      <span class="eyebrow">Core Treatments</span>
+      <span class="eyebrow"><?= $treatments ? 'Core Treatments' : 'Explore Eye Care' ?></span>
       <h2 class="section-title"><?= e($treatmentHeading) ?></h2>
-      <p class="section-sub">Every eye is different. Every treatment plan begins with careful measurement and an unhurried consultation.</p>
+      <p class="section-sub"><?= $treatments ? 'Every eye is different. Every treatment plan begins with careful measurement and an unhurried consultation.' : 'Start with your questions. The right next step depends on an individual clinical assessment.' ?></p>
     </div>
     <div class="grid-3">
       <?php foreach ($treatments as $i => $t): ?>
@@ -114,8 +114,9 @@ try {
         <span class="link">Learn more →</span>
       </a>
       <?php endforeach; ?>
-      <?php if (!$treatments): ?><div class="card"><h3>Treatment information is under clinical review</h3><p>Approved service details will be published after review by the clinic.</p></div><?php endif; ?>
+      <?php if (!$treatments) { require dirname(__DIR__) . '/app/views/treatment-topic-cards.php'; } ?>
     </div>
+    <?php if (!$treatments): ?><p class="treatment-review-note">These are general information topics, not a list of confirmed procedures. The clinic can confirm current services; treatment suitability requires a clinical assessment.</p><?php endif; ?>
     <div class="center" style="margin-top:36px"><a class="btn btn-outline" href="<?= APP_URL ?>/treatments">View All Treatments</a></div>
   </div>
 </section>

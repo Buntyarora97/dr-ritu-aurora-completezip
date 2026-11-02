@@ -28,5 +28,12 @@ $hasPublished = false;
   </div>
 </section>
 <?php endforeach; ?>
-<?php if (!$hasPublished): ?><section class="section"><div class="container"><div class="card"><h2>Treatment information is under clinical review</h2><p>Service details will appear after the clinic completes clinical review and confirms availability.</p></div></div></section><?php endif; ?>
+<?php if (!$hasPublished): ?>
+<section class="section">
+  <div class="container">
+    <div class="grid-3"><?php require dirname(__DIR__) . '/app/views/treatment-topic-cards.php'; ?></div>
+    <p class="treatment-review-note">These are general information topics, not a list of confirmed procedures. The clinic can confirm current services; treatment suitability requires a clinical assessment.</p>
+  </div>
+</section>
+<?php endif; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

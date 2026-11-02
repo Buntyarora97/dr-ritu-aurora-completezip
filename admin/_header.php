@@ -17,7 +17,7 @@ $cur = basename($_SERVER['PHP_SELF']);
 <div class="admin-shell">
 <aside class="sidebar">
   <div class="brand">
-    <img class="admin-brand-logo" src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre">
+    <img class="admin-brand-logo" src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Vision Plus Eye Centre" width="900" height="900">
     <span><strong>Dr. Ritu Aurora</strong><span>Website Admin</span></span>
   </div>
   <nav>

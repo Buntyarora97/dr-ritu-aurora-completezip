@@ -40,7 +40,7 @@ $brandTokens = [
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
 <meta property="og:type" content="website">
-<meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/vision-plus-logo.webp">
+<meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/dr-ritu-aurora-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/assets/favicon.svg">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
@@ -96,7 +96,7 @@ echo jsonld([
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="<?= APP_URL ?>/" aria-label="Dr. Ritu Aurora at Vision Plus Eye Centre">
-      <img class="brand-logo" src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre — See Better, Feel Better">
+      <img class="brand-logo" src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900">
       <span class="brand-text">
         <strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong>
         <span>Ophthalmologist &amp; Eye Surgeon · Noida</span>

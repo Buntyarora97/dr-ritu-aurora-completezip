@@ -13,7 +13,7 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
     <div class="footer-grid">
       <div>
         <a class="footer-brand" href="<?= APP_URL ?>/" aria-label="Vision Plus Eye Centre home">
-          <img src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre — See Better, Feel Better" loading="lazy">
+          <img src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900" loading="lazy">
         </a>
         <h4><?= e(get_doctor()['full_name'] ?? 'Dr. Ritu Aurora') ?></h4>
         <p style="font-size:.92rem;margin-bottom:14px"><?= e(get_doctor()['designation'] ?? 'Medical Director | Cataract & Refractive Consultant') ?><br>Vision Plus Eye Centre, Noida</p>
