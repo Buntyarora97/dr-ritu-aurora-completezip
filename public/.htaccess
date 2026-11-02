@@ -6,8 +6,27 @@ DirectoryIndex index.php
   Require all denied
 </FilesMatch>
 
-# Pretty URLs (optional — ?slug= links work everywhere)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Public clean URLs and content slugs.
 RewriteEngine On
+RewriteRule ^about-dr-ritu-aurora/?$ about-dr-ritu-aurora.php [L,QSA]
+RewriteRule ^qualifications/?$ education.php [L,QSA]
+RewriteRule ^professional-experience/?$ education.php [L,QSA]
+RewriteRule ^treatments/?$ treatments.php [L,QSA]
+RewriteRule ^eye-conditions/?$ conditions.php [L,QSA]
+RewriteRule ^diagnostics/?$ diagnostic-tests.php [L,QSA]
+RewriteRule ^patient-resources/?$ patient-resources.php [L,QSA]
+RewriteRule ^research/?$ research.php [L,QSA]
+RewriteRule ^achievements/?$ achievements.php [L,QSA]
+RewriteRule ^blog/?$ blog.php [L,QSA]
+RewriteRule ^book-appointment/?$ appointment.php [L,QSA]
+RewriteRule ^media-gallery/?$ gallery.php [L,QSA]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^treatments/([a-z0-9-]+)/?$ treatment.php?slug=$1 [L,QSA]

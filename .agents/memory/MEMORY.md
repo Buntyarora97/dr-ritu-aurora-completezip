@@ -1,0 +1,1 @@
+- [MariaDB migration checks](mariadb-migration.md) — use `information_schema.COLUMNS`; MariaDB rejects placeholders in prepared `SHOW COLUMNS` statements.

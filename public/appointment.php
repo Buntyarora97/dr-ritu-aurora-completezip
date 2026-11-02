@@ -9,7 +9,7 @@ $errors = [];
 $success = false;
 $reference = '';
 $locs = published('clinic_locations');
-$cats = array_filter(array_map('trim', explode('|', setting('appointment_categories', 'Cataract consultation|LASIK consultation|Other eye concern'))));
+$cats = array_filter(array_map('trim', explode('|', setting('appointment_categories', 'Eye-care consultation|Other eye concern'))));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
@@ -25,13 +25,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $privacy  = !empty($_POST['privacy_ack']);
 
     if ($name === '' || mb_strlen($name) < 3) { $errors[] = 'Please enter your full name (minimum 3 characters).'; }
-    if (!preg_match('/^[0-9+\-\s]{10,15}$/', $mobile)) { $errors[] = 'Please enter a valid mobile number (10–15 digits).'; }
+    $mobileDigits = preg_replace('/\D+/', '', $mobile);
+    if (!preg_match('/^[0-9+\-\s()]{10,20}$/', $mobile) || strlen($mobileDigits) < 10 || strlen($mobileDigits) > 15) { $errors[] = 'Please enter a valid mobile number (10–15 digits).'; }
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) { $errors[] = 'Please enter a valid email address.'; }
-    if ($locId <= 0) { $errors[] = 'Please select a preferred clinic location.'; }
-    if ($category === '') { $errors[] = 'Please select a consultation category.'; }
-    if ($date === '' || strtotime($date) === false) { $errors[] = 'Please choose a valid preferred date.'; }
+    if ($locId > 0) {
+        $locationCheck = db()->prepare("SELECT id FROM clinic_locations WHERE id=? AND status='published' AND verification_status='verified'");
+        $locationCheck->execute([$locId]);
+        if (!$locationCheck->fetchColumn()) { $errors[] = 'Please select a verified clinic location.'; }
+    } elseif ($locs) {
+        $errors[] = 'Please select a verified clinic location.';
+    } else {
+        $locId = null;
+    }
+    if ($category === '' || !in_array($category, $cats, true)) { $errors[] = 'Please select a valid consultation category.'; }
+    $requestedDate = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+    if (!$requestedDate || $requestedDate->format('Y-m-d') !== $date || $requestedDate < new DateTimeImmutable('today')) { $errors[] = 'Please choose a valid future date.'; }
+    if (mb_strlen($message) > 2000) { $errors[] = 'Please keep your message under 2,000 characters.'; }
     if (!$privacy) { $errors[] = 'Please acknowledge the privacy policy to continue.'; }
     if (!$consent) { $errors[] = 'Please allow appointment-related communication.'; }
+    if (trim((string)($_POST['website'] ?? '')) !== '') { $errors[] = 'Unable to submit this request.'; }
+    if (!$errors && !form_rate_limit('appointment', 3, 900)) { $errors[] = 'Too many requests were submitted. Please wait 15 minutes before trying again.'; }
 
     if (!$errors) {
         $reference = 'VPE-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(3)));
@@ -49,12 +62,12 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Appointment</div>
   <h1>Book an Appointment with Dr. Ritu Aurora</h1>
-  <p>Request a consultation at Vision Plus Eye Centre, Sector 51 Noida or Noida Extension. Our clinic team will contact you to confirm your slot.</p>
+  <p>Request a consultation with Dr. Ritu Aurora. If clinic locations are still being confirmed, the team will discuss the available location with you.</p>
 </div></section>
 <section class="section"><div class="container" style="max-width:820px">
 <?php if ($success): ?>
   <div class="form-card center">
-    <div style="font-size:3rem">✅</div>
+    <div class="success-mark" aria-hidden="true">✓</div>
     <h2 class="section-title">Request Received</h2>
     <p style="color:var(--muted)">Thank you, <?= e($name) ?>. Your appointment enquiry has been recorded. Please save your reference number:</p>
     <div class="ref-box"><?= e($reference) ?></div>
@@ -66,14 +79,16 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
   <form class="form-card" method="post" action="">
     <?= csrf_field() ?>
     <div class="form-grid">
-      <div class="field"><label>Patient Name *</label><input type="text" name="patient_name" required value="<?= e($_POST['patient_name'] ?? '') ?>"></div>
-      <div class="field"><label>Mobile Number *</label><input type="tel" name="mobile" required placeholder="10-digit mobile" value="<?= e($_POST['mobile'] ?? '') ?>"></div>
-      <div class="field"><label>Email Address</label><input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>"></div>
+      <div class="field honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field"><label>Patient Name *</label><input type="text" name="patient_name" maxlength="120" required value="<?= e($_POST['patient_name'] ?? '') ?>"></div>
+      <div class="field"><label>Mobile Number *</label><input type="tel" name="mobile" maxlength="20" required placeholder="10-digit mobile" value="<?= e($_POST['mobile'] ?? '') ?>"></div>
+      <div class="field"><label>Email Address</label><input type="email" name="email" maxlength="150" value="<?= e($_POST['email'] ?? '') ?>"></div>
       <div class="field"><label>Doctor</label><input type="text" value="Dr. Ritu Aurora" disabled></div>
-      <div class="field"><label>Preferred Clinic *</label>
+      <div class="field"><label>Clinic Location *</label>
         <select name="location_id" required>
-          <option value="">— Select clinic —</option>
-          <?php foreach ($locs as $l): ?><option value="<?= (int)$l['id'] ?>" <?= (($_POST['location_id'] ?? '') == $l['id']) ? 'selected' : '' ?>><?= e($l['name']) ?></option><?php endforeach; ?>
+          <?php if ($locs): ?><option value="">— Select clinic —</option>
+            <?php foreach ($locs as $l): ?><option value="<?= (int)$l['id'] ?>" <?= (($_POST['location_id'] ?? '') == $l['id']) ? 'selected' : '' ?>><?= e($l['name']) ?></option><?php endforeach; ?>
+          <?php else: ?><option value="0" selected>Clinic location to be confirmed</option><?php endif; ?>
         </select>
       </div>
       <div class="field"><label>Consultation Category *</label>
@@ -91,8 +106,8 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
           <option <?= (($_POST['preferred_time'] ?? '')==='Evening (4 PM – 7:30 PM)')?'selected':'' ?>>Evening (4 PM – 7:30 PM)</option>
         </select>
       </div>
-      <div class="field full"><label>Message / Concern (optional)</label><textarea name="message" rows="4" placeholder="Briefly describe your eye concern..."><?= e($_POST['message'] ?? '') ?></textarea></div>
-      <div class="field full consent"><input type="checkbox" name="consent_communication" value="1" <?= !empty($_POST['consent_communication'])?'checked':'' ?> required><span>I consent to receive appointment-related communication (call/SMS/WhatsApp) from Vision Plus Eye Centre. *</span></div>
+      <div class="field full"><label>Message / Concern (optional)</label><textarea name="message" rows="4" maxlength="2000" placeholder="Briefly describe your eye concern..."><?= e($_POST['message'] ?? '') ?></textarea></div>
+      <div class="field full consent"><input type="checkbox" name="consent_communication" value="1" <?= !empty($_POST['consent_communication'])?'checked':'' ?> required><span>I consent to receive appointment-related communication from Vision Plus Eye Centre. *</span></div>
       <div class="field full consent"><input type="checkbox" name="privacy_ack" value="1" <?= !empty($_POST['privacy_ack'])?'checked':'' ?> required><span>I have read and accept the <a href="<?= APP_URL ?>/privacy.php" target="_blank">Privacy Policy</a>. *</span></div>
     </div>
     <button class="btn btn-primary" type="submit" style="margin-top:22px;width:100%;justify-content:center">Submit Appointment Request</button>

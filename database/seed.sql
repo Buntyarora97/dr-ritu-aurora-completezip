@@ -6,25 +6,26 @@ INSERT INTO roles (id, role_name, description) VALUES
 (2,'Content Editor','Manage content, blog, FAQs, treatments'),
 (3,'Appointment Manager','Manage appointment enquiries only'),
 (4,'SEO Manager','Manage SEO metadata and settings'),
-(5,'Read-Only Reviewer','View-only access');
+(5,'Read-Only Reviewer','View-only access'),
+(6,'Doctor Admin','Review and approve clinical content');
 
 -- ============ DOCTOR PROFILE ============
 INSERT INTO doctor_profiles (id, full_name, designation, subtitle, short_bio, full_bio, experience_statement, clinical_expertise, photo, hero_photo, registration_council, registration_number, registration_year, email, meta_title, meta_description) VALUES
 (1, 'Dr. Ritu Aurora', 'Medical Director | Cataract & Refractive Consultant', 'Ophthalmologist & Eye Surgeon',
 'Dr. Ritu Aurora is an ophthalmologist, cataract and refractive consultant, and Medical Director of Vision Plus Eye Centre, Noida. Her clinical approach focuses on detailed eye assessment, informed treatment decisions, individualised surgical planning and clear communication with patients.',
-'Dr. Ritu Aurora is an experienced ophthalmologist associated with Vision Plus Eye Centre, a specialist eye-care practice serving Noida and Greater Noida West.\n\nShe completed her undergraduate and postgraduate medical education at Maulana Azad Medical College, New Delhi. Her professional background includes cataract surgery, refractive eye-care consultations and broader ophthalmic practice.\n\nAs Co-founder and Medical Director of Vision Plus Eye Centre, Dr. Aurora supports an approach to eye care built around careful examination, responsible treatment recommendations, modern ophthalmic techniques and patient education.\n\nHer focus includes the evaluation of cataract-related visual difficulties, intraocular lens selection, refractive errors and treatment options for patients seeking to reduce dependence on spectacles.\n\nShe believes patients should understand their diagnosis, the available alternatives, the benefits and risks of a proposed procedure, and what to expect during recovery.',
-'Extensive clinical experience in cataract, refractive and comprehensive ophthalmic care.',
+'Dr. Ritu Aurora is an ophthalmologist associated with Vision Plus Eye Centre, a specialist eye-care practice serving Noida and Greater Noida West. The clinic profile identifies her as an M.S. Ophthalmology-qualified cataract and refractive consultant.\n\nAs Co-founder and Medical Director of Vision Plus Eye Centre, Dr. Aurora supports an approach to eye care built around careful examination, responsible treatment recommendations, modern ophthalmic techniques and patient education.\n\nHer clinical focus includes cataract surgery, refractive solutions and broader ophthalmic practice. She believes patients should understand their diagnosis, available alternatives, benefits and risks of a proposed procedure, and what to expect during recovery.',
+'Current practice: Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida.',
 'Cataract Surgery | Phacoemulsification | Intraocular Lens Selection | LASIK Consultation | ICL Consultation | Astigmatism Correction | Comprehensive Eye Care',
 NULL, NULL,
-'Delhi Medical Council', '22334', 2004,
+ NULL, NULL, NULL,
 'wecare@visionplus.net.in',
 'Dr. Ritu Aurora | Cataract & Refractive Specialist in Noida',
-'Dr. Ritu Aurora, Medical Director & Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida. MBBS, MS Ophthalmology (MAMC, New Delhi). Book a consultation.');
+'Dr. Ritu Aurora, ophthalmologist and Medical Director at Vision Plus Eye Centre, Noida. Cataract and refractive consultations with patient-focused care.');
 
 -- ============ QUALIFICATIONS ============
 INSERT INTO doctor_qualifications (degree, institution, year, description, verification_status, sort_order, status) VALUES
-('MBBS', 'Maulana Azad Medical College, New Delhi', NULL, 'Undergraduate medical education.', 'verified', 1, 'published'),
-('MS Ophthalmology', 'Maulana Azad Medical College, New Delhi', 1995, 'Postgraduate degree in Ophthalmology.', 'verified', 2, 'published');
+('M.S. Ophthalmology', NULL, NULL, 'Qualification wording listed on the official Vision Plus doctor profile. Institution and completion year require clinic confirmation.', 'verified', 1, 'published'),
+('MBBS', 'Maulana Azad Medical College, New Delhi', NULL, 'Reported in public professional profiles; institution and completion year require clinic confirmation.', 'unverified', 2, 'draft');
 
 -- ============ FELLOWSHIPS ============
 INSERT INTO doctor_fellowships (title, institution, year, description, verification_status, status) VALUES
@@ -533,55 +534,75 @@ INSERT INTO clinic_locations (name, address, phone1, phone2, email, hours_weekda
 
 -- ============ WEBSITE SETTINGS ============
 INSERT INTO website_settings (setting_key, setting_value) VALUES
-('site_name','Dr. Ritu Aurora — Cataract & Refractive Specialist, Noida'),
+('site_name','Dr. Ritu Aurora — Cataract & Refractive Consultant, Noida'),
 ('site_phone','+91 8800313134'),
 ('site_phone_surgery','+91 9717417417'),
 ('site_email','wecare@visionplus.net.in'),
 ('site_whatsapp','919810216679'),
-('primary_color','#0d7d84'),
-('primary_dark','#0a5f66'),
-('brand_navy','#123240'),
+('primary_color','#0e6b6a'),
+('primary_dark','#095958'),
+('brand_navy','#0b2a44'),
+('brand_gold','#c9962b'),
+('brand_soft','#f1f6f7'),
 ('appointment_categories','Cataract consultation|Lens selection discussion|LASIK consultation|ICL consultation|Refractive error assessment|Comprehensive eye examination|Cataract second opinion|Other eye concern');
 
 -- ============ NAVIGATION ============
 INSERT INTO navigation_items (menu_area, label, url, sort_order, status) VALUES
 ('header','Home','/',1,'published'),
 ('header','About','/about-dr-ritu-aurora.php',2,'published'),
-('header','Cataract','/treatment.php?slug=cataract-surgery-noida',3,'published'),
-('header','Refractive Surgery','/treatment.php?slug=lasik-surgery-noida',4,'published'),
+('header','Cataract','/treatment.php?slug=cataract-surgery-noida',3,'hidden'),
+('header','Refractive Surgery','/treatment.php?slug=lasik-surgery-noida',4,'hidden'),
 ('header','Treatments','/treatments.php',5,'published'),
 ('header','Eye Conditions','/conditions.php',6,'published'),
-('header','Blog','/blog.php',7,'published'),
-('header','Contact','/contact.php',8,'published'),
+('header','Resources','/patient-resources.php',7,'published'),
+('header','Blog','/blog.php',8,'published'),
+('header','Contact','/contact.php',9,'published'),
 ('footer','About Dr. Ritu Aurora','/about-dr-ritu-aurora.php',1,'published'),
-('footer','Cataract Surgery','/treatment.php?slug=cataract-surgery-noida',2,'published'),
-('footer','LASIK in Noida','/treatment.php?slug=lasik-surgery-noida',3,'published'),
-('footer','ICL Surgery','/treatment.php?slug=icl-surgery-noida',4,'published'),
+('footer','Eye Treatments','/treatments.php',2,'published'),
+('footer','LASIK in Noida','/treatment.php?slug=lasik-surgery-noida',3,'hidden'),
+('footer','ICL Surgery','/treatment.php?slug=icl-surgery-noida',4,'hidden'),
 ('footer','Eye Conditions','/conditions.php',5,'published'),
 ('footer','Blog & Patient Education','/blog.php',6,'published'),
 ('footer','Book Appointment','/appointment.php',7,'published'),
 ('footer','Locations','/locations.php',8,'published'),
 ('footer','Privacy Policy','/privacy.php',9,'published'),
-('footer','Medical Disclaimer','/disclaimer.php',10,'published');
+('footer','Medical Disclaimer','/disclaimer.php',10,'published'),
+('footer','Professional Profile','/education.php',11,'published'),
+('footer','Patient Resources','/patient-resources.php',12,'published'),
+('footer','Diagnostic Tests','/diagnostic-tests.php',13,'published'),
+('footer','Educational Videos','/videos.php',14,'published'),
+('footer','Research & Publications','/research.php',15,'published'),
+('footer','Terms of Use','/terms.php',16,'published');
 
 -- ============ SEO METADATA ============
 INSERT INTO seo_metadata (page_path, meta_title, meta_description) VALUES
-('/','Dr. Ritu Aurora | Cataract & Refractive Specialist in Noida','Dr. Ritu Aurora — Medical Director & Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida. Cataract surgery, LASIK, ICL consultations. Book an appointment.'),
-('/about-dr-ritu-aurora.php','About Dr. Ritu Aurora | Ophthalmologist & Eye Surgeon','Meet Dr. Ritu Aurora — MBBS, MS Ophthalmology (MAMC New Delhi), Medical Director of Vision Plus Eye Centre, Noida. Cataract & refractive consultant.'),
-('/appointment.php','Book an Appointment with Dr. Ritu Aurora | Noida','Request a consultation with Dr. Ritu Aurora at Vision Plus Eye Centre, Sector 51 Noida or Noida Extension. Cataract, LASIK, ICL consultations.'),
-('/treatments.php','Eye Treatments in Noida | Dr. Ritu Aurora','Explore cataract surgery, IOL options, LASIK, ICL, astigmatism correction and comprehensive eye care with Dr. Ritu Aurora, Noida.'),
-('/conditions.php','Eye Conditions Library | Dr. Ritu Aurora','Learn about cataract, myopia, astigmatism, presbyopia, dry eye, keratoconus and other eye conditions — explained by Dr. Ritu Aurora, Noida.'),
-('/blog.php','Eye Health Blog | Dr. Ritu Aurora','Patient education articles on cataract surgery, lens options, LASIK, ICL and eye health by Dr. Ritu Aurora, Vision Plus Eye Centre Noida.'),
-('/locations.php','Clinic Locations — Sector 51 Noida & Noida Extension | Vision Plus','Vision Plus Eye Centre locations in Sector 51 Noida and Greater Noida West. Addresses, timings and directions.'),
-('/contact.php','Contact Dr. Ritu Aurora | Vision Plus Eye Centre Noida','Contact Vision Plus Eye Centre, Noida. Appointment desk: +91 8800313134. Surgery enquiries: +91 9717417417.');
+('/','Dr. Ritu Aurora | Ophthalmologist & Eye Surgeon','Dr. Ritu Aurora is Medical Director and Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida. Request a consultation through the clinic.'),
+('/about-dr-ritu-aurora.php','About Dr. Ritu Aurora | Ophthalmologist & Eye Surgeon','Meet Dr. Ritu Aurora, ophthalmologist and Medical Director of Vision Plus Eye Centre, Noida. Cataract and refractive consultations.'),
+('/appointment.php','Request an Appointment | Dr. Ritu Aurora','Submit a consultation request. The clinic will confirm available locations, timings and appointment details directly.'),
+('/treatments.php','Eye Treatment Information | Dr. Ritu Aurora','Treatment information will be published after clinical review and confirmation by the clinic.'),
+('/conditions.php','Eye Condition Information | Dr. Ritu Aurora','Eye-condition information will be published after clinical review. Website information does not replace an individual consultation.'),
+('/blog.php','Patient Education | Dr. Ritu Aurora','Patient-education articles will be listed after clinical review and approval by the clinic.'),
+('/locations.php','Clinic Locations | Vision Plus Eye Centre','Verified clinic addresses, contact details and opening hours will be published after confirmation.'),
+('/contact.php','Contact the Clinic | Vision Plus Eye Centre','Send an enquiry using the website form. Verified clinic contact details will appear after confirmation.'),
+('/education.php','Education & Experience | Dr. Ritu Aurora','Verified professional profile and education information for Dr. Ritu Aurora.'),
+('/achievements.php','Awards & Contributions | Dr. Ritu Aurora','Verified awards and professional contributions associated with Dr. Ritu Aurora.'),
+('/patient-resources.php','Patient Resources | Vision Plus Eye Centre','General information for planning a visit and discussing eye-care options.'),
+('/diagnostic-tests.php','Eye Diagnostic Tests | Vision Plus Eye Centre','Learn about common eye tests and when a clinician may recommend them.'),
+('/videos.php','Educational Videos | Vision Plus Eye Centre','Clinic-approved educational videos will be listed here after review.'),
+('/research.php','Professional Contributions | Dr. Ritu Aurora','Professional contributions and publications will be listed after verification.'),
+('/terms.php','Terms of Use | Vision Plus Eye Centre','Terms for using the Vision Plus Eye Centre information website.');
 
 -- ============ VERIFICATION RECORDS ============
 INSERT INTO verification_records (entity_type, entity_id, item, source, source_url, verified_date, confidence, approved_wording, publication_status, notes) VALUES
-('doctor',1,'MBBS — Maulana Azad Medical College','Public professional profiles','https://visionplus.net.in/doctors.php','2026-01-15','high','MBBS — Maulana Azad Medical College, New Delhi','approved','MBBS year differs across sources — confirm from certificate.'),
-('doctor',1,'MS Ophthalmology — MAMC, 1995','Public professional profiles','https://www.practo.com/noida/doctor/ritu-aurora-ophthalmologist','2026-01-15','high','MS Ophthalmology — Maulana Azad Medical College, New Delhi','approved','Completion year 1995 per public listings.'),
-('doctor',1,'Iladevi fellowship','FICCI professional biography (2009)','','2026-01-15','medium','Fellowship training in cataract & IOL surgery, Iladevi Cataract & IOL Research Centre, Ahmedabad','internal','Confirm exact title/dates from certificate before publishing.'),
-('doctor',1,'Delhi Medical Council registration 22334','Public professional listings','','2026-01-15','medium','Delhi Medical Council — 22334','internal','Verify current registration record before publishing.'),
-('doctor',1,'FICCI 2009 contribution','FICCI Health Insurance Group Standardisation Initiatives, July 2009','','2026-01-15','medium','Contributor associated with cataract-surgery treatment guidance, FICCI Health Insurance Group Standardisation Initiatives (2009)','internal','Verify precise attribution against original report.');
+('doctor',1,'M.S. Ophthalmology','Vision Plus Eye Centre doctor profile','https://visionplus.net.in/doctors.php','2026-11-02','high','M.S. Ophthalmology','approved','The official doctor listing identifies the qualification but does not state institution or completion year.'),
+('doctor',1,'MBBS and institution','Clinic profile / original credential required','https://visionplus.net.in/doctors.php','2026-11-02','low',NULL,'internal','The official doctor listing reviewed on 2026-11-02 does not state MBBS. Confirm degree, institution, and year with the clinic before publication.'),
+('doctor',1,'M.S. institution and completion year','Clinic profile / original credential required','https://visionplus.net.in/doctors.php','2026-11-02','low',NULL,'internal','Public profile wording does not confirm Maulana Azad Medical College or 1995. Confirm from credential.'),
+('doctor',1,'Iladevi fellowship title and dates','Clinic / original certificate required','https://www.ficci.in/','2026-11-02','low',NULL,'internal','Confirm exact title, dates, and institution name with a certificate before publication.'),
+('doctor',1,'Medical registration and current status','Delhi Medical Council register required','https://www.delhimedicalcouncil.org/','2026-11-02','low',NULL,'internal','Confirm current registration details and correct council record before publication.'),
+('doctor',1,'Historical experience chronology','Clinic-verified CV required','https://visionplus.net.in/doctors.php','2026-11-02','low',NULL,'internal','Confirm roles and dates for Max Healthcare, MMR Eye Institute, and ICARE before publication.'),
+('doctor',1,'Current professional memberships','Membership records required','https://visionplus.net.in/doctors.php','2026-11-02','low',NULL,'internal','Confirm current membership status and distinguish historical memberships.'),
+('doctor',1,'FICCI 2009 contribution attribution','Original FICCI report required','https://www.ficci.in/','2026-11-02','low',NULL,'internal','Confirm precise attribution in the original July 2009 report before publication.'),
+('doctor',1,'Authorised doctor photographs','Clinic-approved original image required','https://visionplus.net.in/doctors.php','2026-11-02','medium',NULL,'internal','Do not copy or synthesize a doctor portrait. Upload an authorised image through the admin panel.');
 
 -- ============ DIAGNOSTIC TESTS ============
 INSERT INTO diagnostic_tests (title, description, status, sort_order) VALUES
@@ -593,3 +614,13 @@ INSERT INTO diagnostic_tests (title, description, status, sort_order) VALUES
 ('Intraocular Pressure','Screening measurement for glaucoma, often combined with optic nerve evaluation.','published',6),
 ('Dilated Retinal Examination','Widening of the pupil to inspect the retina and optic nerve, recommended periodically and for diabetes, high myopia or symptoms.','published',7),
 ('OCT Scan','Cross-sectional imaging of the retina and optic nerve, used when clinically indicated for macular or nerve evaluation.','published',8);
+
+-- The imported educational copy has not been clinically reviewed by Dr. Aurora.
+-- Do not present her as the author or medical reviewer until the clinic approves it.
+UPDATE treatments SET medical_reviewer = NULL;
+UPDATE eye_conditions SET medical_reviewer = NULL;
+UPDATE blog_posts SET author = 'Vision Plus Eye Centre Patient Education', medical_reviewer = NULL;
+UPDATE treatments SET status = 'review' WHERE status = 'published';
+UPDATE eye_conditions SET status = 'review' WHERE status = 'published';
+UPDATE blog_posts SET status = 'review' WHERE status = 'published';
+UPDATE diagnostic_tests SET status = 'review' WHERE status = 'published';

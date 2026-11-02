@@ -64,7 +64,7 @@ CREATE TABLE doctor_profiles (
 CREATE TABLE doctor_qualifications (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   degree VARCHAR(150) NOT NULL,
-  institution VARCHAR(200) NOT NULL,
+  institution VARCHAR(200) NULL,
   year SMALLINT NULL,
   description TEXT NULL,
   certificate_image VARCHAR(255) NULL,
@@ -95,6 +95,7 @@ CREATE TABLE doctor_experience (
   end_year SMALLINT NULL,
   is_current TINYINT(1) DEFAULT 0,
   description TEXT NULL,
+  verification_status ENUM('unverified','verified') DEFAULT 'unverified',
   sort_order INT DEFAULT 0,
   status ENUM('draft','published','archived') DEFAULT 'draft',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -104,6 +105,7 @@ CREATE TABLE doctor_memberships (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   organization VARCHAR(200) NOT NULL,
   membership_type VARCHAR(100) NULL,
+  verification_status ENUM('unverified','verified') DEFAULT 'unverified',
   status ENUM('draft','published','archived') DEFAULT 'draft',
   sort_order INT DEFAULT 0
 ) ENGINE=InnoDB;
@@ -176,7 +178,9 @@ CREATE TABLE treatments (
   cost_notes TEXT NULL,
   provider_type ENUM('doctor','clinic_team','education','pending') DEFAULT 'pending',
   medical_reviewer VARCHAR(150) NULL,
-  status ENUM('draft','published','archived') DEFAULT 'draft',
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
+  status ENUM('draft','review','published','archived') DEFAULT 'draft',
   sort_order INT DEFAULT 0,
   meta_title VARCHAR(200) NULL,
   meta_description VARCHAR(300) NULL,
@@ -210,7 +214,9 @@ CREATE TABLE eye_conditions (
   when_to_seek TEXT NULL,
   prevention TEXT NULL,
   medical_reviewer VARCHAR(150) NULL,
-  status ENUM('draft','published','archived') DEFAULT 'draft',
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
+  status ENUM('draft','review','published','archived') DEFAULT 'draft',
   sort_order INT DEFAULT 0,
   meta_title VARCHAR(200) NULL,
   meta_description VARCHAR(300) NULL,
@@ -233,7 +239,11 @@ CREATE TABLE diagnostic_tests (
   title VARCHAR(150) NOT NULL,
   description TEXT NULL,
   image VARCHAR(255) NULL,
-  status ENUM('draft','published','archived') DEFAULT 'draft',
+  medical_reviewer VARCHAR(150) NULL,
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
+  verification_status ENUM('unverified','verified') DEFAULT 'unverified',
+  status ENUM('draft','review','published','archived') DEFAULT 'draft',
   sort_order INT DEFAULT 0
 ) ENGINE=InnoDB;
 
@@ -254,6 +264,8 @@ CREATE TABLE blog_posts (
   featured_image VARCHAR(255) NULL,
   author VARCHAR(120) NULL,
   medical_reviewer VARCHAR(150) NULL,
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
   status ENUM('draft','review','published','archived') DEFAULT 'draft',
   published_at DATETIME NULL,
   meta_title VARCHAR(200) NULL,
@@ -283,7 +295,10 @@ CREATE TABLE videos (
   thumbnail VARCHAR(255) NULL,
   video_url VARCHAR(255) NULL,
   featured TINYINT(1) DEFAULT 0,
-  status ENUM('draft','published','archived') DEFAULT 'draft',
+  medical_reviewer VARCHAR(150) NULL,
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
+  status ENUM('draft','review','published','archived') DEFAULT 'draft',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -291,6 +306,9 @@ CREATE TABLE galleries (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(200) NOT NULL,
   image VARCHAR(255) NULL,
+  caption TEXT NULL,
+  alt_text VARCHAR(255) NULL,
+  consent_verified TINYINT(1) DEFAULT 0,
   category VARCHAR(100) NULL,
   sort_order INT DEFAULT 0,
   status ENUM('draft','published','archived') DEFAULT 'draft',
@@ -316,7 +334,10 @@ CREATE TABLE faqs (
   question VARCHAR(300) NOT NULL,
   answer TEXT NOT NULL,
   sort_order INT DEFAULT 0,
-  status ENUM('draft','published','archived') DEFAULT 'draft',
+  medical_reviewer VARCHAR(150) NULL,
+  medical_reviewed_at DATETIME NULL,
+  source_references TEXT NULL,
+  status ENUM('draft','review','published','archived') DEFAULT 'draft',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_faq_type (page_type, ref_id)
 ) ENGINE=InnoDB;
@@ -329,6 +350,7 @@ CREATE TABLE clinic_locations (
   phone1 VARCHAR(30) NULL,
   phone2 VARCHAR(30) NULL,
   email VARCHAR(150) NULL,
+  verification_status ENUM('unverified','verified') DEFAULT 'unverified',
   hours_weekday VARCHAR(150) NULL,
   hours_sunday VARCHAR(150) NULL,
   map_link VARCHAR(255) NULL,

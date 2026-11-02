@@ -1,0 +1,4 @@
+.env
+.dev-data/
+storage/uploads/
+*.log

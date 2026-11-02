@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep project internals, uploads, and development files outside web access.
+RewriteRule ^(?:app|database|scripts|storage|attached_assets|\.git|\.local|\.agents|node_modules|generated-artifacts)(?:/|$) - [F,L,NC]
+RewriteRule ^admin/_(?:header|footer|managed-content)\.php$ - [F,L,NC]
+RewriteRule ^robots\.txt$ public/robots.php [L]
+
+<FilesMatch "^(?:\.|.*\.(?:sql|md|log|bak|ini|conf))$">
+  Require all denied
+</FilesMatch>
+
+# Public pages/assets are served from public/. The admin panel remains at /admin/.
+RewriteCond %{REQUEST_URI} !^/(?:admin|public)(?:/|$) [NC]
+RewriteRule ^(.*)$ public/$1 [L,QSA]

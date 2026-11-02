@@ -2,10 +2,10 @@
 declare(strict_types=1);
 $pageHeading = 'Treatments';
 require_once __DIR__ . '/_header.php';
-require_role(['Super Admin', 'Content Editor']);
+require_role(['Super Admin', 'Content Editor', 'Doctor Admin']);
 $T = 'treatments';
-$fields = {"title": "text", "slug": "text", "category_id": "select", "summary": "textarea", "overview": "textarea", "symptoms": "textarea", "indications": "textarea", "diagnostics": "textarea", "procedure_details": "textarea", "benefits": "textarea", "risks": "textarea", "recovery": "textarea", "cost_notes": "textarea", "provider_type": "select", "medical_reviewer": "text", "status": "select", "sort_order": "text", "meta_title": "text", "meta_description": "textarea"};
-$isTreatment = '1' === '1';
+$fields = ['title' => 'text', 'slug' => 'text', 'category_id' => 'select', 'summary' => 'textarea', 'overview' => 'textarea', 'symptoms' => 'textarea', 'indications' => 'textarea', 'diagnostics' => 'textarea', 'procedure_details' => 'textarea', 'benefits' => 'textarea', 'risks' => 'textarea', 'recovery' => 'textarea', 'cost_notes' => 'textarea', 'provider_type' => 'select', 'medical_reviewer' => 'text', 'medical_reviewed_at' => 'datetime', 'source_references' => 'textarea', 'status' => 'select', 'sort_order' => 'text', 'meta_title' => 'text', 'meta_description' => 'textarea'];
+$categories = db()->query('SELECT id,name FROM treatment_categories ORDER BY sort_order')->fetchAll();
 
 // ---- delete ----
 if (isset($_POST['delete_id'])) {
@@ -21,13 +21,24 @@ if (isset($_POST['save'])) {
     verify_csrf();
     $data = [];
     foreach ($fields as $f => $type) {
-        $v = $_POST[$f] ?? ($type === 'select' || $type === 'textarea' ? (array_key_exists($f, $_POST) ? $_POST[$f] : '') : '');
-        if ($type === 'slug' && trim((string)$v) === '' && !empty($_POST[array_key_first($fields)])) {
+        $v = $_POST[$f] ?? '';
+        if (!is_scalar($v)) { $v = ''; }
+        if ($f === 'medical_reviewed_at') {
+            $v = trim((string)$v);
+            if ($v !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $v)) { flash('error', 'Enter a valid medical review date and time.'); redirect(APP_URL . "/admin/$T.php"); }
+            $v = $v === '' ? null : str_replace('T', ' ', $v) . ':00';
+        }
+        if ($f === 'slug' && trim((string)$v) === '' && !empty($_POST[array_key_first($fields)])) {
             $v = slugify((string)$_POST[array_key_first($fields)]);
         }
         $data[$f] = is_string($v) ? trim($v) : $v;
     }
     if (empty($data['title']) && isset($data['title'])) { flash('error', 'Title is required.'); redirect(APP_URL . "/admin/$T.php"); }
+    if (!in_array((string)$data['status'], ['draft', 'review', 'published', 'archived'], true)) { flash('error', 'Choose a valid publication status.'); redirect(APP_URL . "/admin/$T.php"); }
+    if (!in_array((int)$data['category_id'], array_map('intval', array_column($categories, 'id')), true)) { flash('error', 'Choose a valid category.'); redirect(APP_URL . "/admin/$T.php"); }
+    if (!in_array((string)$data['provider_type'], ['doctor', 'clinic_team', 'education', 'pending'], true)) { flash('error', 'Choose a valid service provider type.'); redirect(APP_URL . "/admin/$T.php"); }
+    if ($data['status'] === 'published' && (empty($data['medical_reviewer']) || empty($data['medical_reviewed_at']) || empty($data['source_references']))) { flash('error', 'Publishing requires a medical reviewer, review date, and source references.'); redirect(APP_URL . "/admin/$T.php"); }
+    if ($data['status'] === 'published' && !has_role(['Super Admin', 'Doctor Admin'])) { flash('error', 'Only a Doctor Admin or Super Admin can publish clinically reviewed information.'); redirect(APP_URL . "/admin/$T.php"); }
     $id = (int)($_POST['id'] ?? 0);
     if ($id > 0) {
         $sets = implode(', ', array_map(fn($f) => "$f = ?", array_keys($fields)));
@@ -62,22 +73,24 @@ if (isset($_GET['add']) || $edit):
       <?php foreach ($fields as $f => $type):
           $val = $edit[$f] ?? '';
           $label = ucwords(str_replace('_', ' ', $f));
-          if ($f === 'category_id' && $isTreatment): ?>
+          if ($f === 'category_id'): ?>
       <div class="field"><label><?= $label ?></label>
-        <select name="<?= $f ?>"><?php foreach (db()->query('SELECT id,name FROM treatment_categories ORDER BY sort_order') as $c): ?>
+        <select name="<?= $f ?>"><?php foreach ($categories as $c): ?>
           <option value="<?= (int)$c['id'] ?>" <?= (string)$val === (string)$c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?>
         </select>
       </div>
-      <?php elseif ($f === 'category_id'): ?>
+      <?php elseif ($f === 'provider_type'): ?>
       <div class="field"><label><?= $label ?></label>
-        <select name="<?= $f ?>"><?php foreach (db()->query('SELECT id,name FROM condition_categories ORDER BY sort_order') as $c): ?>
-          <option value="<?= (int)$c['id'] ?>" <?= (string)$val === (string)$c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?>
+        <select name="<?= $f ?>"><?php foreach (['doctor'=>'Dr. Ritu Aurora','clinic_team'=>'Vision Plus team','education'=>'Educational content','pending'=>'Confirm with clinic'] as $ov=>$ol): ?>
+          <option value="<?= e($ov) ?>" <?= (string)$val === $ov ? 'selected' : '' ?>><?= e($ol) ?></option><?php endforeach; ?>
         </select>
       </div>
-      <?php elseif ($type === 'select'): $opts = explode(',', 'draft:Draft,published:Published,archived:Archived'); $cur = (string)$val; ?>
+      <?php elseif ($f === 'medical_reviewed_at'): $formattedDate = $val ? date('Y-m-d\TH:i', strtotime((string)$val)) : ''; ?>
+      <div class="field"><label>Medical Reviewed At</label><input type="datetime-local" name="<?= $f ?>" value="<?= e($formattedDate) ?>"></div>
+      <?php elseif ($type === 'select'): $opts = ['draft' => 'Draft', 'review' => 'Medical Review Pending', 'published' => 'Published', 'archived' => 'Archived']; $cur = (string)$val; ?>
       <div class="field"><label><?= $label ?></label>
         <select name="<?= $f ?>">
-          <?php foreach ($opts as $pair): [$ov,$ol] = array_pad(explode(':', $pair, 2), 2, $pair); ?>
+          <?php foreach ($opts as $ov => $ol): ?>
           <option value="<?= e($ov) ?>" <?= $cur === $ov ? 'selected' : '' ?>><?= e($ol) ?></option>
           <?php endforeach; ?>
         </select>
@@ -111,7 +124,7 @@ if (isset($_GET['add']) || $edit):
       <td><?= (int)$r['sort_order'] ?></td>
       <td class="actions">
         <a class="btn btn-ghost btn-sm" href="?edit=<?= (int)$r['id'] ?>">Edit</a>
-        <form method="post" onsubmit="return confirm('Delete this record permanently?')">
+        <form method="post">
           <?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$r['id'] ?>">
           <button class="btn btn-danger btn-sm">Delete</button>
         </form>

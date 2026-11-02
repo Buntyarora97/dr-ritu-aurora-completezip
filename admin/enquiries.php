@@ -31,7 +31,7 @@ $rows = db()->query('SELECT * FROM contact_enquiries ORDER BY id DESC LIMIT 200'
         <select name="status"><option value="replied" <?= $r['status']==='replied'?'selected':'' ?>>Replied</option><option value="closed" <?= $r['status']==='closed'?'selected':'' ?>>Closed</option></select>
         <button class="btn btn-ghost btn-sm">Set</button>
       </form>
-      <form method="post" onsubmit="return confirm('Delete?')"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm">Del</button></form>
+      <form method="post"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm">Del</button></form>
     </td>
   </tr>
   <?php endforeach; ?>

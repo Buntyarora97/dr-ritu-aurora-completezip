@@ -2,12 +2,12 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $doc = get_doctor();
-$quals = db()->query("SELECT * FROM doctor_qualifications WHERE status='published' ORDER BY sort_order")->fetchAll();
-$fellows = db()->query("SELECT * FROM doctor_fellowships WHERE status='published' ORDER BY sort_order")->fetchAll();
-$exps = db()->query("SELECT * FROM doctor_experience WHERE status='published' ORDER BY sort_order")->fetchAll();
-$mems = db()->query("SELECT * FROM doctor_memberships WHERE status='published' ORDER BY sort_order")->fetchAll();
-$awards = db()->query("SELECT * FROM doctor_awards WHERE status='published' ORDER BY sort_order")->fetchAll();
-$contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='published' ORDER BY sort_order")->fetchAll();
+$quals = db()->query("SELECT * FROM doctor_qualifications WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
+$fellows = db()->query("SELECT * FROM doctor_fellowships WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
+$exps = db()->query("SELECT * FROM doctor_experience WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
+$mems = db()->query("SELECT * FROM doctor_memberships WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
+$awards = db()->query("SELECT * FROM doctor_awards WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
+$contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
 ?>
 <section class="page-hero">
   <div class="container">
@@ -21,7 +21,7 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     <div>
       <div class="about-photo">
         <?php if (!empty($doc['photo'])): ?>
-          <img src="<?= APP_URL ?>/../<?= e($doc['photo']) ?>" alt="<?= e($doc['full_name']) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:26px">
+          <img src="<?= e(media_url($doc['photo'])) ?>" alt="<?= e($doc['full_name']) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:26px">
         <?php else: ?>
           <span class="ph-initials">Dr. RA</span><span class="ph-sub">Dr. Ritu Aurora</span>
         <?php endif; ?>
@@ -72,14 +72,14 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
   <div class="container">
     <div class="center" style="margin-bottom:40px"><span class="eyebrow">Recognition</span><h2 class="section-title">Achievements &amp; Contributions</h2></div>
     <div class="grid-2">
-      <?php foreach ($awards as $a): ?><div class="card"><span class="ic">🏆</span><h3><?= e($a['title']) ?></h3><p><?= e($a['awarding_body']) ?> <?= $a['year'] ? '· ' . e((string)$a['year']) : '' ?></p></div><?php endforeach; ?>
-      <?php foreach ($contribs as $cn): ?><div class="card"><span class="ic">📋</span><h3><?= e($cn['title']) ?></h3><p><?= e($cn['body']) ?> <?= $cn['year'] ? '· ' . e((string)$cn['year']) : '' ?><?= $cn['description'] ? ' — ' . e($cn['description']) : '' ?></p></div><?php endforeach; ?>
+      <?php foreach ($awards as $a): ?><div class="card"><h3><?= e($a['title']) ?></h3><p><?= e($a['awarding_body']) ?> <?= $a['year'] ? '· ' . e((string)$a['year']) : '' ?></p></div><?php endforeach; ?>
+      <?php foreach ($contribs as $cn): ?><div class="card"><h3><?= e($cn['title']) ?></h3><p><?= e($cn['body']) ?> <?= $cn['year'] ? '· ' . e((string)$cn['year']) : '' ?><?= $cn['description'] ? ' — ' . e($cn['description']) : '' ?></p></div><?php endforeach; ?>
     </div>
   </div>
 </section>
 <?php endif; ?>
 <section class="section soft"><div class="container"><div class="band" style="grid-template-columns:1fr;display:block;text-align:center">
-  <h2>Consult Dr. Ritu Aurora</h2><p style="margin:12px auto 22px;max-width:520px">Cataract · Refractive · Comprehensive eye care — Noida &amp; Noida Extension</p>
-  <a class="btn btn-gold" href="<?= APP_URL ?>/appointment.php">Book an Appointment</a>
+  <h2>Consult Dr. Ritu Aurora</h2><p style="margin:12px auto 22px;max-width:520px">Cataract and refractive consultations at Vision Plus Eye Centre, Noida.</p>
+  <a class="btn btn-gold" href="<?= APP_URL ?>/book-appointment">Book an Appointment</a>
 </div></div></section>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

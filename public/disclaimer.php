@@ -6,9 +6,9 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
 <section class="section"><div class="container content-body" style="max-width:800px">
 <p>The content on this website — including treatment descriptions, condition information and articles — is provided for general educational purposes only. It is not a substitute for professional medical advice, diagnosis or treatment, and it may not apply to your individual situation.</p>
 <h2>No guarantees</h2>
-<ul><li>Surgical outcomes vary between patients. No procedure can be guaranteed to be 100% successful or risk-free.</li><li>Treatment suitability depends on a detailed personal eye examination.</li><li>Premium lens options and refractive procedures are not appropriate for every patient.</li><li>Spectacles may still be needed after cataract or refractive surgery for some tasks.</li></ul>
+<ul><li>Individual care and expected outcomes depend on a clinician's assessment.</li><li>No treatment outcome can be guaranteed.</li><li>Discuss benefits, risks and alternatives with a qualified clinician before making a medical decision.</li></ul>
 <h2>Emergencies</h2>
-<p>If you experience sudden vision loss, severe eye pain, flashes of light, a curtain-like shadow over your vision, or chemical injury to the eye, seek urgent ophthalmic care immediately rather than relying on website information.</p>
+<p>This website is not an emergency service. If you need urgent medical attention, contact local emergency services or seek urgent care.</p>
 <h2>Advice</h2>
 <p>Always seek the advice of a qualified ophthalmologist with any questions you may have regarding a medical condition. Never disregard professional medical advice because of something you have read on this website.</p>
 </div></section>

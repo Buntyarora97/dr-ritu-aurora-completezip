@@ -1,0 +1,23 @@
+# Doctor profile verification report
+
+Checked on 2026-11-02. This report records what the accessible clinic sources support; it does not replace clinic records or professional credentials.
+
+| Information item | Source | Verification | Approved public wording | Status / clinic action |
+|---|---|---|---|---|
+| Name and professional role | [Vision Plus doctor profile](https://visionplus.net.in/doctors.php) | Official clinic page lists Dr. Ritu Aurora as Medical Director and Cataract & Refractive Consultant. | “Dr. Ritu Aurora, Medical Director and Cataract & Refractive Consultant at Vision Plus Eye Centre.” | Approved from the official page. |
+| Ophthalmology qualification | [Vision Plus doctor profile](https://visionplus.net.in/doctors.php) | Official profile lists “M.S. Ophthalmology”; it does not name the institution or completion year. | “M.S. Ophthalmology” | Approved as stated; do not add institution/year without evidence. |
+| Cataract and refractive focus | [Vision Plus doctor profile](https://visionplus.net.in/doctors.php) | Official page describes focus on modern cataract surgery, refractive solutions, and patient-first care. | “Clinical focus includes cataract surgery and refractive solutions.” | Approved in general terms; confirm specific procedures and availability with the clinic. |
+| Co-founder status and clinic philosophy | [Vision Plus about page](https://visionplus.net.in/about.php) | Official page identifies Dr. Ritu Aurora and Dr. Ajay Aurora as co-founders and describes the clinic's care approach. | “Co-founder of Vision Plus Eye Centre.” | Supported by the official about page. |
+| MBBS degree, institution, and year | The official doctor profile reviewed does not state these details. | Not verified from the available official page. | None yet. | Obtain and check original degree documentation before publishing. |
+| M.S. institution and completion year | Public materials in the imported project mention MAMC and 1995; the official doctor profile does not. | Not independently verified. | None yet beyond “M.S. Ophthalmology.” | Confirm using the credential. |
+| Iladevi fellowship | Imported project references historical material, but no certificate or exact dates were available. | Not verified. | None yet. | Confirm title, institution, and dates from the clinic/certificate. |
+| Medical registration | The imported project lists a council and number, but no verified current register record was obtained. | Not verified. | None yet. | Confirm the current registration record and council before publication. |
+| Previous appointments and dates | The imported project mentions Max Healthcare, MMR Eye Institute, and ICARE. No clinic-verified CV was available. | Not verified. | None yet. | Reconcile roles and dates against a clinic-approved CV. |
+| Current professional memberships | The imported project lists several organizations without supporting membership records. | Not verified. | None yet. | Confirm current status; label historical memberships accurately. |
+| FICCI contribution | The imported project references a July 2009 report; exact attribution was not verified against the original report. | Not verified. | None yet. | Confirm attribution against the source report before publishing. |
+| Doctor photographs | The official site displays photographs, but no permission to reuse those files was provided. | Not authorized for this project. | None. | Upload an approved original through the admin profile page. |
+| Addresses, clinic hours, contact channels, and doctor availability | Seed content contains clinic details; live details and Dr. Aurora's specific OPD schedule were not confirmed during this check. | Needs clinic confirmation. | Do not imply a confirmed appointment slot or schedule. | Clinic location records remain hidden unless a Super Admin verifies the current address, hours, contact channels, and doctor availability. Appointment requests can be submitted with location pending confirmation. |
+
+The accessible reference stylesheet identifies the main brand tokens as navy `#0b2a44`, teal `#0e6b6a`, gold `#c9962b`, and soft background `#f1f6f7`. The screenshot service was unavailable during this check, so visual matching was based on the reference site's published CSS rather than a captured screenshot.
+
+All imported treatments, conditions, articles, FAQs and diagnostic entries are kept in Medical Review Pending status until a Doctor Admin or Super Admin enters the reviewer, date and source references and approves publication. Unconfirmed clinic locations and imported contact details are not displayed publicly. No doctor portrait is published until an authorised original is uploaded.

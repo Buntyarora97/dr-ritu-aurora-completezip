@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
@@ -62,8 +64,8 @@ function attempt_login(string $email, string $password): bool {
 
 function audit_log(string $action, string $entity = '', int $entityId = 0): void {
     try {
-        $st = db()->prepare('INSERT INTO admin_audit_logs (user_id, action, entity, entity_id, ip_address, created_at) VALUES (?,?,?,?,?,NOW())');
-        $st->execute([admin_user()['id'] ?? null, $action, $entity, $entityId, $_SERVER['REMOTE_ADDR'] ?? '']);
+        $st = db()->prepare('INSERT INTO admin_audit_logs (user_id, action, entity, entity_id, created_at) VALUES (?,?,?,?,NOW())');
+        $st->execute([admin_user()['id'] ?? null, $action, $entity, $entityId]);
     } catch (Throwable $e) { /* fail silently */ }
 }
 
@@ -78,6 +80,6 @@ function save_upload(string $field, string $subdir = ''): ?string {
     $dir = UPLOAD_DIR . ($subdir ? '/' . $subdir : '');
     if (!is_dir($dir)) { mkdir($dir, 0755, true); }
     $name = bin2hex(random_bytes(12)) . '.' . $exts[$mime];
-    move_uploaded_file($f['tmp_name'], $dir . '/' . $name);
+    if (!move_uploaded_file($f['tmp_name'], $dir . '/' . $name)) { return null; }
     return 'storage/uploads' . ($subdir ? '/' . $subdir : '') . '/' . $name;
 }

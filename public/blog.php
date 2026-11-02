@@ -3,21 +3,22 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $page = max(1, (int)($_GET['page'] ?? 1));
 $per = 6; $off = ($page-1)*$per;
-$total = (int)db()->query("SELECT COUNT(*) FROM blog_posts WHERE status='published'")->fetchColumn();
-$st = db()->prepare("SELECT p.*, c.name AS cat FROM blog_posts p LEFT JOIN blog_categories c ON c.id=p.category_id WHERE p.status='published' ORDER BY p.published_at DESC LIMIT $per OFFSET $off");
+$approved = "status='published' AND medical_reviewer IS NOT NULL AND medical_reviewer<>'' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references<>''";
+$total = (int)db()->query("SELECT COUNT(*) FROM blog_posts WHERE $approved")->fetchColumn();
+$st = db()->prepare("SELECT p.*, c.name AS cat FROM blog_posts p LEFT JOIN blog_categories c ON c.id=p.category_id WHERE p.$approved ORDER BY p.published_at DESC LIMIT $per OFFSET $off");
 $st->execute(); $posts = $st->fetchAll();
 $pages = max(1, (int)ceil($total/$per));
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Blog</div>
   <h1>Eye Health Blog &amp; Patient Education</h1>
-  <p>Honest, medically reviewed articles on cataract surgery, lens options, LASIK, ICL and everyday eye health — written by Dr. Ritu Aurora.</p>
+  <p>Patient education articles will appear here after clinic medical review and source verification.</p>
 </div></section>
 <section class="section"><div class="container">
   <?php if (!$posts): ?><div class="empty-state">No articles published yet.</div><?php endif; ?>
   <div class="grid-3">
     <?php foreach ($posts as $p): ?>
-    <a class="card post-card" href="<?= APP_URL ?>/article.php?slug=<?= e($p['slug']) ?>" style="color:inherit">
+    <a class="card post-card" href="<?= APP_URL ?>/blog/<?= e($p['slug']) ?>" style="color:inherit">
       <span class="date"><?= e($p['cat'] ?? 'Eye Health') ?> · <?= e(date('d M Y', strtotime($p['published_at'] ?? 'now'))) ?></span>
       <h3 style="margin-top:8px"><?= e($p['title']) ?></h3>
       <p><?= e($p['excerpt']) ?></p>

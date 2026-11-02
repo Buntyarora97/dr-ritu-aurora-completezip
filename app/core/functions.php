@@ -73,21 +73,50 @@ function page_meta(string $path): array {
     } catch (Throwable $e) { return []; }
 }
 
+function page_section(string $pageSlug, string $key, string $default = ''): string {
+    try {
+        $statement = db()->prepare('SELECT content FROM page_sections WHERE page_slug=? AND section_key=? AND visible=1 LIMIT 1');
+        $statement->execute([$pageSlug, $key]);
+        $value = $statement->fetchColumn();
+        return is_string($value) && trim($value) !== '' ? $value : $default;
+    } catch (Throwable $e) { return $default; }
+}
+
+function site_origin(): string {
+    if (APP_URL !== '') { return APP_URL; }
+    $host = (string)($_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? '');
+    $host = trim(explode(',', $host)[0]);
+    if (!preg_match('/^[a-zA-Z0-9.-]+(?::[0-9]{1,5})?$/', $host)) { return ''; }
+    $forwarded = strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+    $https = $forwarded === 'https' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    return ($https ? 'https://' : 'http://') . $host;
+}
+
 function published(string $table): array {
-    $allowed = ['treatments', 'eye_conditions', 'blog_posts', 'faqs', 'testimonials', 'clinic_locations', 'videos', 'galleries'];
+    $allowed = ['treatments', 'eye_conditions', 'blog_posts', 'faqs', 'testimonials', 'clinic_locations', 'videos', 'galleries', 'diagnostic_tests'];
     if (!in_array($table, $allowed, true)) { return []; }
     try {
-        return db()->query("SELECT * FROM {$table} WHERE status = 'published' ORDER BY sort_order, id")->fetchAll();
+        $condition = match ($table) {
+            'testimonials' => "status = 'published' AND consent_verified = 1",
+            'galleries' => "status = 'published' AND consent_verified = 1",
+            'clinic_locations' => "status = 'published' AND verification_status = 'verified'",
+            'treatments', 'eye_conditions', 'blog_posts' => "status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewer <> '' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> ''",
+            'faqs', 'videos' => "status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewer <> '' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> ''",
+            'diagnostic_tests' => "status = 'published' AND verification_status = 'verified' AND medical_reviewer IS NOT NULL AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> ''",
+            default => "status = 'published'",
+        };
+        $order = in_array($table, ['videos', 'testimonials'], true) ? 'id DESC' : 'sort_order, id';
+        return db()->query("SELECT * FROM {$table} WHERE {$condition} ORDER BY {$order}")->fetchAll();
     } catch (Throwable $e) { return []; }
 }
 
 function faqs_for(string $type, int $refId = 0): array {
     try {
         if ($refId > 0) {
-            $st = db()->prepare("SELECT * FROM faqs WHERE status = 'published' AND page_type = ? AND ref_id = ? ORDER BY sort_order, id");
+            $st = db()->prepare("SELECT * FROM faqs WHERE status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewer <> '' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> '' AND page_type = ? AND ref_id = ? ORDER BY sort_order, id");
             $st->execute([$type, $refId]);
         } else {
-            $st = db()->prepare("SELECT * FROM faqs WHERE status = 'published' AND page_type = ? AND ref_id = 0 ORDER BY sort_order, id");
+            $st = db()->prepare("SELECT * FROM faqs WHERE status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewer <> '' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> '' AND page_type = ? AND COALESCE(ref_id,0) = 0 ORDER BY sort_order, id");
             $st->execute([$type]);
         }
         return $st->fetchAll();
@@ -95,7 +124,45 @@ function faqs_for(string $type, int $refId = 0): array {
 }
 
 function jsonld(array $data): string {
-    return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_SLASHES) . '</script>';
+    return '<script type="application/ld+json">' . json_encode(
+        $data,
+        JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+    ) . '</script>';
+}
+
+function media_url(?string $path): string {
+    $path = trim((string)$path);
+    if ($path === '') { return ''; }
+    if (filter_var($path, FILTER_VALIDATE_URL)) {
+        return parse_url($path, PHP_URL_SCHEME) === 'https' ? $path : '';
+    }
+    if (str_contains($path, '..') || str_contains($path, "\0")) { return ''; }
+    $prefix = 'storage/uploads/';
+    if (!str_starts_with($path, $prefix)) { return APP_URL . '/' . ltrim($path, '/'); }
+    return APP_URL . '/media.php?f=' . rawurlencode(substr($path, strlen($prefix)));
+}
+
+function form_rate_limit(string $key, int $limit = 3, int $windowSeconds = 900): bool {
+    $now = time();
+    $events = $_SESSION['form_rate_limits'][$key] ?? [];
+    $events = array_values(array_filter($events, static fn($timestamp) => is_int($timestamp) && $timestamp > $now - $windowSeconds));
+    if (count($events) >= $limit) {
+        $_SESSION['form_rate_limits'][$key] = $events;
+        return false;
+    }
+    $events[] = $now;
+    $_SESSION['form_rate_limits'][$key] = $events;
+    return true;
+}
+
+function send_security_headers(): void {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    if ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    }
 }
 
 function current_path(): string {

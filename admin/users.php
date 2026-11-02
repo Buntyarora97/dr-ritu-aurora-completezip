@@ -12,6 +12,16 @@ if (isset($_POST['save_user'])) {
     $roleId = (int)$_POST['role_id'];
     $status = (string)$_POST['status'];
     $pass = (string)($_POST['password'] ?? '');
+    $validRoles = array_map('intval', db()->query('SELECT id FROM roles')->fetchAll(PDO::FETCH_COLUMN));
+    if ($name === '' || strlen($name) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150
+        || !in_array($roleId, $validRoles, true) || !in_array($status, ['active', 'disabled'], true)) {
+        flash('error', 'Enter a valid name, email, role, and status.');
+        redirect(APP_URL . '/admin/users.php');
+    }
+    if (($id === 0 || $pass !== '') && strlen($pass) < 12) {
+        flash('error', 'Passwords must be at least 12 characters.');
+        redirect(APP_URL . '/admin/users.php');
+    }
     if ($id > 0) {
         if ($pass !== '') {
             db()->prepare('UPDATE admin_users SET name=?, email=?, role_id=?, status=?, password_hash=? WHERE id=?')
@@ -23,7 +33,6 @@ if (isset($_POST['save_user'])) {
         audit_log('update','admin_users',$id);
         flash('success','User updated.');
     } else {
-        if (strlen($pass) < 8) { flash('error','Password must be at least 8 characters.'); redirect(APP_URL.'/admin/users.php'); }
         db()->prepare('INSERT INTO admin_users (name,email,password_hash,role_id,status) VALUES (?,?,?,?,?)')
             ->execute([$name, $email, password_hash($pass, PASSWORD_DEFAULT), $roleId, $status]);
         audit_log('create','admin_users',(int)db()->lastInsertId());
@@ -52,7 +61,7 @@ if (isset($_GET['add']) || $edit):
     <div class="field"><label>Email</label><input type="email" name="email" required value="<?= e($edit['email'] ?? '') ?>"></div>
     <div class="field"><label>Role</label><select name="role_id"><?php foreach ($roles as $r): ?><option value="<?= (int)$r['id'] ?>" <?= ($edit['role_id'] ?? 0)==$r['id']?'selected':'' ?>><?= e($r['role_name']) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Status</label><select name="status"><option value="active" <?= ($edit['status'] ?? '')==='active'?'selected':'' ?>>Active</option><option value="disabled" <?= ($edit['status'] ?? '')==='disabled'?'selected':'' ?>>Disabled</option></select></div>
-    <div class="field"><label>Password <?= $edit ? '(leave blank to keep current)' : '' ?></label><input type="password" name="password" <?= $edit ? '' : 'required' ?> minlength="8"></div>
+    <div class="field"><label>Password <?= $edit ? '(leave blank to keep current)' : '' ?></label><input type="password" name="password" autocomplete="new-password" <?= $edit ? '' : 'required' ?> minlength="12"></div>
   </div>
   <button class="btn btn-primary">Save</button> <a class="btn btn-ghost" href="users.php">Cancel</a></form>
 </div>
@@ -69,7 +78,7 @@ if (isset($_GET['add']) || $edit):
     <td class="actions">
       <a class="btn btn-ghost btn-sm" href="?edit=<?= (int)$x['id'] ?>">Edit</a>
       <?php if ((int)$x['id'] !== (int)$u['id']): ?>
-      <form method="post" onsubmit="return confirm('Delete this user?')"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$x['id'] ?>"><button class="btn btn-danger btn-sm">Del</button></form>
+      <form method="post"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$x['id'] ?>"><button class="btn btn-danger btn-sm">Del</button></form>
       <?php endif; ?>
     </td>
   </tr>
