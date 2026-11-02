@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Block direct access to sensitive file types
+<FilesMatch "\.(sql|md|env)$">
+  Require all denied
+</FilesMatch>
+
+# Pretty URLs (optional — ?slug= links work everywhere)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^treatments/([a-z0-9-]+)/?$ treatment.php?slug=$1 [L,QSA]
+RewriteRule ^eye-conditions/([a-z0-9-]+)/?$ condition.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ article.php?slug=$1 [L,QSA]

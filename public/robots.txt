@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /app/
+Disallow: /storage/
+Sitemap: https://www.drrituaurora.in/sitemap.php
