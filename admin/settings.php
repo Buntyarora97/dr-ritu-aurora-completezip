@@ -55,11 +55,11 @@ $seoRows = db()->query('SELECT * FROM seo_metadata ORDER BY page_path')->fetchAl
     <div class="form-2">
       <div class="field"><label>Site Name</label><input name="s[site_name]" value="<?= e($settings['site_name'] ?? '') ?>"></div>
       <div class="notice" style="grid-column:1/-1">Public contact details and hours are managed in Clinic Locations and remain hidden until a Super Admin verifies them.</div>
-      <div class="field"><label>Primary Teal (hex)</label><input name="s[primary_color]" value="<?= e($settings['primary_color'] ?? '#0e6b6a') ?>"></div>
-      <div class="field"><label>Dark Teal (hex)</label><input name="s[primary_dark]" value="<?= e($settings['primary_dark'] ?? '#095958') ?>"></div>
-      <div class="field"><label>Navy (hex)</label><input name="s[brand_navy]" value="<?= e($settings['brand_navy'] ?? '#0b2a44') ?>"></div>
-      <div class="field"><label>Gold (hex)</label><input name="s[brand_gold]" value="<?= e($settings['brand_gold'] ?? '#c9962b') ?>"></div>
-      <div class="field"><label>Soft Background (hex)</label><input name="s[brand_soft]" value="<?= e($settings['brand_soft'] ?? '#f1f6f7') ?>"></div>
+      <div class="field"><label>Primary Blue (hex)</label><input name="s[primary_color]" value="<?= e($settings['primary_color'] ?? '#174783') ?>"></div>
+      <div class="field"><label>Dark Blue (hex)</label><input name="s[primary_dark]" value="<?= e($settings['primary_dark'] ?? '#103762') ?>"></div>
+      <div class="field"><label>Brand Blue (hex)</label><input name="s[brand_navy]" value="<?= e($settings['brand_navy'] ?? '#174783') ?>"></div>
+      <div class="field"><label>Accent Orange (hex)</label><input name="s[brand_gold]" value="<?= e($settings['brand_gold'] ?? '#ed741e') ?>"></div>
+      <div class="field"><label>Soft Blue Background (hex)</label><input name="s[brand_soft]" value="<?= e($settings['brand_soft'] ?? '#f1f6fb') ?>"></div>
       <div class="field" style="grid-column:1/-1"><label>Appointment Categories (pipe-separated)</label><textarea name="s[appointment_categories]" rows="3"><?= e($settings['appointment_categories'] ?? '') ?></textarea></div>
     </div>
     <button class="btn btn-primary" name="save_settings" value="1">Save Settings</button>

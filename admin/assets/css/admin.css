@@ -1,4 +1,4 @@
-:root{--primary:#0e6b6a;--primary-dark:#095958;--navy:#0b2a44;--bg:#f1f6f7;--line:#dce8ea;--text:#1c2b36;--muted:#566874;--gold:#c9962b;--radius:14px;--shadow:0 8px 24px rgba(11,42,68,.08);--font:'DM Sans','Segoe UI',system-ui,Arial,sans-serif}
+:root{--primary:#174783;--primary-dark:#103762;--navy:#174783;--bg:#f1f6fb;--line:#d9e3ee;--text:#203349;--muted:#5d6f82;--gold:#ed741e;--radius:14px;--shadow:0 8px 24px rgba(23,71,131,.09);--font:'DM Sans','Segoe UI',system-ui,Arial,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font);background:var(--bg);color:var(--text)}
 a{color:var(--primary);text-decoration:none}
@@ -12,6 +12,9 @@ a{color:var(--primary);text-decoration:none}
 .sidebar .brand{display:flex;gap:10px;align-items:center;padding:0 22px 22px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
 .sidebar .brand strong{color:#fff;font-size:.98rem;display:block}
 .sidebar .brand span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.sidebar .brand{flex-direction:column;align-items:flex-start;gap:9px}
+.admin-brand-logo{display:block;width:min(100%,205px);height:auto;border-radius:4px}
+.admin-login-logo{display:block;width:min(100%,260px);height:auto;margin:0 auto 16px;border-radius:4px}
 .sidebar nav a{display:block;padding:11px 22px;color:#b9cdd4;font-size:.92rem;font-weight:600}
 .sidebar nav a:hover{background:rgba(255,255,255,.06);color:#fff}
 .sidebar nav a.active{background:var(--primary);color:#fff;border-left:4px solid #fff}

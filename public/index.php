@@ -47,12 +47,9 @@ try {
     </div>
     <div class="hero-photo">
       <div class="frame">
-        <?php if (!empty($doc['hero_photo'])): ?>
-          <img src="<?= e(media_url($doc['hero_photo'])) ?>" alt="<?= e($doc['full_name']) ?>" style="width:100%;height:100%;object-fit:cover">
-        <?php else: ?>
-          <span class="ph-initials">Dr. RA</span>
-          <span class="ph-label">Authentic photograph<br>placeholder — upload via Admin Panel</span>
-        <?php endif; ?>
+          <img src="<?= APP_URL ?>/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp"
+               alt="Dr. Ritu Aurora in the Vision Plus Eye Centre examination room"
+               width="1536" height="1024" fetchpriority="high">
       </div>
       <div class="badge">
         <span class="ic" aria-hidden="true">VP</span>
@@ -76,12 +73,9 @@ try {
   <div class="container split">
     <div>
       <div class="about-photo">
-        <?php if (!empty($doc['photo'])): ?>
-          <img src="<?= e(media_url($doc['photo'])) ?>" alt="<?= e($doc['full_name']) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:26px">
-        <?php else: ?>
-          <span class="ph-initials">Dr. RA</span>
-          <span class="ph-sub">Dr. Ritu Aurora<br>Medical Director</span>
-        <?php endif; ?>
+        <img src="<?= APP_URL ?>/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp"
+             alt="Dr. Ritu Aurora at Vision Plus Eye Centre"
+             width="1024" height="1536" loading="lazy">
       </div>
       <p class="photo-note">Clinical focus: cataract and refractive eye-care consultations</p>
     </div>

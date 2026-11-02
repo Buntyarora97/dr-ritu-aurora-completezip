@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><title>Admin Login — Dr. Ritu Aurora</title><link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/assets/favicon.svg"><link rel="stylesheet" href="<?= APP_URL ?>/admin/assets/css/admin.css"></head>
 <body class="login-wrap">
   <form class="login-card" method="post">
-    <span class="brand-mark">RA</span>
+    <img class="admin-login-logo" src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre — See Better, Feel Better" width="250" height="67">
     <h1>Website Administration</h1>
     <p>Dr. Ritu Aurora · Vision Plus Eye Centre, Noida</p>
     <?php if ($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?>

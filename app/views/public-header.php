@@ -21,16 +21,16 @@ $brandColor = static function (string $key, string $default): string {
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : $default;
 };
 $brandTokens = [
-    '--teal:' . $brandColor('primary_color', '#0e6b6a'),
-    '--primary:' . $brandColor('primary_color', '#0e6b6a'),
-    '--primary-dark:' . $brandColor('primary_dark', '#095958'),
-    '--navy:' . $brandColor('brand_navy', '#0b2a44'),
-    '--gold:' . $brandColor('brand_gold', '#c9962b'),
-    '--mist:' . $brandColor('brand_soft', '#f1f6f7'),
-    '--bg-soft:' . $brandColor('brand_soft', '#f1f6f7'),
+    '--teal:' . $brandColor('primary_color', '#174783'),
+    '--primary:' . $brandColor('primary_color', '#174783'),
+    '--primary-dark:' . $brandColor('primary_dark', '#103762'),
+    '--navy:' . $brandColor('brand_navy', '#174783'),
+    '--gold:' . $brandColor('brand_gold', '#ed741e'),
+    '--mist:' . $brandColor('brand_soft', '#f1f6fb'),
+    '--bg-soft:' . $brandColor('brand_soft', '#f1f6fb'),
 ];
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,17 +40,48 @@ $brandTokens = [
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
 <meta property="og:type" content="website">
+<meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/vision-plus-logo.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/assets/favicon.svg">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
+<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/vision-plus-theme.css">
 <style>:root{<?= e(implode(';', $brandTokens)) ?>}</style>
-<?= jsonld([
+<?php
+$physicianId = $siteOrigin . '/#physician';
+$websiteId = $siteOrigin . '/#website';
+$profilePage = in_array(current_path(), ['/', '/about-dr-ritu-aurora', '/about-dr-ritu-aurora.php'], true);
+echo jsonld([
   '@context' => 'https://schema.org',
-  '@type' => 'Physician',
-  'name' => 'Dr. Ritu Aurora',
-  'medicalSpecialty' => 'Ophthalmology',
-  'url' => $siteOrigin,
-  'worksFor' => ['@type' => 'MedicalClinic', 'name' => 'Vision Plus Eye Centre'],
-]) ?>
+  '@graph' => [
+    [
+      '@type' => 'WebSite',
+      '@id' => $websiteId,
+      'url' => $siteOrigin,
+      'name' => 'Dr. Ritu Aurora',
+      'inLanguage' => 'en-IN',
+    ],
+    [
+      '@type' => 'Physician',
+      '@id' => $physicianId,
+      'name' => $doc['full_name'] ?? 'Dr. Ritu Aurora',
+      'medicalSpecialty' => 'Ophthalmology',
+      'url' => $siteOrigin,
+      'image' => $siteOrigin . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp',
+      'worksFor' => ['@type' => 'MedicalClinic', 'name' => 'Vision Plus Eye Centre'],
+    ],
+    [
+      '@type' => $profilePage ? 'ProfilePage' : 'WebPage',
+      '@id' => $canonical . '#webpage',
+      'url' => $canonical,
+      'name' => $pageTitle,
+      'description' => $pageDesc,
+      'inLanguage' => 'en-IN',
+      'isPartOf' => ['@id' => $websiteId],
+      'mainEntity' => ['@id' => $physicianId],
+    ],
+  ],
+]);
+?>
 </head>
 <body>
   <div class="topstrip">
@@ -64,11 +95,11 @@ $brandTokens = [
 </div>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="<?= APP_URL ?>/">
-      <span class="brand-mark" aria-hidden="true">RA</span>
+    <a class="brand" href="<?= APP_URL ?>/" aria-label="Dr. Ritu Aurora at Vision Plus Eye Centre">
+      <img class="brand-logo" src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre — See Better, Feel Better">
       <span class="brand-text">
         <strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong>
-        <span><?= e($doc['designation'] ?? 'Medical Director | Cataract & Refractive Consultant') ?></span>
+        <span>Ophthalmologist &amp; Eye Surgeon · Noida</span>
       </span>
     </a>
     <input type="checkbox" id="nav-check">

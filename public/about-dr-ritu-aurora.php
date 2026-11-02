@@ -20,11 +20,9 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
   <div class="container split">
     <div>
       <div class="about-photo">
-        <?php if (!empty($doc['photo'])): ?>
-          <img src="<?= e(media_url($doc['photo'])) ?>" alt="<?= e($doc['full_name']) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:26px">
-        <?php else: ?>
-          <span class="ph-initials">Dr. RA</span><span class="ph-sub">Dr. Ritu Aurora</span>
-        <?php endif; ?>
+        <img src="<?= APP_URL ?>/assets/images/professional-eye-clinic-examination-room-1793612074389.webp"
+             alt="Dr. Ritu Aurora at work in an eye examination room"
+             width="1024" height="1536" loading="lazy">
       </div>
     </div>
     <div class="content-body">

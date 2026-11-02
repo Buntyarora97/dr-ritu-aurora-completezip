@@ -16,7 +16,10 @@ $cur = basename($_SERVER['PHP_SELF']);
 </head><body>
 <div class="admin-shell">
 <aside class="sidebar">
-  <div class="brand"><span class="brand-mark">RA</span><span><strong>Dr. Ritu Aurora</strong><span>Website Admin</span></span></div>
+  <div class="brand">
+    <img class="admin-brand-logo" src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre">
+    <span><strong>Dr. Ritu Aurora</strong><span>Website Admin</span></span>
+  </div>
   <nav>
     <a href="dashboard.php" class="<?= $cur==='dashboard.php'?'active':'' ?>">Dashboard</a>
     <a href="appointments.php" class="<?= $cur==='appointments.php'?'active':'' ?>">Appointments</a>

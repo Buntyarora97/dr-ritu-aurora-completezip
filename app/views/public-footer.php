@@ -12,6 +12,9 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
   <div class="container">
     <div class="footer-grid">
       <div>
+        <a class="footer-brand" href="<?= APP_URL ?>/" aria-label="Vision Plus Eye Centre home">
+          <img src="<?= APP_URL ?>/assets/images/vision-plus-logo.webp" alt="Vision Plus Eye Centre — See Better, Feel Better" loading="lazy">
+        </a>
         <h4><?= e(get_doctor()['full_name'] ?? 'Dr. Ritu Aurora') ?></h4>
         <p style="font-size:.92rem;margin-bottom:14px"><?= e(get_doctor()['designation'] ?? 'Medical Director | Cataract & Refractive Consultant') ?><br>Vision Plus Eye Centre, Noida</p>
         <p style="font-size:.85rem">Ophthalmologist &amp; Eye Surgeon · Noida</p>
@@ -31,7 +34,7 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
         <?php foreach ($locs as $l): ?>
           <p style="font-size:.85rem;margin-top:10px"><?= e($l['name']) ?><br><?= e($l['address']) ?></p>
         <?php endforeach; ?>
-        <?php if (!$locs): ?><p>Clinic contact and location details are being confirmed. <a href="<?= APP_URL ?>/contact.php">Send an enquiry</a>.</p><?php endif; ?>
+        <?php if (!$locs): ?><p>Clinic contact and location details are being confirmed. <a href="<?= APP_URL ?>/contact.php">Send an enquiry</a></p><?php endif; ?>
       </div>
     </div>
     <div class="footer-bottom">
