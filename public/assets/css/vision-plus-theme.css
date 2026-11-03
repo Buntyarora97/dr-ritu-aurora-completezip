@@ -454,14 +454,19 @@ button, input, select, textarea { font: inherit; }
 }
 
 .about-photo {
+  position: relative;
   display: block;
   overflow: hidden;
   padding: 0;
+  aspect-ratio: 4 / 4.5;
 }
 .about-photo img {
+  position: absolute;
+  inset: 8px;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 22%;
+  border-radius: 160px 160px 8px 8px;
 }

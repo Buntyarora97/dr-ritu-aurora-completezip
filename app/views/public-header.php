@@ -6,16 +6,65 @@ require_once dirname(__DIR__, 2) . '/app/core/functions.php';
 send_security_headers();
 
 $doc = get_doctor();
-$meta = page_meta(current_path());
+$path = current_path();
+$meta = page_meta($path);
+$standardSeo = [
+    '/' => [
+        'meta_title' => 'Dr. Ritu Aurora | Cataract & Refractive Consultant, Noida',
+        'meta_description' => 'Dr. Ritu Aurora is Medical Director and Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida. Book through the Vision Plus appointment system.',
+    ],
+    '/about' => [
+        'meta_title' => 'About Dr. Ritu Aurora | Vision Plus Eye Centre',
+        'meta_description' => 'View Dr. Ritu Aurora’s professional profile and verified information from Vision Plus Eye Centre, Noida.',
+    ],
+    '/contact' => [
+        'meta_title' => 'Contact & Centre Timings | Dr. Ritu Aurora',
+        'meta_description' => 'Contact Vision Plus Eye Centre in Sector 51, Noida or Noida Extension. Check centre hours, directions and book Dr. Ritu Aurora.',
+    ],
+    '/faq' => [
+        'meta_title' => 'FAQs | Dr. Ritu Aurora, Vision Plus Eye Centre',
+        'meta_description' => 'Answers to common questions about contacting Vision Plus Eye Centre and booking a consultation with Dr. Ritu Aurora.',
+    ],
+    '/patient-guides' => [
+        'meta_title' => 'Eye Health Guides | Dr. Ritu Aurora',
+        'meta_description' => 'Patient guide topics planned for review by Dr. Ritu Aurora at Vision Plus Eye Centre, Noida.',
+    ],
+    '/privacy-policy' => [
+        'meta_title' => 'Privacy Policy | Dr. Ritu Aurora',
+        'meta_description' => 'How this website handles essential session data and links appointment enquiries to Vision Plus Eye Centre.',
+    ],
+    '/medical-disclaimer' => [
+        'meta_title' => 'Medical Disclaimer | Dr. Ritu Aurora',
+        'meta_description' => 'Important information about educational content and contacting a qualified eye-care professional.',
+    ],
+];
+$meta = array_merge($meta, $standardSeo[$path] ?? []);
 $siteOrigin = site_origin();
-$pageTitle = $meta['meta_title'] ?? ($seoTitle ?? ($doc['meta_title'] ?? 'Dr. Ritu Aurora | Cataract & Refractive Specialist in Noida'));
-$pageDesc  = $meta['meta_description'] ?? ($seoDescription ?? 'Dr. Ritu Aurora — Medical Director and Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida.');
-$canonical = (isset($meta['canonical']) && $meta['canonical']) ? $meta['canonical'] : $siteOrigin . current_path();
-$verifiedLocations = published('clinic_locations');
+$pageTitle = $seoTitle ?? ($meta['meta_title'] ?? ($doc['meta_title'] ?? 'Dr. Ritu Aurora | Vision Plus Eye Centre, Noida'));
+$pageDesc  = $seoDescription ?? ($meta['meta_description'] ?? 'Dr. Ritu Aurora at Vision Plus Eye Centre, Noida. Book a consultation through the clinic appointment system.');
+$canonicalPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
+$canonical = (isset($meta['canonical']) && $meta['canonical']) ? $meta['canonical'] : $siteOrigin . $canonicalPath;
+$verifiedLocations = official_clinic_locations();
 $sitePhone = (string)($verifiedLocations[0]['phone1'] ?? '');
 $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);
-$navItems = [];
-try { $navItems = db()->query("SELECT * FROM navigation_items WHERE menu_area='header' AND status='published' ORDER BY sort_order")->fetchAll(); } catch (Throwable $e) {}
+$requestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$requestHost = preg_replace('/:\d+$/', '', $requestHost);
+$isFinalHost = in_array($requestHost, ['drrituaurora.com', 'www.drrituaurora.com'], true);
+$requiresClinicalReview = !empty($pageNeedsClinicalReview)
+    || in_array($path, ['/', '/about', '/faq', '/patient-guides'], true)
+    || blueprint_page_for_path($path) !== null;
+$requiresLegalReview = in_array($path, ['/privacy-policy', '/medical-disclaimer'], true);
+$noindex = !empty($pageNoindex)
+    || !$isFinalHost
+    || ($requiresClinicalReview && setting('clinical_content_approved') !== '1')
+    || ($requiresLegalReview && setting('legal_content_approved') !== '1');
+$robotsDirective = $noindex ? 'noindex,follow' : 'index,follow';
+$navItems = [
+    ['label' => 'About', 'url' => '/about/'],
+    ['label' => 'Treatments', 'url' => '/#treatments'],
+    ['label' => 'Guides', 'url' => '/patient-guides/'],
+    ['label' => 'Contact', 'url' => '/contact/'],
+];
 $brandColor = static function (string $key, string $default): string {
     $value = setting($key, $default);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : $default;
@@ -36,6 +85,7 @@ $brandTokens = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDesc) ?>">
+<meta name="robots" content="<?= e($robotsDirective) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
@@ -49,7 +99,20 @@ $brandTokens = [
 <?php
 $physicianId = $siteOrigin . '/#physician';
 $websiteId = $siteOrigin . '/#website';
-$profilePage = in_array(current_path(), ['/', '/about-dr-ritu-aurora', '/about-dr-ritu-aurora.php'], true);
+$clinicId = 'https://visionplus.net.in/#clinic';
+$profilePage = in_array($path, ['/', '/about'], true);
+$schemaPageType = $pageStructuredType ?? ($profilePage ? 'ProfilePage' : 'WebPage');
+$clinicAddresses = [];
+foreach ($verifiedLocations as $location) {
+  $clinicAddresses[] = [
+    '@type' => 'PostalAddress',
+    'streetAddress' => $location['address'],
+    'addressLocality' => str_contains($location['name'], 'Sector 51') ? 'Noida' : 'Greater Noida West',
+    'addressRegion' => 'Uttar Pradesh',
+    'postalCode' => str_contains($location['name'], 'Sector 51') ? '201301' : '201309',
+    'addressCountry' => 'IN',
+  ];
+}
 echo jsonld([
   '@context' => 'https://schema.org',
   '@graph' => [
@@ -65,12 +128,21 @@ echo jsonld([
       '@id' => $physicianId,
       'name' => $doc['full_name'] ?? 'Dr. Ritu Aurora',
       'medicalSpecialty' => 'Ophthalmology',
-      'url' => $siteOrigin,
+      'url' => $siteOrigin . '/about/',
       'image' => $siteOrigin . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp',
-      'worksFor' => ['@type' => 'MedicalClinic', 'name' => 'Vision Plus Eye Centre'],
+      'worksFor' => ['@id' => $clinicId],
     ],
     [
-      '@type' => $profilePage ? 'ProfilePage' : 'WebPage',
+      '@type' => 'MedicalClinic',
+      '@id' => $clinicId,
+      'name' => 'Vision Plus Eye Centre',
+      'url' => 'https://visionplus.net.in/',
+      'telephone' => '+91-8800313134',
+      'email' => 'wecare@visionplus.net.in',
+      'address' => $clinicAddresses,
+    ],
+    [
+      '@type' => $schemaPageType,
       '@id' => $canonical . '#webpage',
       'url' => $canonical,
       'name' => $pageTitle,
@@ -81,15 +153,50 @@ echo jsonld([
     ],
   ],
 ]);
+$faqItems = match ($path) {
+  '/' => faqs_for('homepage'),
+  '/faq' => all_approved_faqs(),
+  default => [],
+};
+if ($faqItems) {
+  echo jsonld([
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => array_map(static fn(array $faq): array => [
+      '@type' => 'Question',
+      'name' => $faq['question'],
+      'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer']],
+    ], $faqItems),
+  ]);
+}
+if ($path !== '/') {
+  $label = match ($path) {
+    '/about' => 'About Dr. Ritu Aurora',
+    '/contact' => 'Contact',
+    '/faq' => 'FAQs',
+    '/patient-guides' => 'Patient Guides',
+    '/privacy-policy' => 'Privacy Policy',
+    '/medical-disclaimer' => 'Medical Disclaimer',
+    default => ucwords(str_replace('-', ' ', basename($path))),
+  };
+  echo jsonld([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+      ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteOrigin . '/'],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => $label, 'item' => $canonical],
+    ],
+  ]);
+}
 ?>
 </head>
 <body>
   <div class="topstrip">
   <div class="container">
-    <div><strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong> · Cataract &amp; Refractive Consultant · Noida</div>
+    <div><strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong> · Cataract &amp; Refractive Consultant · Vision Plus Eye Centre</div>
     <div class="ts-right">
       <?php if ($sitePhone): ?><span><a href="tel:<?= e($telPhone) ?>"><?= e($sitePhone) ?></a></span><?php endif; ?>
-      <?php if (!empty($verifiedLocations[0]['hours_weekday'])): ?><span><?= e($verifiedLocations[0]['hours_weekday']) ?></span><?php else: ?><span>Clinic contact and hours are being confirmed</span><?php endif; ?>
+      <span>Sector 51 centre hours: <?= e($verifiedLocations[0]['hours_weekday'] ?? '') ?> · <?= e($verifiedLocations[0]['hours_sunday'] ?? '') ?></span>
     </div>
   </div>
 </div>
@@ -99,7 +206,7 @@ echo jsonld([
       <img class="brand-logo" src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900">
       <span class="brand-text">
         <strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong>
-        <span>Ophthalmologist &amp; Eye Surgeon · Noida</span>
+      <span>Cataract &amp; Refractive Consultant · Vision Plus Eye Centre</span>
       </span>
     </a>
     <input type="checkbox" id="nav-check">
@@ -111,7 +218,7 @@ echo jsonld([
       <?php endforeach; ?>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="<?= APP_URL ?>/book-appointment">Book Appointment</a>
+      <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>
     </div>
   </div>
 </header>

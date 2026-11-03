@@ -73,6 +73,38 @@ function page_meta(string $path): array {
     } catch (Throwable $e) { return []; }
 }
 
+function seo_blueprint(): array {
+    static $blueprint = null;
+    if ($blueprint === null) {
+        $blueprint = require dirname(__DIR__) . '/data/seo-blueprint.php';
+    }
+    return $blueprint;
+}
+
+function official_clinic_locations(): array {
+    static $locations = null;
+    if ($locations === null) {
+        $locations = require dirname(__DIR__) . '/data/clinic-directory.php';
+    }
+    return $locations;
+}
+
+function visionplus_booking_url(string $campaign = 'doctor-site'): string {
+    $campaign = preg_replace('/[^a-z0-9_-]/i', '-', trim($campaign)) ?: 'doctor-site';
+    return 'https://visionplus.net.in/appointment.php?' . http_build_query([
+        'doctor' => 'Dr. Ritu Aurora',
+        'utm_source' => 'drrituaurora.com',
+        'utm_medium' => 'referral',
+        'utm_campaign' => $campaign,
+    ]);
+}
+
+function blueprint_page_for_path(string $path): ?array {
+    $slug = trim($path, '/');
+    $page = seo_blueprint()['pages'][$slug] ?? null;
+    return is_array($page) ? $page : null;
+}
+
 function page_section(string $pageSlug, string $key, string $default = ''): string {
     try {
         $statement = db()->prepare('SELECT content FROM page_sections WHERE page_slug=? AND section_key=? AND visible=1 LIMIT 1');
@@ -120,6 +152,12 @@ function faqs_for(string $type, int $refId = 0): array {
             $st->execute([$type]);
         }
         return $st->fetchAll();
+    } catch (Throwable $e) { return []; }
+}
+
+function all_approved_faqs(): array {
+    try {
+        return db()->query("SELECT * FROM faqs WHERE status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewer <> '' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references <> '' ORDER BY page_type, sort_order, id")->fetchAll();
     } catch (Throwable $e) { return []; }
 }
 

@@ -4,30 +4,31 @@ require_once dirname(__DIR__) . '/app/config/config.php';
 require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 header('Content-Type: application/xml; charset=utf-8');
-$urls = [
-    '/',
-    '/about-dr-ritu-aurora',
-    '/qualifications',
-    '/achievements',
-    '/treatments',
-    '/eye-conditions',
-    '/diagnostics',
-    '/patient-resources',
-    '/videos.php',
-    '/gallery.php',
-    '/research',
-    '/blog',
-    '/book-appointment',
-    '/locations.php',
-    '/contact.php',
-    '/faq.php',
-    '/privacy.php',
-    '/disclaimer.php',
-    '/terms.php',
-];
-foreach (db()->query("SELECT slug FROM treatments WHERE status='published' AND medical_reviewer IS NOT NULL AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL") as $r) { $urls[] = '/treatments/' . rawurlencode($r['slug']); }
-foreach (db()->query("SELECT slug FROM eye_conditions WHERE status='published' AND medical_reviewer IS NOT NULL AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL") as $r) { $urls[] = '/eye-conditions/' . rawurlencode($r['slug']); }
-foreach (db()->query("SELECT slug FROM blog_posts WHERE status='published' AND medical_reviewer IS NOT NULL AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL") as $r) { $urls[] = '/blog/' . rawurlencode($r['slug']); }
+$host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+$isFinalHost = in_array($host, ['drrituaurora.com', 'www.drrituaurora.com'], true);
+$clinicalApproved = setting('clinical_content_approved') === '1';
+$legalApproved = setting('legal_content_approved') === '1';
+$blueprintFaqs = seo_blueprint()['faqs'];
+$homeQuestions = array_values(array_filter($blueprintFaqs, static fn(array $faq): bool => str_contains($faq['page'], 'Home')));
+$approvedHomeQuestions = array_unique(array_map(
+    static fn(array $faq): string => strtolower(trim((string)$faq['question'])),
+    faqs_for('homepage')
+));
+$approvedFaqQuestions = array_unique(array_map(
+    static fn(array $faq): string => strtolower(trim((string)$faq['question'])),
+    all_approved_faqs()
+));
+$urls = [];
+if ($isFinalHost) {
+    if ($clinicalApproved) {
+        $urls[] = '/about/';
+        if (count($approvedHomeQuestions) >= count($homeQuestions)) { $urls[] = '/'; }
+        if (count($approvedFaqQuestions) >= count($blueprintFaqs)) { $urls[] = '/faq/'; }
+    }
+    $urls[] = '/contact/';
+    if ($legalApproved) { $urls[] = '/privacy-policy/'; $urls[] = '/medical-disclaimer/'; }
+}
+$urls = array_values(array_unique($urls));
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $u) {

@@ -1,9 +1,17 @@
 <?php
-$footNav = [];
-try { $footNav = db()->query("SELECT * FROM navigation_items WHERE menu_area='footer' AND status='published' ORDER BY sort_order LIMIT 6")->fetchAll(); } catch (Throwable $e) {}
-$footNav2 = [];
-try { $footNav2 = db()->query("SELECT * FROM navigation_items WHERE menu_area='footer' AND status='published' ORDER BY sort_order LIMIT 20 OFFSET 6")->fetchAll(); } catch (Throwable $e) {}
-$locs = published('clinic_locations');
+$footNav = [
+  ['label' => 'About Dr. Aurora', 'url' => '/about/'],
+  ['label' => 'Specialist topics', 'url' => '/#treatments'],
+  ['label' => 'Patient guides', 'url' => '/patient-guides/'],
+  ['label' => 'FAQs', 'url' => '/faq/'],
+  ['label' => 'Contact', 'url' => '/contact/'],
+];
+$footNav2 = [
+  ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
+  ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
+  ['label' => 'Vision Plus Eye Centre', 'url' => 'https://visionplus.net.in/'],
+];
+$locs = official_clinic_locations();
 $sitePhone = (string)($locs[0]['phone1'] ?? '');
 $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);
 $siteEmail = (string)($locs[0]['email'] ?? '');
@@ -16,8 +24,8 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
           <img src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900" loading="lazy">
         </a>
         <h4><?= e(get_doctor()['full_name'] ?? 'Dr. Ritu Aurora') ?></h4>
-        <p style="font-size:.92rem;margin-bottom:14px"><?= e(get_doctor()['designation'] ?? 'Medical Director | Cataract & Refractive Consultant') ?><br>Vision Plus Eye Centre, Noida</p>
-        <p style="font-size:.85rem">Ophthalmologist &amp; Eye Surgeon · Noida</p>
+        <p style="font-size:.92rem;margin-bottom:14px">Medical Director · Cataract &amp; Refractive Consultant<br>Vision Plus Eye Centre, Noida</p>
+        <p style="font-size:.85rem">M.S. Ophthalmology · Noida</p>
       </div>
       <div>
         <h4>Quick Links</h4>
@@ -32,21 +40,21 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
         <?php if ($sitePhone): ?><a href="tel:<?= e($telPhone) ?>">Appointment: <?= e($sitePhone) ?></a><?php endif; ?>
         <?php if ($siteEmail): ?><a href="mailto:<?= e($siteEmail) ?>"><?= e($siteEmail) ?></a><?php endif; ?>
         <?php foreach ($locs as $l): ?>
-          <p style="font-size:.85rem;margin-top:10px"><?= e($l['name']) ?><br><?= e($l['address']) ?></p>
+          <p style="font-size:.85rem;margin-top:10px"><?= e($l['name']) ?><br><?= e($l['address']) ?><br><?= e($l['hours_weekday']) ?> · <?= e($l['hours_sunday']) ?></p>
         <?php endforeach; ?>
-        <?php if (!$locs): ?><p>Clinic contact and location details are being confirmed. <a href="<?= APP_URL ?>/contact.php">Send an enquiry</a></p><?php endif; ?>
+        <a href="<?= e(visionplus_booking_url('footer')) ?>" target="_blank" rel="noopener noreferrer">Book at Vision Plus</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> Dr. Ritu Aurora · Vision Plus Eye Centre, Noida. All rights reserved.</span>
-      <span><a href="<?= APP_URL ?>/privacy.php">Privacy</a> · <a href="<?= APP_URL ?>/disclaimer.php">Disclaimer</a></span>
+      <span><a href="<?= APP_URL ?>/privacy-policy/">Privacy</a> · <a href="<?= APP_URL ?>/medical-disclaimer/">Medical disclaimer</a></span>
     </div>
   </div>
 </footer>
 <div class="action-bar">
-  <?php if ($sitePhone): ?><a class="call" href="tel:<?= e($telPhone) ?>">Call</a><?php else: ?><a class="call" href="<?= APP_URL ?>/contact.php">Contact</a><?php endif; ?>
-  <a href="<?= APP_URL ?>/contact.php">Message</a>
-  <a class="appt" href="<?= APP_URL ?>/book-appointment">Appointment</a>
+  <a class="call" href="tel:<?= e($telPhone) ?>">Call</a>
+  <a href="https://wa.me/918800313134" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="appt" href="<?= e(visionplus_booking_url('mobile-bar')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="mobile-bar">Book</a>
 </div>
 </body>
 </html>
