@@ -16,7 +16,7 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     <p><?= e($doc['designation']) ?> · Ophthalmologist &amp; Eye Surgeon · Vision Plus Eye Centre, Noida</p>
   </div>
 </section>
-<section class="section">
+<section class="section" id="profile">
   <div class="container split">
     <div>
       <div class="about-photo">
@@ -32,7 +32,7 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     </div>
   </div>
 </section>
-<section class="section soft">
+<section class="section soft" id="qualifications">
   <div class="container split">
     <div>
       <span class="eyebrow">Qualifications &amp; Education</span>
@@ -65,17 +65,19 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     </div>
   </div>
 </section>
-<?php if ($awards || $contribs): ?>
-<section class="section">
+<section class="section" id="achievements">
   <div class="container">
     <div class="center" style="margin-bottom:40px"><span class="eyebrow">Recognition</span><h2 class="section-title">Achievements &amp; Contributions</h2></div>
+    <?php if ($awards || $contribs): ?>
     <div class="grid-2">
       <?php foreach ($awards as $a): ?><div class="card"><h3><?= e($a['title']) ?></h3><p><?= e($a['awarding_body']) ?> <?= $a['year'] ? '· ' . e((string)$a['year']) : '' ?></p></div><?php endforeach; ?>
       <?php foreach ($contribs as $cn): ?><div class="card"><h3><?= e($cn['title']) ?></h3><p><?= e($cn['body']) ?> <?= $cn['year'] ? '· ' . e((string)$cn['year']) : '' ?><?= $cn['description'] ? ' — ' . e($cn['description']) : '' ?></p></div><?php endforeach; ?>
     </div>
+    <?php else: ?>
+      <div class="card"><h3>Records awaiting verification</h3><p>Achievements and professional contributions will appear here after the clinic verifies their supporting records.</p></div>
+    <?php endif; ?>
   </div>
 </section>
-<?php endif; ?>
 <section class="section soft"><div class="container"><div class="band" style="grid-template-columns:1fr;display:block;text-align:center">
   <h2>Consult Dr. Ritu Aurora</h2><p style="margin:12px auto 22px;max-width:520px">Cataract and refractive consultations at Vision Plus Eye Centre, Noida.</p>
   <a class="btn btn-gold" href="<?= APP_URL ?>/book-appointment">Book an Appointment</a>

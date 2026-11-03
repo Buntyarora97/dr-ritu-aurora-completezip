@@ -65,21 +65,24 @@ $headerPageGroups = [
         'title' => 'Main website pages',
         'items' => [
             ['label' => 'Home', 'url' => '/'],
-            ['label' => 'About & professional profile', 'url' => '/about/'],
-            ['label' => 'Qualifications & experience', 'url' => '/about/'],
-            ['label' => 'Achievements', 'url' => '/about/'],
+            ['label' => 'About & professional profile', 'url' => '/about/#profile'],
+            ['label' => 'Qualifications & experience', 'url' => '/about/#qualifications'],
+            ['label' => 'Achievements & contributions', 'url' => '/about/#achievements'],
             ['label' => 'Treatments overview', 'url' => '/#treatments'],
             ['label' => 'Eye conditions', 'url' => '/eye-conditions/'],
             ['label' => 'Diagnostic tests', 'url' => '/diagnostics/'],
             ['label' => 'Patient guides & resources', 'url' => '/patient-guides/'],
             ['label' => 'FAQs', 'url' => '/faq/'],
-            ['label' => 'Gallery & community eye camps', 'url' => '/community-eye-camps/'],
-            ['label' => 'Research, teaching & talks', 'url' => '/teaching-and-talks/'],
-            ['label' => 'Educational videos', 'url' => '/teaching-and-talks/'],
+            ['label' => 'Clinic gallery', 'url' => '/gallery/'],
+            ['label' => 'Community eye camps', 'url' => '/community-eye-camps/'],
+            ['label' => 'Research & publications', 'url' => '/research/'],
+            ['label' => 'Teaching & talks', 'url' => '/teaching-and-talks/'],
+            ['label' => 'Educational videos', 'url' => '/videos/'],
             ['label' => 'Contact & locations', 'url' => '/contact/'],
             ['label' => 'Book appointment', 'url' => '/book-appointment/'],
             ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
-            ['label' => 'Medical disclaimer & terms', 'url' => '/medical-disclaimer/'],
+            ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
+            ['label' => 'Terms of use', 'url' => '/terms/'],
         ],
     ],
     ['title' => 'All specialist pages', 'items' => []],
@@ -252,12 +255,17 @@ if ($path !== '/') {
         <summary>All Pages</summary>
         <div class="nav-pages-menu">
           <?php foreach ($headerPageGroups as $group): ?>
-            <section class="nav-pages-group">
-              <h2><?= e($group['title']) ?></h2>
+            <details class="nav-pages-group">
+              <summary>
+                <span><?= e($group['title']) ?></span>
+                <span class="nav-pages-count"><?= count($group['items']) ?></span>
+              </summary>
+              <div class="nav-pages-links">
               <?php foreach ($group['items'] as $pageLink): ?>
                 <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
               <?php endforeach; ?>
-            </section>
+              </div>
+            </details>
           <?php endforeach; ?>
         </div>
       </details>

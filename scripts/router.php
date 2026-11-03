@@ -43,7 +43,6 @@ $legacyRedirects = [
     '/patient-resources.php' => '/patient-guides/',
     '/qualifications' => '/about/',
     '/professional-experience' => '/about/',
-    '/research' => '/teaching-and-talks/',
     '/achievements' => '/about/',
     '/media-gallery' => '/community-eye-camps/',
 ];
@@ -99,6 +98,10 @@ if ($normalizedPath === '/robots.txt') {
         '/blog' => '/blog.php',
         '/book-appointment' => '/appointment.php',
         '/media-gallery' => '/gallery.php',
+        '/gallery' => '/gallery.php',
+        '/videos' => '/videos.php',
+        '/research' => '/research.php',
+        '/terms' => '/terms.php',
     ];
     $mappedScript = $cleanPages[$normalizedPath] ?? null;
     if ($mappedScript === null && preg_match('~^/([a-z0-9-]+)$~', $normalizedPath, $matches)) {
