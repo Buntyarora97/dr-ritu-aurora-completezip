@@ -247,29 +247,16 @@ if ($path !== '/') {
     <input type="checkbox" id="nav-check">
     <label class="nav-toggle" for="nav-check" aria-label="Toggle menu" aria-controls="site-navigation"><span></span><span></span><span></span></label>
     <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
-      <a href="<?= e(rtrim(APP_URL, '/') . '/') ?>">Home</a>
-      <a href="<?= e(rtrim(APP_URL, '/') . '/about/') ?>">About</a>
-      <a href="<?= e(rtrim(APP_URL, '/') . '/#treatments') ?>">Treatments</a>
-      <a href="<?= e(rtrim(APP_URL, '/') . '/patient-guides/') ?>">Guides</a>
-      <details class="nav-dropdown">
-        <summary>All Pages</summary>
-        <div class="nav-pages-menu">
-          <?php foreach ($headerPageGroups as $group): ?>
-            <details class="nav-pages-group">
-              <summary>
-                <span><?= e($group['title']) ?></span>
-                <span class="nav-pages-count"><?= count($group['items']) ?></span>
-              </summary>
-              <div class="nav-pages-links">
-              <?php foreach ($group['items'] as $pageLink): ?>
-                <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
-              <?php endforeach; ?>
-              </div>
-            </details>
-          <?php endforeach; ?>
-        </div>
-      </details>
-      <a href="<?= e(rtrim(APP_URL, '/') . '/contact/') ?>">Contact</a>
+      <?php foreach ($headerPageGroups as $group): ?>
+        <section class="nav-pages-group">
+          <h2><?= e($group['title']) ?></h2>
+          <div class="nav-pages-links">
+            <?php foreach ($group['items'] as $pageLink): ?>
+              <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
+            <?php endforeach; ?>
+          </div>
+        </section>
+      <?php endforeach; ?>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>
