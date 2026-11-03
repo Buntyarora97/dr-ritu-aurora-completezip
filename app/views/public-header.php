@@ -59,12 +59,44 @@ $noindex = !empty($pageNoindex)
     || ($requiresClinicalReview && setting('clinical_content_approved') !== '1')
     || ($requiresLegalReview && setting('legal_content_approved') !== '1');
 $robotsDirective = $noindex ? 'noindex,follow' : 'index,follow';
-$navItems = [
-    ['label' => 'About', 'url' => '/about/'],
-    ['label' => 'Treatments', 'url' => '/#treatments'],
-    ['label' => 'Guides', 'url' => '/patient-guides/'],
-    ['label' => 'Contact', 'url' => '/contact/'],
+$blueprintNav = seo_blueprint();
+$headerPageGroups = [
+    [
+        'title' => 'Main website pages',
+        'items' => [
+            ['label' => 'Home', 'url' => '/'],
+            ['label' => 'About & professional profile', 'url' => '/about/'],
+            ['label' => 'Qualifications & experience', 'url' => '/about/'],
+            ['label' => 'Achievements', 'url' => '/about/'],
+            ['label' => 'Treatments overview', 'url' => '/#treatments'],
+            ['label' => 'Eye conditions', 'url' => '/eye-conditions/'],
+            ['label' => 'Diagnostic tests', 'url' => '/diagnostics/'],
+            ['label' => 'Patient guides & resources', 'url' => '/patient-guides/'],
+            ['label' => 'FAQs', 'url' => '/faq/'],
+            ['label' => 'Gallery & community eye camps', 'url' => '/community-eye-camps/'],
+            ['label' => 'Research, teaching & talks', 'url' => '/teaching-and-talks/'],
+            ['label' => 'Educational videos', 'url' => '/teaching-and-talks/'],
+            ['label' => 'Contact & locations', 'url' => '/contact/'],
+            ['label' => 'Book appointment', 'url' => '/book-appointment/'],
+            ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
+            ['label' => 'Medical disclaimer & terms', 'url' => '/medical-disclaimer/'],
+        ],
+    ],
+    ['title' => 'All specialist pages', 'items' => []],
+    ['title' => 'All patient guide articles', 'items' => []],
 ];
+foreach ($blueprintNav['pages'] as $slug => $page) {
+    $headerPageGroups[1]['items'][] = [
+        'label' => (string)($page['h1'] ?? ucwords(str_replace('-', ' ', (string)$slug))),
+        'url' => '/' . $slug . '/',
+    ];
+}
+foreach ($blueprintNav['guides'] as $slug => $guide) {
+    $headerPageGroups[2]['items'][] = [
+        'label' => (string)($guide['title'] ?? ucwords(str_replace('-', ' ', (string)$slug))),
+        'url' => '/patient-guides/' . $slug . '/',
+    ];
+}
 $brandColor = static function (string $key, string $default): string {
     $value = setting($key, $default);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : $default;
@@ -210,12 +242,26 @@ if ($path !== '/') {
       </span>
     </a>
     <input type="checkbox" id="nav-check">
-    <label class="nav-toggle" for="nav-check" aria-label="Menu"><span></span><span></span><span></span></label>
-    <nav class="main-nav">
-      <?php foreach ($navItems as $n): ?>
-        <?php $navExternal = str_starts_with((string)$n['url'], 'https://'); $navHref = $navExternal ? (string)$n['url'] : APP_URL . (string)$n['url']; ?>
-        <a href="<?= e($navHref) ?>"<?= $navExternal ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= e($n['label']) ?></a>
-      <?php endforeach; ?>
+    <label class="nav-toggle" for="nav-check" aria-label="Toggle menu" aria-controls="site-navigation"><span></span><span></span><span></span></label>
+    <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
+      <a href="<?= e(rtrim(APP_URL, '/') . '/') ?>">Home</a>
+      <a href="<?= e(rtrim(APP_URL, '/') . '/about/') ?>">About</a>
+      <a href="<?= e(rtrim(APP_URL, '/') . '/#treatments') ?>">Treatments</a>
+      <a href="<?= e(rtrim(APP_URL, '/') . '/patient-guides/') ?>">Guides</a>
+      <details class="nav-dropdown">
+        <summary>All Pages</summary>
+        <div class="nav-pages-menu">
+          <?php foreach ($headerPageGroups as $group): ?>
+            <section class="nav-pages-group">
+              <h2><?= e($group['title']) ?></h2>
+              <?php foreach ($group['items'] as $pageLink): ?>
+                <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
+              <?php endforeach; ?>
+            </section>
+          <?php endforeach; ?>
+        </div>
+      </details>
+      <a href="<?= e(rtrim(APP_URL, '/') . '/contact/') ?>">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>
