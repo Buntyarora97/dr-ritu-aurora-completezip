@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+$pageNoindex = true;
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'gallery';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $images = published('galleries');
 $providedImages = [
@@ -18,7 +21,7 @@ $providedImages = [
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Gallery</div>
   <h1>Clinic Gallery</h1>
-  <p>Clinic-approved photographs and educational images.</p>
+  <p>Photographs of eye-care conversations, clinical settings and examination activity.</p>
 </div></section>
 <section class="section"><div class="container">
   <div class="gallery-grid">
@@ -36,4 +39,5 @@ $providedImages = [
     <?php endforeach; ?>
   </div>
 </div></section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

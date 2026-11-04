@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'professional-experience';
 $experience = [];
 try {
     require_once dirname(__DIR__) . '/app/config/config.php';
@@ -14,7 +16,7 @@ try {
     $experience = [];
 }
 
-$pageNoindex = !$experience;
+$pageNoindex = true;
 $seoTitle = 'Professional Experience | Dr. Ritu Aurora';
 $seoDescription = 'Review clinic-verified professional roles and experience for Dr. Ritu Aurora.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
@@ -58,4 +60,5 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </div>
 </section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

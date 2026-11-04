@@ -279,10 +279,10 @@ if ($path !== '/') {
 <body>
   <div class="topstrip">
   <div class="container">
-    <div><strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong> · Cataract &amp; Refractive Consultant · Vision Plus Eye Centre</div>
+    <div class="ts-brand"><strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong> · Cataract &amp; Refractive Consultant</div>
     <div class="ts-right">
       <?php if ($sitePhone): ?><span><a href="tel:<?= e($telPhone) ?>"><?= e($sitePhone) ?></a></span><?php endif; ?>
-      <span>Sector 51 centre hours: <?= e($verifiedLocations[0]['hours_weekday'] ?? '') ?> · <?= e($verifiedLocations[0]['hours_sunday'] ?? '') ?></span>
+      <span>Sector 51 hours: <?= e($verifiedLocations[0]['hours_weekday'] ?? '') ?> · <?= e($verifiedLocations[0]['hours_sunday'] ?? '') ?></span>
     </div>
   </div>
 </div>
@@ -292,7 +292,8 @@ if ($path !== '/') {
       <img class="brand-logo" src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900">
       <span class="brand-text">
         <strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong>
-      <span>Cataract &amp; Refractive Consultant · Vision Plus Eye Centre</span>
+        <span>Cataract &amp; Refractive Consultant</span>
+        <span>Vision Plus Eye Centre</span>
       </span>
     </a>
     <input type="checkbox" id="nav-check">

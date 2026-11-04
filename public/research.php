@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+$pageNoindex = true;
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'research';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $rows = db()->query("SELECT * FROM doctor_publications WHERE status='published' AND verification_status='verified' ORDER BY year DESC, id DESC")->fetchAll();
 ?>
@@ -18,4 +21,5 @@ $rows = db()->query("SELECT * FROM doctor_publications WHERE status='published' 
     </article><?php endforeach; ?>
   </div><?php else: ?><div class="card"><h2>No verified publications listed</h2><p>Publications will be added only after their source records are confirmed.</p></div><?php endif; ?>
 </div></section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

@@ -70,9 +70,10 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.035em; }
 
 /* Clinic utility strip and navigation */
 .topstrip { background: var(--navy); color: #e0eaec; font-size: .81rem; letter-spacing: .015em; }
-.topstrip .container { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; gap: 6px 20px; }
+.topstrip .container { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 8px; flex-wrap: nowrap; gap: 6px 20px; }
 .topstrip a { color: #fff; font-weight: 700; }
-.topstrip .ts-right span { margin-left: 18px; }
+.topstrip .ts-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 16px; text-align: right; }
+.topstrip .ts-right span { margin-left: 0; }
 .site-header { position: sticky; top: 0; z-index: 100; background: rgba(251, 252, 250, .96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 26px; max-width: var(--maxw); margin: 0 auto; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -83,7 +84,7 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.035em; }
   border: 3px solid #d8e7e5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45);
 }
 .brand-text strong { display: block; color: var(--navy); font-family: var(--font-display); font-size: 1rem; line-height: 1.25; }
-.brand-text span { font-size: .68rem; color: var(--muted); letter-spacing: .075em; text-transform: uppercase; }
+.brand-text span { display: block; font-size: .68rem; color: var(--muted); letter-spacing: .075em; line-height: 1.35; text-transform: uppercase; }
 .main-nav { display: flex; align-items: center; gap: clamp(15px, 2.2vw, 29px); }
 .main-nav a { color: var(--ink); font-weight: 600; font-size: .87rem; position: relative; padding: 8px 0; }
 .main-nav a::after { content: ""; position: absolute; left: 0; bottom: 2px; height: 2px; width: 0; background: var(--gold); transition: width .25s ease; }
@@ -92,7 +93,7 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.035em; }
 .nav-cta { display: flex; align-items: center; gap: 14px; }
 .nav-toggle { display: none; }
 #nav-check { display: none; }
-@media (max-width: 920px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: block; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: var(--bg); }
   .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
   .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; border-bottom: 2px solid var(--teal); box-shadow: var(--shadow); }
@@ -251,7 +252,8 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -.035em; }
   .header-inner { padding: 11px 20px; gap: 10px; }
   .brand-text span { font-size: .59rem; letter-spacing: .045em; }
   .brand-mark { width: 41px; height: 41px; flex-basis: 41px; }
-  .topstrip .container { justify-content: center; text-align: center; }
+  .topstrip .container { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 7px; padding-bottom: 7px; }
+  .topstrip .ts-right { justify-content: flex-start; text-align: left; }
   .topstrip .ts-right span { margin: 0 7px; }
   .hero-grid { grid-template-columns: 1fr; padding: 56px 0 58px; gap: 42px; }
   .hero-photo { justify-self: center; max-width: 330px; }

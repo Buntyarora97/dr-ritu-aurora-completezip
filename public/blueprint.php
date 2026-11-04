@@ -13,11 +13,80 @@ if (!$page) {
     exit;
 }
 
+$pathSlug = trim($path, '/');
+$specialistDrafts = require dirname(__DIR__) . '/app/data/specialist-content.php';
+$hasSpecialistDraft = is_array($specialistDrafts[$pathSlug] ?? null);
+if ($hasSpecialistDraft) {
+    $page = array_replace($page, $specialistDrafts[$pathSlug]);
+}
+
 $pageNoindex = true;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $seoTitle = (string)($page['meta_title'] ?? 'Eye Care Information | Dr. Ritu Aurora');
 $seoDescription = (string)($page['meta_description'] ?? 'Learn about eye care and contact Vision Plus Eye Centre for current availability and personalised guidance.');
+$specialistPracticalSections = [
+    [
+        'heading' => 'How to use this specialist information',
+        'paragraphs' => [
+            'Use this page about ' . (string)$page['h1'] . ' to understand common terms and prepare questions. It cannot examine your eyes, confirm a diagnosis, decide which treatment is right for you or verify a clinic service. The same symptom or condition can require different assessments for different people.',
+            'If you have a diagnosis or recommendation, ask the clinician who examined you how the information applies to your history and test results. If a personal instruction differs from general website copy, request clarification and follow the plan from the clinician responsible for your care.',
+        ],
+    ],
+    [
+        'heading' => 'Prepare for a specialist appointment',
+        'paragraphs' => [
+            'Write down what you have noticed, when it began, whether it is changing and how it affects daily activities. Bring current glasses, earlier prescriptions, eye reports and a list of medicines or drops if available. Tell the team about allergies, health conditions, previous eye procedures and any sudden changes.',
+            'Ask the clinic whether it needs records or preparation before your visit. Do not stop a prescribed medicine or start a new eye product based on a general page. If the appointment includes testing or a procedure, request written instructions directly from the treating team.',
+        ],
+        'list' => [
+            'Bring available reports, scans, prescriptions and operation notes.',
+            'Keep a current list of medicines, drops and allergies.',
+            'Note your main concern and the questions you want answered.',
+            'Tell the clinician about changes since the last examination.',
+            'Confirm appointment location, timing and any preparation with the clinic.',
+        ],
+    ],
+    [
+        'heading' => 'Ask how the recommendation follows from your examination',
+        'paragraphs' => [
+            'A useful discussion connects the examination with the next step. Ask what the clinician found, what remains uncertain, whether more testing is needed and how the results could affect the plan. Ask what alternatives exist, including monitoring or waiting when appropriate.',
+            'If a treatment or procedure is suggested, ask about intended benefits, limitations, relevant risks, recovery instructions and follow-up. A clinician should explain why a choice fits your own findings rather than relying on a general claim or another patient’s experience.',
+        ],
+    ],
+    [
+        'heading' => 'Confirm services, clinician and costs directly',
+        'paragraphs' => [
+            'A page about a specialist topic is educational and does not guarantee that a named clinician personally performs a procedure or that a service is available at a particular centre. Contact Vision Plus to confirm the current clinician schedule, location, service availability and appointment format.',
+            'For an estimate, insurance or CGHS question, request current written information from the clinic. Confirm eligibility, what is included and whether any step requires pre-authorisation. Do not rely on old listings, another patient’s bill or an unverified online claim.',
+        ],
+    ],
+    [
+        'heading' => 'Plan follow-up and keep your records',
+        'paragraphs' => [
+            'Before leaving an appointment, make sure you understand the next step, when it should happen and who will arrange it. Ask whom to contact if instructions are unclear, a visit needs to be moved or symptoms change. Keep reports and written instructions together so they can be shared with another clinician if needed.',
+            'Attend the reviews advised by your care team. If you cannot make an appointment, contact the clinic to reschedule rather than silently missing follow-up. Do not alter prescribed drops, medicines or activity instructions without checking with the clinician who knows your case.',
+        ],
+    ],
+    [
+        'heading' => 'Separate verified findings from assumptions',
+        'paragraphs' => [
+            'A test can answer one clinical question without explaining every symptom or predicting an exact outcome. Ask which conclusions come from your examination, what is still uncertain and whether another assessment could change the recommendation. You can request a written summary or another qualified opinion if you need more clarity.',
+            'Be cautious about guarantees, dramatic claims or a single approach said to suit everyone. Ask the clinician to explain the evidence and its limits in relation to your eyes. Clinic-specific facts such as procedure volumes, equipment, schedules and results should be confirmed from approved records.',
+        ],
+    ],
+    [
+        'heading' => 'Know when not to wait for an online answer',
+        'paragraphs' => [
+            'Sudden loss of vision, severe eye pain, a significant injury, a curtain-like shadow, or flashes with many new floaters need prompt medical assessment. Do not wait for an online answer or a routine appointment if a symptom is sudden, severe or rapidly worsening.',
+            'This website is not an emergency service. If you are uncertain about the urgency of a new symptom, contact a qualified medical service promptly. For non-urgent questions about an existing plan, use the contact route given by your treating clinic.',
+        ],
+    ],
+];
+$pageSections = is_array($page['sections'] ?? null) ? $page['sections'] : [];
+if ($hasSpecialistDraft) {
+    $pageSections = array_merge($pageSections, $specialistPracticalSections);
+}
 $longFormRelated = [];
 foreach (($page['internal'] ?? []) as $label => $url) {
     $longFormRelated[] = ['label' => (string)$label, 'url' => (string)$url];
@@ -27,20 +96,20 @@ foreach (($page['external'] ?? []) as $label => $url) {
 }
 $longForm = [
     'title' => (string)$page['h1'],
-    'intro' => (string)($page['intro'] ?? 'Information about this area of eye care is being prepared. Contact the clinic for current services and personalised guidance.'),
+    'intro' => (string)($page['intro'] ?? 'This specialist topic page is an educational draft under clinic review. Contact the clinic for current services and personalised guidance.'),
     'breadcrumbs' => [
         ['label' => 'Home', 'url' => '/'],
         ['label' => 'Specialist topics', 'url' => '/treatments/'],
         ['label' => (string)$page['h1']],
     ],
-    'sections' => is_array($page['sections'] ?? null) ? $page['sections'] : [],
+    'sections' => $pageSections,
     'related' => $longFormRelated,
     'faqs' => is_array($page['faqs'] ?? null) ? $page['faqs'] : [],
     'notice' => [
         'title' => 'This information is under clinic review',
-        'body' => 'For current services and appointment availability, contact Vision Plus Eye Centre.',
+        'body' => 'This educational draft does not confirm doctor-specific services or a personal care plan. Contact Vision Plus for current availability and clinic details.',
     ],
-    'disclaimer' => (string)($page['disclaimer'] ?? ''),
+    'disclaimer' => (string)($page['disclaimer'] ?? 'General education only; not a diagnosis or personal medical advice. Clinic-specific and clinician-specific details require verification before publication.'),
     'cta' => [
         'title' => 'Book through Vision Plus',
         'body' => 'Dr. Aurora’s clinic availability is confirmed by the Vision Plus appointment team.',

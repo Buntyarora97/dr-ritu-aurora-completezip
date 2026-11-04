@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+$pageNoindex = true;
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'about';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $doc = get_doctor();
 $quals = db()->query("SELECT * FROM doctor_qualifications WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll();
@@ -134,4 +137,5 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
   <h2>Consult Dr. Ritu Aurora</h2><p style="margin:12px auto 22px;max-width:520px">Cataract and refractive consultations at Vision Plus Eye Centre, Noida.</p>
   <a class="btn btn-gold" href="<?= APP_URL ?>/book-appointment">Book an Appointment</a>
 </div></div></section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

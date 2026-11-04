@@ -1,14 +1,17 @@
 <?php
 declare(strict_types=1);
+$pageNoindex = true;
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'videos';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $videos = published('videos');
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Educational Videos</div>
   <h1>Eye-Care Videos</h1>
-  <p>Clinic-approved educational videos. Video links open on their original provider.</p>
+  <p>Written guides to common eye-care topics, with video links shown only after clinic verification.</p>
 </div></section>
-<section class="section"><div class="container">
+<section class="section video-library-section"><div class="container">
   <?php if ($videos): ?><div class="grid-3">
     <?php foreach ($videos as $video):
       $host = strtolower((string)parse_url((string)$video['video_url'], PHP_URL_HOST));
@@ -23,7 +26,13 @@ $videos = published('videos');
       </article>
     <?php endforeach; ?>
   </div><?php else: ?>
-    <div class="card"><h2>Videos will appear here</h2><p>Clinic-approved educational videos have not been added yet.</p></div>
+    <div class="card">
+      <span class="eyebrow">Written learning resources</span>
+      <h2>No clinic-approved videos are published yet</h2>
+      <p>Explore the written topic guides below while the clinic-approved video library is unavailable. We do not attribute third-party videos to Dr. Aurora or Vision Plus without verification.</p>
+      <a class="btn btn-outline" href="<?= APP_URL ?>/patient-guides/">Browse patient guides</a>
+    </div>
   <?php endif; ?>
 </div></section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

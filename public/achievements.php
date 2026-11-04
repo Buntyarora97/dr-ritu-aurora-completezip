@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+$pageNoindex = true;
+$pageNeedsClinicalReview = true;
+$profilePageKey = 'achievements';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $awards = db()->query("SELECT * FROM doctor_awards WHERE status='published' AND verification_status='verified' ORDER BY sort_order, year DESC")->fetchAll();
 $contributions = db()->query("SELECT * FROM doctor_contributions WHERE status='published' AND verification_status='verified' ORDER BY sort_order, year DESC")->fetchAll();
@@ -28,4 +31,5 @@ $contributions = db()->query("SELECT * FROM doctor_contributions WHERE status='p
   </article><?php endforeach; ?></div>
   <?php else: ?><div class="card"><p>Professional contributions will be listed after their sources and attribution are verified.</p></div><?php endif; ?>
 </div></section>
+<?php require dirname(__DIR__) . '/app/views/profile-page-copy.php'; ?>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>
