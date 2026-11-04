@@ -325,7 +325,7 @@ button, input, select, textarea { font: inherit; }
   padding: 0 !important;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.72);
-  border-radius: 19px;
+  border-radius: 50%;
   background: #fff;
   box-shadow: 0 8px 22px rgba(5,22,43,.18);
 }
@@ -434,7 +434,7 @@ button, input, select, textarea { font: inherit; }
 .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 18px; }
 .footer-bottom .footer-legal-links a { color: #c8d6e6; font-size: .76rem; text-decoration: none; }
 .footer-bottom .footer-legal-links a:hover { color: #ffc08e; }
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 38px; }
   .footer-contact { grid-column: 1 / -1; }
 }
