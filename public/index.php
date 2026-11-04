@@ -21,6 +21,13 @@ $homeBlueprintFaqs = array_values(array_filter(
     seo_blueprint()['faqs'],
     static fn(array $faq): bool => str_contains($faq['page'], 'Home')
 ));
+$approvedHomeFaqs = [];
+foreach ($homeBlueprintFaqs as $faq) {
+    $approvedFaq = $homeFaqAnswers[strtolower(trim($faq['question']))] ?? null;
+    if ($approvedFaq) {
+        $approvedHomeFaqs[] = $approvedFaq;
+    }
+}
 $locs = official_clinic_locations();
 $contrib = [];
 try { $contrib = db()->query("SELECT * FROM doctor_contributions WHERE status='published' AND verification_status='verified' ORDER BY sort_order")->fetchAll(); } catch (Throwable $e) {}
@@ -37,9 +44,10 @@ $seoImage = APP_URL . '/assets/images/portrait-of-a-south-asian-female-doctor-17
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <!-- ================= HERO ================= -->
+<main class="vp-home">
 <section class="hero">
   <div class="container hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="eyebrow">Medical Director · Cataract &amp; Refractive Consultant</span>
       <h1>Dr. Ritu Aurora, Cataract and <span class="accent">Refractive Consultant in Noida</span></h1>
       <p class="tagline">Cataract &amp; Refractive Consultant · Vision Plus Eye Centre, Noida</p>
@@ -116,7 +124,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       <div class="about-photo">
         <img src="<?= APP_URL ?>/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp"
              alt="Dr. Ritu Aurora at Vision Plus Eye Centre"
-             width="1024" height="1536" loading="lazy">
+              width="1024" height="1536" loading="eager" decoding="async">
       </div>
       <p class="photo-note">Vision Plus Eye Centre, Noida</p>
     </div>
@@ -162,6 +170,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
 </section>
 
 <!-- ================= ARTICLES ================= -->
+<?php if ($posts): ?>
 <section class="section">
   <div class="container">
     <div class="center" style="margin-bottom:44px">
@@ -178,21 +187,10 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       </a>
       <?php endforeach; ?>
     </div>
-    <?php if (!$posts): ?>
-      <div class="grid-3" style="margin-top:18px">
-        <?php foreach (array_slice(seo_blueprint()['guides'], 0, 3, true) as $slug => $guide): ?>
-        <a class="card" href="<?= APP_URL ?>/patient-guides/<?= e($slug) ?>/" style="color:inherit">
-          <span class="date">Eye health topic</span>
-          <h3 style="margin-top:8px"><?= e($guide['title']) ?></h3>
-          <p>Information about this topic is being prepared.</p>
-          <span class="link">Explore this topic →</span>
-        </a>
-        <?php endforeach; ?>
-      </div>
-    <?php endif; ?>
     <div class="center" style="margin-top:34px"><a class="btn btn-outline" href="<?= APP_URL ?>/patient-guides/">All Patient Guides</a></div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ================= LOCATIONS ================= -->
 <section class="section soft">
@@ -221,6 +219,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
 </section>
 
 <!-- ================= FAQ ================= -->
+<?php if ($approvedHomeFaqs): ?>
 <section class="section">
   <div class="container" style="max-width:820px">
     <div class="center" style="margin-bottom:40px">
@@ -228,19 +227,17 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       <h2 class="section-title">Common Questions</h2>
     </div>
     <div class="faq">
-      <?php foreach ($homeBlueprintFaqs as $f): ?>
-      <?php $approvedFaq = $homeFaqAnswers[strtolower(trim($f['question']))] ?? null; ?>
-      <?php if (!$approvedFaq) { continue; } ?>
+      <?php foreach ($approvedHomeFaqs as $f): ?>
       <details>
         <summary><?= e($f['question']) ?></summary>
-        <div class="faq-a"><?= e($approvedFaq['answer']) ?></div>
+        <div class="faq-a"><?= e($f['answer']) ?></div>
       </details>
       <?php endforeach; ?>
-      <?php if (!$homeFaqAnswers): ?><p class="section-sub">For questions about eye care or clinic visits, please contact our team.</p><?php endif; ?>
     </div>
     <div class="center" style="margin-top:24px"><a class="btn btn-outline" href="<?= APP_URL ?>/faq/">All 16 FAQ topics</a></div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ================= FINAL CTA ================= -->
 <section class="section">
@@ -253,5 +250,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </div>
 </section>
+
+ </main>
 
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>
