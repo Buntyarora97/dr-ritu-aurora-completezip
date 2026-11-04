@@ -32,36 +32,88 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     </div>
   </div>
 </section>
-<section class="section soft" id="qualifications">
-  <div class="container split">
-    <div>
-      <span class="eyebrow">Qualifications &amp; Education</span>
-      <h2 class="section-title">Education</h2>
-      <div class="timeline">
-        <?php foreach ($quals as $q): ?>
-        <div class="tl-item"><span class="yr"><?= $q['year'] ?: '—' ?></span><h4><?= e($q['degree']) ?></h4><p><?= e($q['institution']) ?></p></div>
-        <?php endforeach; ?>
-        <?php foreach ($fellows as $f): ?>
-        <div class="tl-item"><span class="yr"><?= $f['year'] ?: '—' ?></span><h4><?= e($f['title']) ?></h4><p><?= e($f['institution']) ?></p></div>
-        <?php endforeach; ?>
-      </div>
+<section class="section soft credentials-section" id="qualifications">
+  <div class="container">
+    <div class="credentials-heading">
+      <span class="eyebrow">Qualifications &amp; Professional Profile</span>
+      <h2 class="section-title">Education, Experience &amp; Contributions</h2>
+      <p class="section-sub">Verified profile details are shown clearly. Any additional records will be added after confirmation by Vision Plus Eye Centre.</p>
     </div>
-    <div>
-      <span class="eyebrow">Professional Journey</span>
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-        <?php foreach ($exps as $x): ?>
-        <div class="tl-item">
-          <span class="yr"><?= $x['start_year'] ?: '—' ?> <?= $x['is_current'] ? '– Present' : ($x['end_year'] ? '– ' . e((string)$x['end_year']) : '') ?></span>
-          <h4><?= e($x['role']) ?></h4>
-          <p><?= e($x['organization']) ?></p>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      <?php if ($mems): ?>
-      <h3 style="margin-top:34px">Professional Memberships</h3>
-      <ul class="check-list"><?php foreach ($mems as $m): ?><li><?= e($m['organization']) ?></li><?php endforeach; ?></ul>
-      <?php endif; ?>
+
+    <div class="grid-2 credentials-grid">
+      <article class="card credential-card">
+        <span class="credential-status is-verified">Clinic-listed</span>
+        <h3>Medical qualification</h3>
+        <p>Vision Plus identifies Dr. Ritu Aurora as holding an M.S. in Ophthalmology. Institution and completion year are not displayed until the clinic verifies those records.</p>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status is-verified">Clinic-listed</span>
+        <h3>Current professional role</h3>
+        <p>Dr. Ritu Aurora is identified by Vision Plus Eye Centre as its Medical Director.</p>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status is-verified">Clinic-listed</span>
+        <h3>Professional designation</h3>
+        <p>Her clinic-listed designation is Cataract &amp; Refractive Consultant. Appointment availability is confirmed by the clinic when booking.</p>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status is-verified">Clinic-listed</span>
+        <h3>Consultation focus</h3>
+        <p>The profile identifies cataract and refractive eye-care consultations. The clinic confirms which services are available and whether a specific procedure is personally provided by the doctor.</p>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status <?= $quals || $fellows ? 'is-verified' : 'is-review' ?>"><?= $quals || $fellows ? 'Verified records' : 'Details in review' ?></span>
+        <h3>Additional qualifications &amp; fellowships</h3>
+        <?php if ($quals || $fellows): ?>
+          <ul class="credential-list">
+            <?php foreach ($quals as $q): ?><li><?= e($q['degree']) ?><?= !empty($q['institution']) ? ' — ' . e($q['institution']) : '' ?><?= !empty($q['year']) ? ' (' . e((string)$q['year']) . ')' : '' ?></li><?php endforeach; ?>
+            <?php foreach ($fellows as $f): ?><li><?= e($f['title']) ?><?= !empty($f['institution']) ? ' — ' . e($f['institution']) : '' ?><?= !empty($f['year']) ? ' (' . e((string)$f['year']) . ')' : '' ?></li><?php endforeach; ?>
+          </ul>
+        <?php else: ?>
+          <p>No additional fellowship or training record is published yet. Exact programme names, institutions and dates will be added after clinic verification.</p>
+        <?php endif; ?>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status <?= $exps ? 'is-verified' : 'is-review' ?>"><?= $exps ? 'Verified records' : 'Details in review' ?></span>
+        <h3>Professional experience</h3>
+        <?php if ($exps): ?>
+          <ul class="credential-list">
+            <?php foreach ($exps as $x): ?>
+              <li><?= e($x['role']) ?> — <?= e($x['organization']) ?><?= !empty($x['start_year']) ? ' (' . e((string)$x['start_year']) . (!empty($x['is_current']) ? '–present' : (!empty($x['end_year']) ? '–' . e((string)$x['end_year']) : '')) . ')' : '' ?></li>
+            <?php endforeach; ?>
+          </ul>
+        <?php else: ?>
+          <p>The clinic-listed Medical Director role is shown above. Earlier appointments and dates are not listed until the clinic verifies the supporting records.</p>
+        <?php endif; ?>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status <?= $mems ? 'is-verified' : 'is-review' ?>"><?= $mems ? 'Verified records' : 'Details in review' ?></span>
+        <h3>Professional memberships</h3>
+        <?php if ($mems): ?>
+          <ul class="credential-list"><?php foreach ($mems as $m): ?><li><?= e($m['organization']) ?></li><?php endforeach; ?></ul>
+        <?php else: ?>
+          <p>Professional memberships are not listed until the clinic confirms the exact organisation names and current status.</p>
+        <?php endif; ?>
+      </article>
+
+      <article class="card credential-card">
+        <span class="credential-status <?= $awards || $contribs ? 'is-verified' : 'is-review' ?>"><?= $awards || $contribs ? 'Verified records' : 'Details in review' ?></span>
+        <h3>Awards, teaching &amp; contributions</h3>
+        <?php if ($awards || $contribs): ?>
+          <ul class="credential-list">
+            <?php foreach ($awards as $a): ?><li><?= e($a['title']) ?><?= !empty($a['awarding_body']) ? ' — ' . e($a['awarding_body']) : '' ?><?= !empty($a['year']) ? ' (' . e((string)$a['year']) . ')' : '' ?></li><?php endforeach; ?>
+            <?php foreach ($contribs as $cn): ?><li><?= e($cn['title']) ?><?= !empty($cn['year']) ? ' (' . e((string)$cn['year']) . ')' : '' ?><?= !empty($cn['description']) ? ' — ' . e($cn['description']) : '' ?></li><?php endforeach; ?>
+          </ul>
+        <?php else: ?>
+          <p>Talks, teaching roles, awards and professional contributions will be listed here once the clinic has checked the relevant records.</p>
+        <?php endif; ?>
+      </article>
     </div>
   </div>
 </section>

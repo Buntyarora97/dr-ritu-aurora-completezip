@@ -73,7 +73,7 @@ $specialtySlugs = [
     'second-opinion',
 ];
 $specialtyItems = [
-    ['label' => 'Specialist topics overview', 'url' => '/#treatments'],
+    ['label' => 'Specialist topics overview', 'url' => '/treatments/'],
 ];
 foreach ($specialtySlugs as $slug) {
     if (isset($blueprintNav['pages'][$slug])) {
@@ -85,7 +85,7 @@ foreach ($specialtySlugs as $slug) {
 }
 $treatmentItems = [
     ['label' => 'All treatments', 'url' => '/treatments/'],
-    ['label' => 'Explore specialist topics', 'url' => '/#treatments'],
+    ['label' => 'Cataract care and consultation', 'url' => '/cataract-surgeon-noida/#treatments'],
 ];
 foreach (published('treatments') as $treatment) {
     $treatmentItems[] = [
@@ -105,6 +105,7 @@ foreach (published('eye_conditions') as $condition) {
 $blogItems = [
     ['label' => 'All blog articles', 'url' => '/blogs/'],
     ['label' => 'Patient guides', 'url' => '/patient-guides/'],
+    ['label' => 'Patient resources', 'url' => '/patient-resources/'],
 ];
 foreach (array_slice(published('blog_posts'), 0, 5) as $post) {
     $blogItems[] = [
@@ -124,8 +125,9 @@ $navDropdowns = [
         'title' => 'Dr. Ritu Aurora',
         'items' => [
             ['label' => 'Professional profile', 'url' => '/about/#profile'],
-            ['label' => 'Qualifications & experience', 'url' => '/about/#qualifications'],
-            ['label' => 'Achievements & contributions', 'url' => '/about/#achievements'],
+            ['label' => 'Qualifications', 'url' => '/qualifications/'],
+            ['label' => 'Professional experience', 'url' => '/professional-experience/'],
+            ['label' => 'Achievements & contributions', 'url' => '/achievements/'],
             ['label' => 'Research & publications', 'url' => '/research/'],
             ['label' => 'Teaching & talks', 'url' => '/teaching-and-talks/'],
             ['label' => 'Community eye camps', 'url' => '/community-eye-camps/'],
@@ -140,6 +142,13 @@ $navDropdowns = [
         ['title' => 'Blog & resources', 'items' => $blogItems],
         ['title' => 'Patient guide topics', 'items' => $guideItems],
     ]],
+    ['label' => 'Contact', 'groups' => [[
+        'title' => 'Contact & clinic locations',
+        'items' => [
+            ['label' => 'Contact the clinic', 'url' => '/contact/'],
+            ['label' => 'Clinic locations', 'url' => '/locations/'],
+        ],
+    ]]],
 ];
 $brandColor = static function (string $key, string $default): string {
     $value = setting($key, $default);
@@ -308,7 +317,6 @@ if ($path !== '/') {
         </details>
       <?php endforeach; ?>
       <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/faq/') ?>">FAQ</a>
-      <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/contact/') ?>">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>

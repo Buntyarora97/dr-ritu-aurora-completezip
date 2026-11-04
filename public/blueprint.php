@@ -30,8 +30,8 @@ $longForm = [
     'intro' => (string)($page['intro'] ?? 'Information about this area of eye care is being prepared. Contact the clinic for current services and personalised guidance.'),
     'breadcrumbs' => [
         ['label' => 'Home', 'url' => '/'],
-        ['label' => 'Specialist topics', 'url' => '/#treatments'],
-        ['label' => 'More information'],
+        ['label' => 'Specialist topics', 'url' => '/treatments/'],
+        ['label' => (string)$page['h1']],
     ],
     'sections' => is_array($page['sections'] ?? null) ? $page['sections'] : [],
     'related' => $longFormRelated,

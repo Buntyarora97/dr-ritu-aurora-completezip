@@ -21,6 +21,112 @@ return [
             ],
             'words' => '1,400–1,800',
             'facts' => 'Surgery technique, anaesthesia approach, and any outcome statistics with proof.',
+            'intro' => 'A cataract consultation helps clarify how vision is affected, what an examination shows, and which options may be appropriate. The right timing and lens choice depend on individual eye measurements, health history and goals.',
+            'sections' => [
+                [
+                    'id' => 'treatments',
+                    'heading' => 'Cataract care and consultation',
+                    'paragraphs' => [
+                        'A cataract is clouding of the eye’s natural lens. It can make vision seem blurred, hazy or less comfortable in bright light. The effect is different for each person, so a consultation starts with your symptoms, daily activities and an eye examination rather than a one-size-fits-all recommendation.',
+                        'Cataract surgery is considered when the cataract is affecting vision or everyday tasks and an ophthalmologist determines that surgery is suitable. Not every cataract needs immediate surgery. The clinician should explain what the examination shows, the available choices, possible benefits and risks, and whether waiting or another step is reasonable.',
+                        'This page is general information for patients considering a cataract consultation in Noida. It does not confirm that a particular procedure is available or personally performed by a named doctor. Vision Plus can confirm current services and appointment availability.'
+                    ],
+                ],
+                [
+                    'id' => 'planning',
+                    'heading' => 'How a cataract plan is discussed',
+                    'paragraphs' => [
+                        'Planning is individual. Your ophthalmologist may consider how much the cataract affects your sight, the health of the cornea and retina, other eye conditions, previous eye surgery, general health and the activities that matter to you. Eye measurements help the clinician discuss an intraocular lens (IOL) and set realistic expectations.',
+                        'Bring your current glasses, a list of medicines and relevant medical or eye records if you have them. Tell the clinic about diabetes, blood-pressure treatment, allergies, previous operations and any sudden change in vision. These details do not determine a treatment by themselves; they help the clinician decide what should be checked and explained.',
+                    ],
+                    'list' => [
+                        'What changes in vision are you noticing, and when did they begin?',
+                        'What does the eye examination show about the cataract and the rest of the eye?',
+                        'Which tests or measurements are recommended before a decision?',
+                        'What are the benefits, limitations and risks of each suitable option?',
+                        'Who should you contact if you have a concern before or after treatment?',
+                    ],
+                ],
+                [
+                    'id' => 'surgery-day',
+                    'heading' => 'What to expect on the day of surgery',
+                    'paragraphs' => [
+                        'Before the date, ask the clinic for written instructions about food, regular medicines, transport and arrival time. Do not stop or change a prescribed medicine unless the treating clinician tells you to. The team should explain the planned steps, answer last-minute questions and tell you whom to contact if your health changes before the appointment.',
+                        'The exact preparation, anaesthesia and procedure depend on the patient and the clinic’s confirmed plan. Ask the clinician to describe what will happen in your case rather than relying on another person’s experience. After the procedure, follow the instructions provided by the treating team and arrange a safe way to get home if the clinic advises it.',
+                    ],
+                ],
+                [
+                    'id' => 'lens-choices',
+                    'heading' => 'Lens choices to discuss',
+                    'paragraphs' => [
+                        'During cataract surgery, the cloudy natural lens is replaced with an artificial intraocular lens. Lens categories can differ in the range of vision they aim to support and whether they address astigmatism. No lens is right for everyone, and a particular type may not be suitable or available for every patient.',
+                        'Ask how the eye measurements, existing prescription, other eye conditions and your preferred activities affect the recommendation. The clinician should explain what glasses may still be needed, what trade-offs to expect and which options are actually offered by the clinic. This page intentionally does not list prices.',
+                    ],
+                    'subsections' => [
+                        [
+                            'heading' => 'Single-focus lenses',
+                            'paragraphs' => ['A monofocal lens is designed to focus at a selected distance. The clinician can explain whether that focus is planned for near or far vision and whether glasses are likely to be useful for other distances.'],
+                        ],
+                        [
+                            'heading' => 'Astigmatism-correcting lenses',
+                            'paragraphs' => ['Some lenses are designed to address certain types of corneal astigmatism. Suitability depends on measurements and the eye’s condition; the treating clinician should explain expected benefits and limitations for your eyes.'],
+                        ],
+                        [
+                            'heading' => 'Extended-range or multifocal designs',
+                            'paragraphs' => ['Some lens designs aim to provide useful vision across more than one distance. They involve individual trade-offs and are not appropriate for everyone. Ask about visual effects, alternatives and the possibility of needing glasses.'],
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'complex-cases',
+                    'heading' => 'When extra planning may be needed',
+                    'paragraphs' => [
+                        'A cataract plan may need additional assessment when there are other eye conditions, a history of eye surgery or injury, difficult measurements, or a cataract that makes examination harder. Examples can include retinal disease, glaucoma, corneal conditions or a small pupil. These are reasons to discuss the full history with an ophthalmologist, not a diagnosis or a promise that a particular service is available.',
+                        'If you have been told that your case is complex, bring previous reports and ask what makes it complex, whether another test or opinion is useful, and how the other eye conditions affect the options. Ask follow-up questions before deciding. The clinic can confirm which clinician and services are available for your situation.',
+                    ],
+                ],
+                [
+                    'id' => 'safety',
+                    'heading' => 'Safety and infection-control questions',
+                    'paragraphs' => [
+                        'Before agreeing to surgery, ask the clinic to explain its pre-operative checks, the steps used to reduce infection risk, who will provide your care and how follow-up is arranged. Ask for written instructions that you can review at home. A clear answer should match your own examination and the clinic’s current protocols.',
+                        'Specific equipment, anaesthesia methods, infection-control procedures and outcome statistics should be confirmed directly by the clinic. They are not asserted on this page because clinic-specific records and approval are required before those details can be published.',
+                    ],
+                ],
+                [
+                    'id' => 'choosing-surgeon',
+                    'heading' => 'How to choose a cataract surgeon',
+                    'paragraphs' => ['Use your consultation to check that you understand the recommendation and have time to ask questions. You may find these points useful when comparing care:'],
+                    'list' => [
+                        'Confirm the clinician’s qualifications and registration through reliable records.',
+                        'Ask who will examine you, perform the procedure and provide follow-up.',
+                        'Request an explanation of the examination and measurements that guide the plan.',
+                        'Discuss suitable lens options, expected glasses use and relevant trade-offs.',
+                        'Ask about benefits, risks, alternatives and the option of waiting when appropriate.',
+                        'Tell the clinician about other eye conditions, medicines and previous surgery.',
+                        'Confirm the written aftercare plan and how to reach the clinic with concerns.',
+                        'Check that your questions are answered in language you understand before deciding.',
+                    ],
+                ],
+                [
+                    'id' => 'aftercare',
+                    'heading' => 'Aftercare and follow-up',
+                    'paragraphs' => [
+                        'Recovery and follow-up instructions vary with the procedure and the person. Use only the drops and medicines prescribed for you, follow the clinic’s instructions about eye protection and activities, and attend the review visits arranged by your treating team. Do not use someone else’s eye drops or change your schedule without asking the clinician.',
+                        'Contact the clinic promptly if you are unsure about a medicine or recovery instruction. Sudden worsening of vision, severe eye pain or a significant new symptom needs urgent medical advice. The clinic should tell you the appropriate contact route for urgent concerns before you leave.',
+                        'Before going home, make sure you know when the next review is due, how to use any prescribed drops, and whom to contact if you have a question. Keep the written instructions somewhere easy to find and ask the team to explain anything that is unclear. If you use regular medicines for another condition, follow the instructions given by the clinician rather than changing them on your own.',
+                        'Healing does not follow exactly the same timetable for everyone. The treating clinician can assess your progress at follow-up and advise when to resume specific activities. If a new symptom concerns you, contact the clinic for advice instead of relying on a general online timeline or another person’s experience.',
+                    ],
+                ],
+            ],
+            'faqs' => [
+                ['question' => 'Does every cataract need surgery immediately?', 'answer' => 'No. Timing depends on how the cataract affects your vision, what the examination shows and your individual circumstances. Discuss the benefits and risks of acting now or waiting with an ophthalmologist.'],
+                ['question' => 'How is an artificial lens selected?', 'answer' => 'The clinician considers eye measurements, eye health, visual needs and the options available. Ask about expected glasses use, trade-offs and which choices are suitable for your eyes.'],
+                ['question' => 'Will I still need glasses after cataract surgery?', 'answer' => 'That depends on the lens plan and your eyes. Some people use glasses for certain tasks after surgery. Your clinician should explain realistic expectations before you decide.'],
+                ['question' => 'What should I bring to a consultation?', 'answer' => 'Bring your glasses, current medicines list, relevant medical history and any previous eye reports or scans you have. The clinic can advise if it needs anything else.'],
+                ['question' => 'How long does recovery take?', 'answer' => 'Recovery is individual and depends on the eye and the treatment. Follow your own clinician’s instructions and attend the scheduled follow-up rather than relying on another patient’s timeline.'],
+                ['question' => 'How do I confirm whether a service is available?', 'answer' => 'Contact Vision Plus Eye Centre to confirm the current service, clinician availability and appointment details before travelling.'],
+            ],
             'internal' => [
                 'Complicated cataract surgery' => '/complicated-cataract-surgery/',
                 'Paediatric cataract' => '/paediatric-cataract-surgery/',

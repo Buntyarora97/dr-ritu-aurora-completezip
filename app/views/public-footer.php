@@ -1,15 +1,21 @@
 <?php
 $footNav = [
   ['label' => 'About Dr. Aurora', 'url' => '/about/'],
-  ['label' => 'Specialist topics', 'url' => '/#treatments'],
+  ['label' => 'Qualifications', 'url' => '/qualifications/'],
+  ['label' => 'Professional experience', 'url' => '/professional-experience/'],
+  ['label' => 'Achievements', 'url' => '/achievements/'],
+  ['label' => 'Specialist topics', 'url' => '/treatments/'],
+  ['label' => 'Clinic locations', 'url' => '/locations/'],
   ['label' => 'Eye health blog', 'url' => '/blogs/'],
   ['label' => 'Patient guides', 'url' => '/patient-guides/'],
+  ['label' => 'Patient resources', 'url' => '/patient-resources/'],
   ['label' => 'FAQs', 'url' => '/faq/'],
   ['label' => 'Contact', 'url' => '/contact/'],
 ];
 $footNav2 = [
   ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
   ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
+  ['label' => 'Terms of use', 'url' => '/terms/'],
   ['label' => 'Vision Plus Eye Centre', 'url' => 'https://visionplus.net.in/'],
 ];
 $locs = official_clinic_locations();

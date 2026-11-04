@@ -17,49 +17,6 @@ if (str_contains($path, "\0") || preg_match('~(?:^|/)\.\.(?:/|$)~', $path) || st
     $notFound();
 }
 
-$legacyRedirects = [
-    '/about-dr-ritu-aurora' => '/about/',
-    '/about-dr-ritu-aurora.php' => '/about/',
-    '/locations' => '/contact/',
-    '/locations.php' => '/contact/',
-    '/treatments.php' => '/treatments/',
-    '/conditions' => '/eye-conditions/',
-    '/conditions.php' => '/eye-conditions/',
-    '/education.php' => '/about/',
-    '/achievements.php' => '/about/',
-    '/research.php' => '/teaching-and-talks/',
-    '/gallery.php' => '/community-eye-camps/',
-    '/videos.php' => '/teaching-and-talks/',
-    '/terms.php' => '/medical-disclaimer/',
-    '/faq.php' => '/faq/',
-    '/contact.php' => '/contact/',
-    '/appointment.php' => '/book-appointment/',
-    '/privacy.php' => '/privacy-policy/',
-    '/disclaimer.php' => '/medical-disclaimer/',
-    '/blog' => '/blogs/',
-    '/blog.php' => '/blogs/',
-    '/patient-resources' => '/patient-guides/',
-    '/patient-resources.php' => '/patient-guides/',
-    '/qualifications' => '/about/',
-    '/professional-experience' => '/about/',
-    '/achievements' => '/about/',
-    '/media-gallery' => '/community-eye-camps/',
-];
-if (isset($legacyRedirects[$normalizedPath])) {
-    header('Location: ' . $legacyRedirects[$normalizedPath], true, 301);
-    exit;
-}
-
-$slashRoute = preg_match(
-    '~^/(?:about|faq|contact|book-appointment|privacy-policy|medical-disclaimer|patient-guides|blogs|treatments|eye-conditions|cataract-surgeon-noida|phaco-cataract-surgery-noida|complicated-cataract-surgery|paediatric-cataract-surgery|refractive-surgeon-noida|glaucoma-surgery-migs-noida|child-eye-specialist-noida|dry-eye-specialist-noida|myopia-management-children|second-opinion|community-eye-camps|teaching-and-talks)(?:/patient-guides/[a-z0-9-]+)?$~',
-    $normalizedPath
-) || preg_match('~^/patient-guides/[a-z0-9-]+$~', $normalizedPath);
-if ($slashRoute && $path === $normalizedPath) {
-    $query = (string)($_SERVER['QUERY_STRING'] ?? '');
-    header('Location: ' . $normalizedPath . '/' . ($query !== '' ? '?' . $query : ''), true, 301);
-    exit;
-}
-
 $mappedScript = null;
 if ($normalizedPath === '/robots.txt') {
     $mappedScript = '/robots.php';
@@ -80,6 +37,7 @@ if ($normalizedPath === '/robots.txt') {
 } else {
     $cleanPages = [
         '/about' => '/about-dr-ritu-aurora.php',
+        '/about-dr-ritu-aurora' => '/about-dr-ritu-aurora.php',
         '/faq' => '/faq.php',
         '/contact' => '/contact.php',
         '/book-appointment' => '/appointment.php',
@@ -87,19 +45,21 @@ if ($normalizedPath === '/robots.txt') {
         '/medical-disclaimer' => '/disclaimer.php',
         '/patient-guides' => '/patient-guides.php',
         '/qualifications' => '/education.php',
-        '/professional-experience' => '/education.php',
+        '/professional-experience' => '/professional-experience.php',
         '/treatments' => '/treatments.php',
+        '/conditions' => '/conditions.php',
         '/eye-conditions' => '/conditions.php',
         '/diagnostics' => '/diagnostic-tests.php',
         '/patient-resources' => '/patient-resources.php',
+        '/locations' => '/locations.php',
         '/research' => '/research.php',
         '/achievements' => '/achievements.php',
+        '/education' => '/education.php',
+        '/blog' => '/blog.php',
         '/blogs' => '/blog.php',
-        '/book-appointment' => '/appointment.php',
         '/media-gallery' => '/gallery.php',
         '/gallery' => '/gallery.php',
         '/videos' => '/videos.php',
-        '/research' => '/research.php',
         '/terms' => '/terms.php',
     ];
     $mappedScript = $cleanPages[$normalizedPath] ?? null;
