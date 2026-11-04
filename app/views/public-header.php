@@ -11,23 +11,23 @@ $meta = page_meta($path);
 $standardSeo = [
     '/' => [
         'meta_title' => 'Dr. Ritu Aurora | Cataract & Refractive Surgeon, Noida',
-        'meta_description' => 'Official profile and clinic information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre in Noida.',
+        'meta_description' => 'Profile and consultation information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre, Noida.',
     ],
     '/about' => [
         'meta_title' => 'About Dr. Ritu Aurora | Eye Surgeon in Noida',
-        'meta_description' => 'Learn about Dr. Ritu Aurora’s professional profile, qualifications and experience at Vision Plus Eye Centre in Noida.',
+        'meta_description' => 'About Dr. Ritu Aurora: review her professional profile and qualifications, with career details confirmed by Vision Plus Eye Centre.',
     ],
     '/contact' => [
-        'meta_title' => 'Contact & Centre Timings | Dr. Ritu Aurora',
-        'meta_description' => 'Contact Vision Plus Eye Centre in Sector 51, Noida or Noida Extension. Check centre hours, directions and book Dr. Ritu Aurora.',
+        'meta_title' => 'Contact & Consult Timings | Dr. Ritu Aurora',
+        'meta_description' => 'Contact Dr. Ritu Aurora at Vision Plus Eye Centre in Noida. Confirm current locations, timings, directions and booking details with the clinic.',
     ],
     '/faq' => [
         'meta_title' => 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida',
-        'meta_description' => 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.',
+        'meta_description' => 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.',
     ],
     '/patient-guides' => [
         'meta_title' => 'Eye Health Guides by Dr. Ritu Aurora',
-        'meta_description' => 'Plain-language guides on cataract, glaucoma, children’s eyes and dry eye, with questions to help prepare for an eye-care visit.',
+        'meta_description' => 'Eye health guides from Dr. Ritu Aurora covering cataract, glaucoma, children’s eyes and dry eye, with questions for a clinic visit.',
     ],
     '/privacy-policy' => [
         'meta_title' => 'Privacy Policy | Dr. Ritu Aurora',
@@ -246,10 +246,14 @@ $websiteId = $siteOrigin . '/#website';
 $clinicId = 'https://visionplus.net.in/#clinic';
 $profilePage = in_array($path, ['/', '/about'], true);
 $clinicalSchemaApproved = setting('clinical_content_approved') === '1';
-$isMedicalContentPage = blueprint_page_for_path($path) !== null
+$isProfessionalProfilePage = $path === '/teaching-and-talks';
+$isMedicalContentPage = (blueprint_page_for_path($path) !== null
+    && !in_array($path, ['/community-eye-camps', '/teaching-and-talks'], true))
     || preg_match('#^/patient-guides/[^/]+$#', $path) === 1;
 $schemaPageType = $pageStructuredType ?? ($profilePage ? 'ProfilePage' : 'WebPage');
-if ($isMedicalContentPage && $clinicalSchemaApproved) {
+if ($isProfessionalProfilePage) {
+  $schemaPageType = 'ProfilePage';
+} elseif ($isMedicalContentPage && $clinicalSchemaApproved) {
   $schemaPageType = 'MedicalWebPage';
 }
 if ($path === '/patient-guides') {
@@ -258,6 +262,25 @@ if ($path === '/patient-guides') {
 $pageMainEntity = $path === '/patient-guides'
   ? ['@id' => $canonical . '#guide-list']
   : ['@id' => $physicianId];
+$pageMedicalTopic = $clinicalSchemaApproved ? match ($path) {
+  '/phaco-cataract-surgery-noida' => [
+    '@type' => 'MedicalProcedure',
+    'name' => 'Phacoemulsification cataract surgery',
+  ],
+  '/complicated-cataract-surgery' => [
+    '@type' => 'MedicalProcedure',
+    'name' => 'Cataract surgery for complex cases',
+  ],
+  '/paediatric-cataract-surgery' => [
+    '@type' => 'MedicalCondition',
+    'name' => 'Congenital cataract',
+  ],
+  '/glaucoma-surgery-migs-noida' => [
+    '@type' => 'MedicalProcedure',
+    'name' => 'Minimally invasive glaucoma surgery',
+  ],
+  default => null,
+} : null;
 $guideListItems = [];
 if ($path === '/patient-guides' && isset($guides) && is_array($guides)) {
   foreach ($guides as $slug => $guideItem) {
@@ -317,6 +340,7 @@ echo jsonld([
       'inLanguage' => 'en-IN',
       'isPartOf' => ['@id' => $websiteId],
       'mainEntity' => $pageMainEntity,
+       ...($pageMedicalTopic ? ['about' => $pageMedicalTopic] : []),
       ...($isMedicalContentPage && $clinicalSchemaApproved ? [
         'author' => ['@id' => $physicianId],
         'reviewedBy' => ['@id' => $physicianId],

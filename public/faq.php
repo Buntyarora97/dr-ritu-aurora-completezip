@@ -8,7 +8,7 @@ $pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
-$seoDescription = 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.';
+$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.';
 
 $approvedFaqs = all_approved_faqs();
 $approvedByQuestion = [];
@@ -42,7 +42,7 @@ $pageFaqSchemaItems = array_values(array_filter(
 $pageNoindex = !$allFaqsApproved;
 $pageNeedsClinicalReview = $pageNoindex;
 $seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
-$seoDescription = 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.';
+$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.';
 
 $faqGroups = [];
 foreach ($displayFaqs as $faq) {
@@ -59,7 +59,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
         <span aria-current="page">FAQs</span>
       </nav>
       <span class="treatment-kicker">EYE CARE · PATIENT QUESTIONS</span>
-      <h1>Frequently Asked Questions about Dr. Ritu Aurora</h1>
+      <h1>Frequently Asked Questions</h1>
       <p class="lf-intro">Find answers to common searches about cataract surgery in Noida, phaco, glaucoma and MIGS, children’s vision, dry eye, myopia management and clinic visits. These general answers help you prepare questions; they cannot diagnose an eye condition or replace advice based on your examination.</p>
       <div class="treatment-hero-actions">
         <a class="btn btn-gold" href="#faq-library">Browse all FAQs</a>
@@ -130,6 +130,8 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
           <a href="<?= APP_URL ?>/treatments/">Explore treatment information <span aria-hidden="true">→</span></a>
           <a href="<?= APP_URL ?>/eye-conditions/">Browse eye-condition topics <span aria-hidden="true">→</span></a>
           <a href="<?= APP_URL ?>/patient-guides/">Read patient guides <span aria-hidden="true">→</span></a>
+          <a href="https://wa.me/918800313134?text=Hello%20Vision%20Plus%2C%20please%20share%20current%20CGHS%20and%20insurance%20information." target="_blank" rel="noopener noreferrer">CGHS and insurance at Vision Plus <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/918800313134?text=Hello%20Vision%20Plus%2C%20please%20share%20current%20cataract%20surgery%20cost%20information." target="_blank" rel="noopener noreferrer">Ask for current cataract cost information <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <aside class="faq-urgent-note">

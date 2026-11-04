@@ -133,6 +133,26 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
     <?php endif; ?>
   </div>
 </section>
+<section class="section soft">
+  <div class="container">
+    <div class="center" style="margin-bottom:30px">
+      <span class="eyebrow">Official clinic information</span>
+      <h2 class="section-title">Dr. Aurora at Vision Plus Eye Centre</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Vision Plus Eye Centre</h3>
+        <p>Visit the official clinic website for centre information and services.</p>
+        <a href="https://visionplus.net.in/about.php" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <h3>Dr. Ritu Aurora at Vision Plus</h3>
+        <p>View Dr. Aurora in the official Vision Plus doctors directory and confirm current appointment details with the clinic.</p>
+        <a href="https://visionplus.net.in/doctors.php" target="_blank" rel="noopener noreferrer">Dr. Aurora’s page at Vision Plus <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="section soft"><div class="container"><div class="band" style="grid-template-columns:1fr;display:block;text-align:center">
   <h2>Consult Dr. Ritu Aurora</h2><p style="margin:12px auto 22px;max-width:520px">Cataract and refractive consultations at Vision Plus Eye Centre, Noida.</p>
   <a class="btn btn-gold" href="<?= APP_URL ?>/book-appointment">Book an Appointment</a>

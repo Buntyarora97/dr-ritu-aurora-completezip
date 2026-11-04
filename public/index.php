@@ -21,6 +21,9 @@ $homeBlueprintFaqs = array_values(array_filter(
     seo_blueprint()['faqs'],
     static fn(array $faq): bool => str_contains($faq['page'], 'Home')
 ));
+$homeSeoRole = setting('clinical_content_approved') === '1'
+    ? 'Refractive Surgeon in Noida'
+    : 'Refractive Consultant in Noida';
 $approvedHomeFaqs = [];
 foreach ($homeBlueprintFaqs as $faq) {
     $approvedFaq = $homeFaqAnswers[strtolower(trim($faq['question']))] ?? null;
@@ -39,7 +42,7 @@ $pageNoindex = count($homeFaqAnswers) < count($homeBlueprintFaqs);
 $pageNeedsClinicalReview = $pageNoindex;
 $pageStructuredType = 'ProfilePage';
 $seoTitle = 'Dr. Ritu Aurora | Cataract & Refractive Surgeon, Noida';
-$seoDescription = 'Official profile and clinic information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre in Noida.';
+$seoDescription = 'Profile and consultation information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre, Noida. Book at Vision Plus.';
 $seoImage = APP_URL . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
@@ -49,7 +52,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
   <div class="container hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Medical Director · Cataract &amp; Refractive Consultant</span>
-      <h1>Dr. Ritu Aurora, Cataract and <span class="accent">Refractive Consultant in Noida</span></h1>
+      <h1>Dr. Ritu Aurora, Cataract and <span class="accent"><?= e($homeSeoRole) ?></span></h1>
       <p class="tagline">Cataract &amp; Refractive Consultant · Vision Plus Eye Centre, Noida</p>
       <p class="lead"><?= e($heroLead) ?></p>
       <div class="hero-actions">

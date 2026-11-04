@@ -23,11 +23,13 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
   <p class="section-sub" style="margin-bottom:30px">The times below are the centres’ published opening hours, not Dr. Aurora’s personal OPD schedule. Please confirm her availability when booking.</p>
   <div class="grid-2">
     <?php foreach ($locs as $location): ?>
+    <?php $locationLabel = str_contains($location['name'], 'Sector 51') ? 'Sector 51 centre' : 'Noida Extension centre'; ?>
     <article class="loc-card">
       <h3><?= e($location['name']) ?></h3>
       <p><?= e($location['address']) ?></p>
       <div class="hours"><strong>Centre opening hours</strong><br><?= e($location['hours_weekday']) ?><br><?= e($location['hours_sunday']) ?></div>
       <p class="medical-note"><?= e($location['doctor_availability_note']) ?></p>
+      <p><a href="<?= e($location['location_link']) ?>" target="_blank" rel="noopener noreferrer"><?= e($locationLabel) ?></a></p>
       <a class="btn btn-outline btn-sm" href="<?= e($location['map_link']) ?>" target="_blank" rel="noopener noreferrer">Get directions</a>
     </article>
     <?php endforeach; ?>

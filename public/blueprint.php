@@ -24,21 +24,7 @@ $pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $seoTitle = (string)($page['meta_title'] ?? 'Eye Care Information | Dr. Ritu Aurora');
-$safeDescriptions = [
-    'cataract-surgeon-noida' => 'Learn about cataract assessment in Noida, questions to discuss with an eye surgeon, lens choices and why recommendations are individual.',
-    'phaco-cataract-surgery-noida' => 'What phaco cataract surgery means, how it differs from other approaches and questions to discuss with an eye-care clinician in Noida.',
-    'complicated-cataract-surgery' => 'Learn what can make a cataract assessment complex, which records to bring and questions to ask about an individual care plan.',
-    'paediatric-cataract-surgery' => 'A parent guide to child cataract signs, assessment, treatment discussions and follow-up questions for an eye-care professional.',
-    'refractive-surgeon-noida' => 'Explore refractive surgery assessments, suitability questions, eye measurements and expectations before discussing glasses-free vision options.',
-    'glaucoma-surgery-migs-noida' => 'Learn how glaucoma discussions may include drops, laser or MIGS, what to ask and why follow-up depends on clinical findings in Noida.',
-    'child-eye-specialist-noida' => 'Parent guide to a child eye specialist in Noida: signs to notice, what an eye check may involve and how to prepare for a visit.',
-    'dry-eye-specialist-noida' => 'General dry eye information for Noida: symptoms, possible contributing factors, assessment questions and care around eye surgery.',
-    'myopia-management-children' => 'Parent guide to children’s myopia management: prescription changes, assessment, options to discuss and follow-up questions in Noida.',
-    'second-opinion' => 'How to prepare for a second opinion on eye surgery in Noida: records to bring, questions to ask and ways to compare recommendations.',
-    'community-eye-camps' => 'Learn about community eye camps, what screening can and cannot tell you, how events are confirmed and where to ask about participation.',
-    'teaching-and-talks' => 'Professional information about teaching, talks and memberships. Contact Vision Plus to verify events, participation and clinic details.',
-];
-$seoDescription = $safeDescriptions[$pathSlug] ?? 'Learn about this eye-care topic and prepare questions for a discussion with a qualified clinician.';
+$seoDescription = (string)($page['meta_description'] ?? 'Learn about this eye-care topic and prepare questions for a discussion with a qualified clinician.');
 $specialistPracticalSections = [
     [
         'heading' => 'How to use this specialist information',

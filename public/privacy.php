@@ -7,7 +7,7 @@ $legalApproved = setting('legal_content_approved') === '1';
 $pageNoindex = !$legalApproved;
 $seoTitle = $legalApproved ? 'Privacy Policy | Dr. Ritu Aurora' : 'Privacy policy review draft | Dr. Ritu Aurora';
 $seoDescription = $legalApproved
-    ? 'Privacy information for the Dr. Ritu Aurora website.'
+    ? 'How this website collects and uses your information, including appointment enquiries submitted to Vision Plus Eye Centre.'
     : 'Privacy information for this website; clinic and legal review is required before publication.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
