@@ -13,8 +13,8 @@ if (!is_array($guide)) {
 $pageNoindex = true;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
-$seoTitle = 'Eye Health Guide | Dr. Ritu Aurora';
-$seoDescription = 'Eye health information from Dr. Ritu Aurora and Vision Plus Eye Centre, Noida.';
+$seoTitle = (string)($guide['meta_title'] ?? ($guide['title'] . ' | Dr. Ritu Aurora'));
+$seoDescription = (string)($guide['meta_description'] ?? 'Eye health information from Dr. Ritu Aurora and Vision Plus Eye Centre, Noida.');
 $longForm = [
     'title' => (string)$guide['title'],
     'intro' => (string)($guide['intro'] ?? 'Information on this topic is being prepared. For current advice, please speak with an eye-care professional.'),
@@ -29,10 +29,9 @@ $longForm = [
         ['label' => (string)($guide['clinic'][0] ?? 'Vision Plus information'), 'url' => (string)($guide['clinic'][1] ?? ''), 'external' => true],
     ],
     'faqs' => is_array($guide['faqs'] ?? null) ? $guide['faqs'] : [],
-    'costEstimate' => is_array($guide['costEstimate'] ?? null) ? $guide['costEstimate'] : null,
     'notice' => [
-        'title' => 'More information is coming soon',
-        'body' => 'For guidance about your own eye health or to ask about this topic, please contact Vision Plus Eye Centre.',
+        'title' => 'This guide is under clinic review',
+        'body' => 'For guidance about your own eye health, please contact Vision Plus Eye Centre.',
     ],
     'disclaimer' => (string)($guide['disclaimer'] ?? ''),
     'cta' => [

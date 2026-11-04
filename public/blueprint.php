@@ -16,8 +16,8 @@ if (!$page) {
 $pageNoindex = true;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
-$seoTitle = 'Eye Care Information | Dr. Ritu Aurora';
-$seoDescription = 'Learn about eye-care services and contact Vision Plus Eye Centre for current availability and personalised guidance.';
+$seoTitle = (string)($page['meta_title'] ?? 'Eye Care Information | Dr. Ritu Aurora');
+$seoDescription = (string)($page['meta_description'] ?? 'Learn about eye care and contact Vision Plus Eye Centre for current availability and personalised guidance.');
 $longFormRelated = [];
 foreach (($page['internal'] ?? []) as $label => $url) {
     $longFormRelated[] = ['label' => (string)$label, 'url' => (string)$url];
@@ -36,10 +36,9 @@ $longForm = [
     'sections' => is_array($page['sections'] ?? null) ? $page['sections'] : [],
     'related' => $longFormRelated,
     'faqs' => is_array($page['faqs'] ?? null) ? $page['faqs'] : [],
-    'costEstimate' => is_array($page['costEstimate'] ?? null) ? $page['costEstimate'] : null,
     'notice' => [
-        'title' => 'Need information about this service?',
-        'body' => 'Please contact Vision Plus Eye Centre to confirm current availability and discuss what may be appropriate for you.',
+        'title' => 'This information is under clinic review',
+        'body' => 'For current services and appointment availability, contact Vision Plus Eye Centre.',
     ],
     'disclaimer' => (string)($page['disclaimer'] ?? ''),
     'cta' => [

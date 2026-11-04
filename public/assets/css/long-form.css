@@ -126,36 +126,6 @@
 }
 .vp-longform .lf-notice strong { color: var(--navy); }
 .vp-longform .lf-notice p { margin: 6px 0 0; color: #5b6571; line-height: 1.7; }
-.vp-longform .lf-cost {
-  margin: 30px 0;
-  padding: clamp(20px, 3vw, 28px);
-  border: 1px solid #bfd0e1;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f1f6fb, #fffefa 72%);
-}
-.vp-longform .lf-cost-label {
-  margin: 0 0 6px;
-  color: var(--vp-orange-deep);
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-}
-.vp-longform .lf-cost h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.35rem; }
-.vp-longform .lf-amount {
-  display: block;
-  margin: 7px 0 12px;
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.55rem);
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.vp-longform .lf-unit { color: var(--lf-muted); font-family: var(--font); font-size: .93rem; font-weight: 500; }
-.vp-longform .lf-cost-caveat { margin: 0 0 12px; color: #4d6174; font-size: .94rem; line-height: 1.7; }
-.vp-longform .lf-cost-meta { margin: 0; color: var(--lf-muted); font-size: .82rem; }
-.vp-longform .lf-source-links,
 .vp-longform .lf-related-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -164,8 +134,6 @@
   padding: 0;
   list-style: none;
 }
-.vp-longform .lf-source-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.vp-longform .lf-source-links a { font-size: .88rem; }
 .vp-longform .lf-related {
   margin-top: 34px;
   padding-top: 26px;

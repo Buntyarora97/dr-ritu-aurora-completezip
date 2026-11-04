@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Shared, escaped long-form page presentation.
  *
  * Expected input: $longForm with title, intro, breadcrumbs, sections, related,
- * faqs, costEstimate, review, sources, disclaimer, notice, and cta.
+ * faqs, review, sources, disclaimer, notice, and cta.
  * Section paragraphs and list items are plain text, never trusted HTML.
  */
 $lf = is_array($longForm ?? null) ? $longForm : [];
@@ -13,7 +13,6 @@ $lfSections = is_array($lf['sections'] ?? null) ? $lf['sections'] : [];
 $lfFaqs = is_array($lf['faqs'] ?? null) ? $lf['faqs'] : [];
 $lfRelated = is_array($lf['related'] ?? null) ? $lf['related'] : [];
 $lfBreadcrumbs = is_array($lf['breadcrumbs'] ?? null) ? $lf['breadcrumbs'] : [];
-$lfCostEstimate = $lf['costEstimate'] ?? $lf['cost_estimate'] ?? null;
 $lfSafeUrl = static function (string $url, bool $external = false): string {
     $url = trim($url);
     if ($url === '') {
@@ -124,32 +123,6 @@ foreach ($lfSections as $lfIndex => $lfSection) {
             <?php endif; ?>
           </section>
         <?php endforeach; ?>
-
-        <?php if (is_array($lfCostEstimate)): $lfCost = $lfCostEstimate; ?>
-          <section class="lf-cost" aria-labelledby="lf-cost-title">
-            <p class="lf-cost-label">Cost information</p>
-            <h2 id="lf-cost-title"><?= e((string)($lfCost['title'] ?? 'Estimate')) ?></h2>
-            <?php if (trim((string)($lfCost['amount'] ?? '')) !== ''): ?>
-              <span class="lf-amount"><?= e((string)$lfCost['amount']) ?><?php if (trim((string)($lfCost['unit'] ?? '')) !== ''): ?> <span class="lf-unit"><?= e((string)$lfCost['unit']) ?></span><?php endif; ?></span>
-            <?php endif; ?>
-            <?php if (trim((string)($lfCost['caveat'] ?? '')) !== ''): ?><p class="lf-cost-caveat"><?= nl2br(e((string)$lfCost['caveat'])) ?></p><?php endif; ?>
-            <?php $lfCheckedDate = (string)($lfCost['checkedDate'] ?? $lfCost['checked_date'] ?? ''); ?>
-            <?php if (trim($lfCheckedDate) !== ''): ?><p class="lf-cost-meta">Checked <?= e($lfCheckedDate) ?></p><?php endif; ?>
-            <?php $lfCostSources = $lfCost['sources'] ?? $lfCost['source_links'] ?? []; ?>
-            <?php if (!empty($lfCostSources) && is_array($lfCostSources)): ?>
-              <ul class="lf-source-links" aria-label="Cost information sources">
-                <?php foreach ($lfCostSources as $lfSource):
-                  if (!is_array($lfSource)) continue;
-                  $lfSourceLabel = trim((string)($lfSource['label'] ?? ''));
-                  $lfSourceUrl = $lfSafeUrl((string)($lfSource['url'] ?? ''), true);
-                  if ($lfSourceLabel === '' || $lfSourceUrl === '') continue;
-                ?>
-                  <li><a href="<?= e($lfSourceUrl) ?>" target="_blank" rel="noopener noreferrer"><?= e($lfSourceLabel) ?> <span aria-hidden="true">↗</span></a></li>
-                <?php endforeach; ?>
-              </ul>
-            <?php endif; ?>
-          </section>
-        <?php endif; ?>
 
         <?php if ($lfFaqs): ?>
           <section class="lf-faq" id="lf-frequently-asked" aria-labelledby="lf-faq-title">
