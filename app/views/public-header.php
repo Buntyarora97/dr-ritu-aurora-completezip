@@ -60,9 +60,17 @@ $noindex = !empty($pageNoindex)
     || ($requiresLegalReview && setting('legal_content_approved') !== '1');
 $robotsDirective = $noindex ? 'noindex,follow' : 'index,follow';
 $blueprintNav = seo_blueprint();
+$primaryNavItems = [
+    ['label' => 'Home', 'url' => '/'],
+    ['label' => 'About', 'url' => '/about/#profile'],
+    ['label' => 'Treatments', 'url' => '/#treatments'],
+    ['label' => 'Guides', 'url' => '/patient-guides/'],
+    ['label' => 'Contact', 'url' => '/contact/'],
+];
+$primaryPageUrls = ['/', '/about/#profile', '/#treatments', '/patient-guides/', '/contact/', '/book-appointment/'];
 $headerPageGroups = [
     [
-        'title' => 'Main website pages',
+        'title' => 'More website pages',
         'items' => [
             ['label' => 'Home', 'url' => '/'],
             ['label' => 'About & professional profile', 'url' => '/about/#profile'],
@@ -100,6 +108,10 @@ foreach ($blueprintNav['guides'] as $slug => $guide) {
         'url' => '/patient-guides/' . $slug . '/',
     ];
 }
+$headerPageGroups[0]['items'] = array_values(array_filter(
+    $headerPageGroups[0]['items'],
+    static fn(array $item): bool => !in_array($item['url'], $primaryPageUrls, true)
+));
 $brandColor = static function (string $key, string $default): string {
     $value = setting($key, $default);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : $default;
@@ -247,16 +259,24 @@ if ($path !== '/') {
     <input type="checkbox" id="nav-check">
     <label class="nav-toggle" for="nav-check" aria-label="Toggle menu" aria-controls="site-navigation"><span></span><span></span><span></span></label>
     <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
-      <?php foreach ($headerPageGroups as $group): ?>
-        <section class="nav-pages-group">
-          <h2><?= e($group['title']) ?></h2>
-          <div class="nav-pages-links">
-            <?php foreach ($group['items'] as $pageLink): ?>
-              <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
-            <?php endforeach; ?>
-          </div>
-        </section>
+      <?php foreach ($primaryNavItems as $navItem): ?>
+        <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . $navItem['url']) ?>"><?= e($navItem['label']) ?></a>
       <?php endforeach; ?>
+      <details class="nav-dropdown">
+        <summary>More pages</summary>
+        <div class="nav-pages-menu">
+          <?php foreach ($headerPageGroups as $group): ?>
+            <section class="nav-pages-group">
+              <h2><?= e($group['title']) ?></h2>
+              <div class="nav-pages-links">
+                <?php foreach ($group['items'] as $pageLink): ?>
+                  <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
+                <?php endforeach; ?>
+              </div>
+            </section>
+          <?php endforeach; ?>
+        </div>
+      </details>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>
