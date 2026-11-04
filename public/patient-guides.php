@@ -8,7 +8,7 @@ $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $pageStructuredType = 'CollectionPage';
 $seoTitle = 'Eye Health Guides by Dr. Ritu Aurora';
-$seoDescription = 'Eye health guides from Dr. Ritu Aurora covering cataract, glaucoma, children’s eyes and dry eye, with questions for a clinic visit.';
+$seoDescription = 'Plain-language guides on cataract, glaucoma, children\'s eyes and dry eye, written and reviewed by Dr. Ritu Aurora of Vision Plus Eye Centre, Noida.';
 $guides = seo_blueprint()['guides'];
 $guideCopyBySlug = require dirname(__DIR__) . '/app/data/patient-guides-content.php';
 require_once dirname(__DIR__) . '/app/views/public-header.php';

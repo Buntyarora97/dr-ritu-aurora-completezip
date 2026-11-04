@@ -11,31 +11,31 @@ $meta = page_meta($path);
 $standardSeo = [
     '/' => [
         'meta_title' => 'Dr. Ritu Aurora | Cataract & Refractive Surgeon, Noida',
-        'meta_description' => 'Profile and consultation information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre, Noida.',
+        'meta_description' => 'Dr. Ritu Aurora, MS Ophthalmology, Director of Vision Plus Eye Centre. Phaco cataract, refractive and glaucoma surgery in Noida since 1997. Book a consult.',
     ],
     '/about' => [
         'meta_title' => 'About Dr. Ritu Aurora | Eye Surgeon in Noida',
-        'meta_description' => 'About Dr. Ritu Aurora: review her professional profile and qualifications, with career details confirmed by Vision Plus Eye Centre.',
+        'meta_description' => 'Trained at Maulana Azad Medical College and Raghudeep Eye Centre, Dr. Ritu Aurora has practised cataract and refractive surgery in Noida for 30+ years.',
     ],
     '/contact' => [
         'meta_title' => 'Contact & Consult Timings | Dr. Ritu Aurora',
-        'meta_description' => 'Contact Dr. Ritu Aurora at Vision Plus Eye Centre in Noida. Confirm current locations, timings, directions and booking details with the clinic.',
+        'meta_description' => 'Consult Dr. Ritu Aurora at Vision Plus Eye Centre, Sector 51 Noida and Noida Extension. Days, timings, address, map and phone.',
     ],
     '/faq' => [
         'meta_title' => 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida',
-        'meta_description' => 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.',
+        'meta_description' => 'Answers to common questions about consulting Dr. Ritu Aurora: where, when, what to bring, surgeries she performs and how to book at Vision Plus.',
     ],
     '/patient-guides' => [
         'meta_title' => 'Eye Health Guides by Dr. Ritu Aurora',
-        'meta_description' => 'Eye health guides from Dr. Ritu Aurora covering cataract, glaucoma, children’s eyes and dry eye, with questions for a clinic visit.',
+        'meta_description' => 'Plain-language guides on cataract, glaucoma, children\'s eyes and dry eye, written and reviewed by Dr. Ritu Aurora of Vision Plus Eye Centre, Noida.',
     ],
     '/privacy-policy' => [
         'meta_title' => 'Privacy Policy | Dr. Ritu Aurora',
-        'meta_description' => 'How this website handles essential session data and links appointment enquiries to Vision Plus Eye Centre.',
+        'meta_description' => 'How this website collects and uses your information, including appointment enquiries submitted to Vision Plus Eye Centre.',
     ],
     '/medical-disclaimer' => [
         'meta_title' => 'Medical Disclaimer | Dr. Ritu Aurora',
-        'meta_description' => 'Important information about educational content and contacting a qualified eye-care professional.',
+        'meta_description' => 'Information on this website is educational and does not replace a consultation. Read the full medical disclaimer and review policy.',
     ],
     '/locations' => [
         'meta_title' => 'Clinic Locations in Noida | Dr. Ritu Aurora',

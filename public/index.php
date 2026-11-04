@@ -42,7 +42,7 @@ $pageNoindex = count($homeFaqAnswers) < count($homeBlueprintFaqs);
 $pageNeedsClinicalReview = $pageNoindex;
 $pageStructuredType = 'ProfilePage';
 $seoTitle = 'Dr. Ritu Aurora | Cataract & Refractive Surgeon, Noida';
-$seoDescription = 'Profile and consultation information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre, Noida. Book at Vision Plus.';
+$seoDescription = 'Dr. Ritu Aurora, MS Ophthalmology, Director of Vision Plus Eye Centre. Phaco cataract, refractive and glaucoma surgery in Noida since 1997. Book a consult.';
 $seoImage = APP_URL . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>

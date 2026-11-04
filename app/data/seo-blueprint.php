@@ -5,7 +5,7 @@ return [
     'pages' => [
         'cataract-surgeon-noida' => [
             'meta_title' => 'Cataract Surgeon in Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Cataract surgeon in Noida: learn about assessment, surgery planning, lens choices and safety questions to discuss with your eye surgeon.',
+            'meta_description' => 'Cataract surgeon in Noida with 50,000+ phaco surgeries since 1997. How she plans your surgery, lens choice and safety checks. Book a consultation.',
             'h1' => 'Cataract Surgeon in Noida: Dr. Ritu Aurora',
             'outline' => [
                 'Short answer (45 words)',
@@ -140,7 +140,7 @@ return [
         ],
         'phaco-cataract-surgery-noida' => [
             'meta_title' => 'Phaco Cataract Surgery Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Phaco cataract surgery in Noida: understand the procedure, who it may suit, how it differs from SICS and what to ask at consultation.',
+            'meta_description' => 'What phacoemulsification is, who it suits and how it differs from older methods, explained by a surgeon who started phaco in Noida in 1997.',
             'h1' => 'Phacoemulsification (Phaco) Cataract Surgery in Noida',
             'outline' => [
                 'What is phaco in one paragraph',
@@ -164,7 +164,7 @@ return [
         ],
         'complicated-cataract-surgery' => [
             'meta_title' => 'Complicated Cataract Surgery | Dr. Ritu Aurora',
-            'meta_description' => 'Complicated cataract surgery in Noida: learn what can make a case complex, planning considerations and questions for your surgeon.',
+            'meta_description' => 'Dense, small-pupil, traumatic or weak-zonule cataracts need a different plan. See how Dr. Ritu Aurora approaches complicated cataract surgery in Noida.',
             'h1' => 'Complicated Cataract Surgery in Noida',
             'outline' => [
                 'What makes a cataract complicated (6 causes)',
@@ -189,7 +189,7 @@ return [
         ],
         'paediatric-cataract-surgery' => [
             'meta_title' => 'Child Cataract Surgery Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Child cataract surgery in Noida: learn about signs, assessment, treatment discussions and follow-up questions for parents.',
+            'meta_description' => 'White pupil or poor tracking in a baby or child can mean cataract. Dr. Ritu Aurora explains signs, timing of surgery and follow-up for children in Noida.',
             'h1' => 'Paediatric (Child) Cataract Surgery in Noida',
             'outline' => [
                 'Signs parents notice',
@@ -213,7 +213,7 @@ return [
         ],
         'refractive-surgeon-noida' => [
             'meta_title' => 'Refractive Surgeon in Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Refractive surgery in Noida: explore suitability assessments, eye tests, options and realistic expectations to discuss with a clinician.',
+            'meta_description' => 'Want to reduce or remove glasses? Dr. Ritu Aurora explains who is suitable for refractive surgery, the tests done first and what to expect. Book a consult.',
             'h1' => 'Refractive Surgery in Noida: Glasses-Free Vision Options',
             'outline' => [
                 'Who can and cannot have refractive surgery',
@@ -237,7 +237,7 @@ return [
         ],
         'glaucoma-surgery-migs-noida' => [
             'meta_title' => 'MIGS Glaucoma Surgery Noida | Dr. Ritu Aurora',
-            'meta_description' => 'MIGS glaucoma surgery in Noida: understand how drops, laser and surgery may be discussed and what to ask about follow-up.',
+            'meta_description' => 'Trained in conventional and minimally invasive glaucoma surgery (MIGS), Dr. Ritu Aurora explains when surgery is needed and what to expect in Noida.',
             'h1' => 'Glaucoma Surgery and MIGS in Noida',
             'outline' => [
                 'When drops and laser are not enough',
@@ -261,7 +261,7 @@ return [
         ],
         'child-eye-specialist-noida' => [
             'meta_title' => 'Child Eye Specialist Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Child eye specialist in Noida: learn what an eye check may involve, signs parents can notice and how to prepare for a visit.',
+            'meta_description' => 'Child-friendly eye care in Noida by Dr. Ritu Aurora: vision checks, squint, lazy eye, cataract and spectacle advice for babies, school kids and teens.',
             'h1' => 'Child Eye Specialist (Paediatric Ophthalmologist) in Noida',
             'outline' => [
                 'When to bring your child',
@@ -285,7 +285,7 @@ return [
         ],
         'dry-eye-specialist-noida' => [
             'meta_title' => 'Dry Eye Specialist Noida | Dr. Ritu Aurora',
-            'meta_description' => 'Dry eye specialist in Noida: explore common symptoms, assessment questions and care discussions before or after eye surgery.',
+            'meta_description' => 'Burning, gritty or watery eyes? Dr. Ritu Aurora explains how dry eye is assessed and managed in Noida, including dry eye around cataract and LASIK surgery.',
             'h1' => 'Dry Eye Management in Noida',
             'outline' => [
                 'Symptoms that point to dry eye',
@@ -307,7 +307,7 @@ return [
         ],
         'myopia-management-children' => [
             'meta_title' => 'Myopia Control in Children | Dr. Ritu Aurora',
-            'meta_description' => 'Myopia control in children in Noida: learn about changing prescriptions, assessment, options to discuss and follow-up questions.',
+            'meta_description' => 'Child\'s number rising every year? Dr. Ritu Aurora explains how myopia progression can be slowed, who needs treatment and how often to review in Noida.',
             'h1' => 'Myopia Management for Children in Noida',
             'outline' => [
                 'Why myopia is rising in NCR kids',
@@ -329,7 +329,7 @@ return [
         ],
         'second-opinion' => [
             'meta_title' => 'Eye Surgery Second Opinion | Dr. Ritu Aurora',
-            'meta_description' => 'Eye surgery second opinion in Noida: prepare your reports, compare recommendations and make a list of questions for your visit.',
+            'meta_description' => 'Advised cataract, glaucoma or refractive surgery and unsure? Get a second opinion from Dr. Ritu Aurora in Noida. What to bring and how it works.',
             'h1' => 'Second Opinion for Eye Surgery in Noida',
             'outline' => [
                 'When a second opinion is wise',
@@ -352,7 +352,7 @@ return [
         ],
         'community-eye-camps' => [
             'meta_title' => 'Eye Camps & Charity OPD | Dr. Ritu Aurora',
-            'meta_description' => 'Community eye camps and charitable OPD information in Noida: confirm upcoming dates, participation and details with the clinic.',
+            'meta_description' => 'Dr. Ritu Aurora runs eye camps and regular charitable OPDs for underprivileged patients in Noida. See what is done and how to take part.',
             'h1' => 'Community Eye Camps and Charitable OPD',
             'outline' => [
                 'Why she runs camps',
@@ -373,7 +373,7 @@ return [
         ],
         'teaching-and-talks' => [
             'meta_title' => 'Teaching, Talks & Societies | Dr. Ritu Aurora',
-            'meta_description' => 'Teaching, talks and professional memberships for Dr. Ritu Aurora: review events and contributions after clinic confirmation.',
+            'meta_description' => 'Invited speaker and co-instructor at AIOS, DOS, ISCKRS, EURETINA, NOS and UKOS. Memberships, teaching and professional contributions of Dr. Ritu Aurora.',
             'h1' => 'Teaching, Talks and Professional Memberships',
             'outline' => [
                 'Teaching philosophy (3 lines)',

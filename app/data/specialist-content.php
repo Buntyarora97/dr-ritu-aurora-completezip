@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 return [
     'phaco-cataract-surgery-noida' => [
-        'meta_description' => 'Patient guide to phaco cataract surgery in Noida: what the term means, which questions to ask, and why the surgical plan is individual.',
+        'meta_description' => 'What phacoemulsification is, who it suits and how it differs from older methods, explained by a surgeon who started phaco in Noida in 1997.',
         'intro' => 'Phacoemulsification, often called phaco cataract surgery, is one approach to removing a cloudy natural lens. A consultation in Noida should explain what the eye examination shows, which approach is being considered and what alternatives or trade-offs matter for you. This page is general education; it does not confirm a particular surgeon’s technique, equipment or current clinic availability.',
         'sections' => [
             ['heading' => 'What phacoemulsification means', 'paragraphs' => [
@@ -43,7 +43,7 @@ return [
         ],
     ],
     'complicated-cataract-surgery' => [
-        'meta_description' => 'Learn what clinicians may mean by complicated cataract surgery, which history to share, and what to ask during a specialist assessment.',
+        'meta_description' => 'Dense, small-pupil, traumatic or weak-zonule cataracts need a different plan. See how Dr. Ritu Aurora approaches complicated cataract surgery in Noida.',
         'intro' => '“Complicated cataract” can describe different eye findings or medical history that require more detailed assessment and planning. It is not one diagnosis and does not automatically mean surgery is impossible. This guide explains terms and questions to raise when discussing complicated cataract surgery in Noida; only a clinician who examines your eye can explain your personal options.',
         'sections' => [
             ['heading' => 'What can make cataract planning more complex', 'paragraphs' => [
@@ -79,7 +79,7 @@ return [
         ],
     ],
     'paediatric-cataract-surgery' => [
-        'meta_description' => 'General information for parents about child cataract signs, assessment, treatment discussions and follow-up in Noida.',
+        'meta_description' => 'White pupil or poor tracking in a baby or child can mean cataract. Dr. Ritu Aurora explains signs, timing of surgery and follow-up for children in Noida.',
         'intro' => 'A cataract in a baby or child needs assessment by an eye-care professional. Children may not be able to describe blurred vision, so parents’ observations can help start the conversation. The child’s age, examination and visual development affect any recommendation. This page is an educational draft, not a diagnosis or a substitute for a paediatric ophthalmology consultation.',
         'sections' => [
             ['heading' => 'Signs parents may notice', 'paragraphs' => [
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'refractive-surgeon-noida' => [
-        'meta_description' => 'Explore refractive surgery options in Noida, eligibility checks, eye measurements, realistic expectations and questions to ask before deciding.',
+        'meta_description' => 'Want to reduce or remove glasses? Dr. Ritu Aurora explains who is suitable for refractive surgery, the tests done first and what to expect. Book a consult.',
         'intro' => 'Refractive surgery is considered by some people who want to reduce their dependence on glasses or contact lenses. Suitability cannot be decided from a prescription or an online quiz alone. A detailed assessment of the eyes, health history, expectations and available procedures is needed. This guide explains common discussion points without claiming that a specific procedure is offered by a named doctor.',
         'sections' => [
             ['heading' => 'What refractive surgery aims to do', 'paragraphs' => [
@@ -151,7 +151,7 @@ return [
         ],
     ],
     'glaucoma-surgery-migs-noida' => [
-        'meta_description' => 'General guide to glaucoma surgery and MIGS in Noida: treatment goals, questions about drops, laser, procedures and lifelong monitoring.',
+        'meta_description' => 'Trained in conventional and minimally invasive glaucoma surgery (MIGS), Dr. Ritu Aurora explains when surgery is needed and what to expect in Noida.',
         'intro' => 'Glaucoma care focuses on protecting vision over time and usually involves ongoing monitoring. Eye drops, laser and surgery are different options that may be discussed depending on the type of glaucoma and examination findings. This page explains terms used in a glaucoma consultation in Noida; it does not recommend a procedure or confirm which devices a clinician uses.',
         'sections' => [
             ['heading' => 'Understanding glaucoma and treatment goals', 'paragraphs' => [
@@ -187,7 +187,7 @@ return [
         ],
     ],
     'child-eye-specialist-noida' => [
-        'meta_description' => 'Parent guide to a child eye specialist in Noida: signs to notice, what a paediatric eye check may involve and how to prepare.',
+        'meta_description' => 'Child-friendly eye care in Noida by Dr. Ritu Aurora: vision checks, squint, lazy eye, cataract and spectacle advice for babies, school kids and teens.',
         'intro' => 'Children may not know how to describe a vision change, so parents and caregivers often bring observations from home or school to an eye appointment. A child eye specialist can assess concerns such as a turned eye, changes in vision or difficulty with visual tasks. This guide explains how to prepare; age range, clinician availability and services must be confirmed directly with the clinic.',
         'sections' => [
             ['heading' => 'When to arrange a child eye check', 'paragraphs' => [
@@ -223,7 +223,7 @@ return [
         ],
     ],
     'dry-eye-specialist-noida' => [
-        'meta_description' => 'General dry eye guide for Noida: symptoms, possible contributing factors, assessment, questions about care and dry eye around eye surgery.',
+        'meta_description' => 'Burning, gritty or watery eyes? Dr. Ritu Aurora explains how dry eye is assessed and managed in Noida, including dry eye around cataract and LASIK surgery.',
         'intro' => 'Burning, gritty, watery or intermittently blurred eyes can lead people to search for a dry eye specialist in Noida. These symptoms can have several causes, so an examination is needed before deciding what is happening. This guide explains common discussion points without claiming a particular clinic treatment or recommending drops for an individual.',
         'sections' => [
             ['heading' => 'Symptoms people describe as dry eye', 'paragraphs' => [
@@ -259,7 +259,7 @@ return [
         ],
     ],
     'myopia-management-children' => [
-        'meta_description' => 'Parent guide to children’s myopia management in Noida: prescription changes, assessment, options to discuss and follow-up questions.',
+        'meta_description' => 'Child\'s number rising every year? Dr. Ritu Aurora explains how myopia progression can be slowed, who needs treatment and how often to review in Noida.',
         'intro' => 'A child whose glasses prescription changes may prompt questions about myopia management or “myopia control” in Noida. The first step is to confirm what the measurements show over time. A clinician can then discuss whether any approach is appropriate for the child and how progress would be monitored. This page does not prescribe drops, special lenses or a review schedule.',
         'sections' => [
             ['heading' => 'What myopia means for a child', 'paragraphs' => [
@@ -295,7 +295,7 @@ return [
         ],
     ],
     'second-opinion' => [
-        'meta_description' => 'How to prepare for a second opinion on eye surgery in Noida: records to bring, questions to ask and how to understand different recommendations.',
+        'meta_description' => 'Advised cataract, glaucoma or refractive surgery and unsure? Get a second opinion from Dr. Ritu Aurora in Noida. What to bring and how it works.',
         'intro' => 'A second opinion for eye surgery can help when a diagnosis, timing or proposed procedure is unclear, or when you want another qualified clinician to review the findings. It is a discussion of your individual records and examination—not a guarantee that the first recommendation will change. This guide explains how to prepare for a second opinion in Noida.',
         'sections' => [
             ['heading' => 'When a second opinion may help', 'paragraphs' => [
@@ -331,7 +331,7 @@ return [
         ],
     ],
     'community-eye-camps' => [
-        'meta_description' => 'Information for patients and partners about community eye camps, screening limits, event verification and how to contact Vision Plus.',
+        'meta_description' => 'Dr. Ritu Aurora runs eye camps and regular charitable OPDs for underprivileged patients in Noida. See what is done and how to take part.',
         'intro' => 'Community eye camps and charitable outpatient services can help people learn where to seek an eye assessment, but event details, eligibility and services must be confirmed for each programme. This page explains what patients and community partners should ask before attending. It does not claim a specific camp date, location, patient count or charitable clinic schedule.',
         'sections' => [
             ['heading' => 'What an eye camp may provide', 'paragraphs' => [
@@ -379,7 +379,7 @@ return [
         ],
     ],
     'teaching-and-talks' => [
-        'meta_description' => 'Professional information page for teaching, talks and memberships: learn what details to verify and how to enquire about participation.',
+        'meta_description' => 'Invited speaker and co-instructor at AIOS, DOS, ISCKRS, EURETINA, NOS and UKOS. Memberships, teaching and professional contributions of Dr. Ritu Aurora.',
         'intro' => 'Teaching, professional talks and society memberships are best described with specific, verifiable details such as the event, year, role and source. This page explains how to read and confirm professional-contribution information. It does not assert a particular talk, membership, teaching appointment or training history without supporting records and clinic approval.',
         'sections' => [
             ['heading' => 'What a professional contribution can include', 'paragraphs' => [

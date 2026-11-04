@@ -8,7 +8,7 @@ $pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
-$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.';
+$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: where, when, what to bring, surgeries she performs and how to book at Vision Plus.';
 
 $approvedFaqs = all_approved_faqs();
 $approvedByQuestion = [];
@@ -42,7 +42,7 @@ $pageFaqSchemaItems = array_values(array_filter(
 $pageNoindex = !$allFaqsApproved;
 $pageNeedsClinicalReview = $pageNoindex;
 $seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
-$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: visits, what to bring, eye-care topics and booking at Vision Plus.';
+$seoDescription = 'Answers to common questions about consulting Dr. Ritu Aurora: where, when, what to bring, surgeries she performs and how to book at Vision Plus.';
 
 $faqGroups = [];
 foreach ($displayFaqs as $faq) {

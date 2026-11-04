@@ -6,7 +6,7 @@ require_once dirname(__DIR__) . '/app/core/functions.php';
 
 $pageNoindex = true;
 $seoTitle = 'Book a Consultation | Dr. Ritu Aurora, Noida';
-$seoDescription = 'Book with Dr. Ritu Aurora at Vision Plus Eye Centre, Noida. Check available locations, appointment times and next steps with the clinic.';
+$seoDescription = 'Book a consultation with Dr. Ritu Aurora at Vision Plus Eye Centre, Noida. Choose centre and slot or call to confirm.';
 $appointmentUrl = visionplus_booking_url('book-appointment');
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
