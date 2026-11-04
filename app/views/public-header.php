@@ -171,6 +171,7 @@ $brandTokens = [
 <link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/assets/favicon.svg">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/vision-plus-theme.css">
+<?php if (!empty($useLongFormStyles)): ?><link rel="stylesheet" href="<?= APP_URL ?>/assets/css/long-form.css"><?php endif; ?>
 <style>:root{<?= e(implode(';', $brandTokens)) ?>}</style>
 <?php
 $physicianId = $siteOrigin . '/#physician';
