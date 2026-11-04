@@ -300,6 +300,152 @@ button, input, select, textarea { font: inherit; }
 .site-footer a:hover { color: #ffc08e; }
 .footer-bottom { border-top-color: rgba(255,255,255,.16); }
 .footer-bottom a { display: inline; padding: 0; }
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(60,112,174,.3), transparent 34rem),
+    linear-gradient(135deg, #123969 0%, #102f54 100%);
+}
+.footer-grid {
+  grid-template-columns: minmax(190px, 1.05fr) minmax(120px, .72fr) minmax(145px, .8fr) minmax(320px, 1.55fr);
+  align-items: start;
+  gap: clamp(22px, 2.7vw, 38px);
+  padding: clamp(42px, 5vw, 62px) 0 38px;
+}
+.footer-brand-lockup { display: flex; align-items: center; gap: 14px; }
+.footer-brand {
+  display: inline-flex;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(5,22,43,.18);
+}
+.footer-brand img { width: 100%; height: 100%; object-fit: contain; }
+.footer-brand-copy { min-width: 0; }
+.footer-brand-copy h2 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+.footer-brand-copy p,
+.footer-brand-copy span,
+.footer-identity-note {
+  display: block;
+  margin: 0;
+  color: #c7d7e8;
+  font-size: .76rem;
+  line-height: 1.55;
+}
+.footer-brand-copy span { margin-top: 3px; color: #a9c1db; }
+.footer-identity-note { margin-top: 15px; }
+.footer-book-button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 10px 14px !important;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: var(--gold);
+  color: #fff !important;
+  font-size: .82rem !important;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background .2s, transform .2s;
+}
+.footer-book-button:hover { background: #d96012; color: #fff !important; transform: translateY(-1px); }
+.footer-link-column h3,
+.footer-contact h3 {
+  margin: 2px 0 15px;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.footer-link-list { display: grid; gap: 3px; }
+.site-footer .footer-link-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  color: #d5e1ed;
+  font-size: .82rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color .18s, transform .18s;
+}
+.site-footer .footer-link-list a::after {
+  content: "›";
+  flex: 0 0 auto;
+  color: #f39a5c;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .18s, transform .18s;
+}
+.site-footer .footer-link-list a:hover { color: #fff; transform: translateX(2px); }
+.site-footer .footer-link-list a:hover::after { opacity: 1; transform: translateX(0); }
+.footer-contact-heading p { margin: -7px 0 14px; color: #bfd0e2; font-size: .8rem; line-height: 1.5; }
+.footer-contact-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.site-footer .footer-contact-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border: 1px solid rgba(220,235,250,.16);
+  border-radius: 10px;
+  background: rgba(255,255,255,.055);
+  text-decoration: none;
+}
+.footer-contact-item span { color: #a9c1db; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.footer-contact-item strong { overflow-wrap: anywhere; color: #fff; font-size: .78rem; line-height: 1.4; }
+.footer-location-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.footer-location-card {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(220,235,250,.15);
+  border-radius: 11px;
+  background: rgba(255,255,255,.055);
+}
+.footer-location-card h4 { margin: 0 0 5px; color: #fff; font-size: .77rem; line-height: 1.4; }
+.footer-location-card address { color: #c4d3e3; font-size: .7rem; font-style: normal; line-height: 1.5; }
+.footer-hours { display: grid; gap: 3px; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(220,235,250,.13); color: #c4d3e3; font-size: .67rem; line-height: 1.45; }
+.footer-hours-label { color: #fff; font-weight: 700; }
+.footer-bottom {
+  align-items: center;
+  padding: 17px 0 20px;
+  color: #b7c9dd;
+  font-size: .76rem;
+}
+.footer-legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 18px; }
+.footer-bottom .footer-legal-links a { color: #c8d6e6; font-size: .76rem; text-decoration: none; }
+.footer-bottom .footer-legal-links a:hover { color: #ffc08e; }
+@media (max-width: 1000px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 38px; }
+  .footer-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 28px; }
+  .footer-contact { grid-column: auto; }
+  .footer-brand { flex-basis: 78px; width: 78px; height: 78px; border-radius: 16px; }
+  .footer-location-list { grid-template-columns: 1fr; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+  .footer-legal-links { justify-content: flex-start; gap: 8px 14px; }
+}
 .action-bar {
   background: #fffefa;
   border-top-color: #d7e1ec;
@@ -381,8 +527,8 @@ button, input, select, textarea { font: inherit; }
 .main-nav { gap: clamp(9px, 1.15vw, 15px); flex-shrink: 0; }
 .main-nav a { font-size: .85rem; white-space: nowrap; }
 .nav-cta .btn { padding-left: 14px; padding-right: 14px; white-space: nowrap; }
-.footer-brand { display: inline-flex !important; margin-bottom: 16px; }
-.footer-brand img { display: block; width: min(100%, 170px); height: auto; }
+.footer-brand { display: inline-flex !important; margin: 0; }
+.footer-brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero-photo .frame img, .about-photo img {
   width: 100%;
   height: 100%;

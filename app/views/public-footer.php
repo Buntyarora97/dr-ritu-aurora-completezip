@@ -1,18 +1,20 @@
 <?php
-$footNav = [
+$footerExplore = [
   ['label' => 'About Dr. Aurora', 'url' => '/about/'],
   ['label' => 'Qualifications', 'url' => '/qualifications/'],
   ['label' => 'Professional experience', 'url' => '/professional-experience/'],
   ['label' => 'Achievements', 'url' => '/achievements/'],
   ['label' => 'Specialist topics', 'url' => '/treatments/'],
   ['label' => 'Clinic locations', 'url' => '/locations/'],
+];
+$footerPatientLinks = [
   ['label' => 'Eye health blog', 'url' => '/blogs/'],
   ['label' => 'Patient guides', 'url' => '/patient-guides/'],
   ['label' => 'Patient resources', 'url' => '/patient-resources/'],
   ['label' => 'FAQs', 'url' => '/faq/'],
   ['label' => 'Contact', 'url' => '/contact/'],
 ];
-$footNav2 = [
+$footerLegalLinks = [
   ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
   ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
   ['label' => 'Terms of use', 'url' => '/terms/'],
@@ -23,38 +25,79 @@ $sitePhone = (string)($locs[0]['phone1'] ?? '');
 $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);
 $siteEmail = (string)($locs[0]['email'] ?? '');
 ?>
-<footer class="site-footer">
+<footer id="site-footer" class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
-        <a class="footer-brand" href="<?= APP_URL ?>/" aria-label="Vision Plus Eye Centre home">
+      <section class="footer-identity" aria-label="About the clinic">
+        <div class="footer-brand-lockup">
+          <a class="footer-brand" href="<?= APP_URL ?>/" aria-label="Vision Plus Eye Centre home">
           <img src="<?= APP_URL ?>/assets/images/dr-ritu-aurora-logo.webp" alt="Dr. Ritu Aurora, Cataract and Refractive Ophthalmology, Vision Plus Eye Centre" width="900" height="900" loading="lazy">
-        </a>
-        <h4><?= e(get_doctor()['full_name'] ?? 'Dr. Ritu Aurora') ?></h4>
-        <p style="font-size:.92rem;margin-bottom:14px">Medical Director · Cataract &amp; Refractive Consultant<br>Vision Plus Eye Centre, Noida</p>
-        <p style="font-size:.85rem">M.S. Ophthalmology · Noida</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <?php foreach ($footNav as $n): $navExternal=str_starts_with((string)$n['url'],'https://'); $navHref=$navExternal?(string)$n['url']:APP_URL.(string)$n['url']; ?><a href="<?= e($navHref) ?>"<?= $navExternal?' target="_blank" rel="noopener noreferrer"':'' ?>><?= e($n['label']) ?></a><?php endforeach; ?>
-      </div>
-      <div>
-        <h4>More</h4>
-        <?php foreach ($footNav2 as $n): $navExternal=str_starts_with((string)$n['url'],'https://'); $navHref=$navExternal?(string)$n['url']:APP_URL.(string)$n['url']; ?><a href="<?= e($navHref) ?>"<?= $navExternal?' target="_blank" rel="noopener noreferrer"':'' ?>><?= e($n['label']) ?></a><?php endforeach; ?>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <?php if ($sitePhone): ?><a href="tel:<?= e($telPhone) ?>">Appointment: <?= e($sitePhone) ?></a><?php endif; ?>
-        <?php if ($siteEmail): ?><a href="mailto:<?= e($siteEmail) ?>"><?= e($siteEmail) ?></a><?php endif; ?>
+          </a>
+          <div class="footer-brand-copy">
+            <h2><?= e(get_doctor()['full_name'] ?? 'Dr. Ritu Aurora') ?></h2>
+            <p>Medical Director · Cataract &amp; Refractive Consultant</p>
+            <span>M.S. Ophthalmology</span>
+          </div>
+        </div>
+        <p class="footer-identity-note">Vision Plus Eye Centre, Noida</p>
+        <a class="footer-book-button" href="<?= e(visionplus_booking_url('footer')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="footer">Book at Vision Plus <span aria-hidden="true">↗</span></a>
+      </section>
+      <nav class="footer-link-column" aria-label="Explore the clinic">
+        <h3>Explore</h3>
+        <div class="footer-link-list">
+          <?php foreach ($footerExplore as $n): $navHref=APP_URL.(string)$n['url']; ?>
+            <a href="<?= e($navHref) ?>"><?= e($n['label']) ?></a>
+          <?php endforeach; ?>
+        </div>
+      </nav>
+      <nav class="footer-link-column" aria-label="Patient information">
+        <h3>Patient information</h3>
+        <div class="footer-link-list">
+          <?php foreach ($footerPatientLinks as $n): $navHref=APP_URL.(string)$n['url']; ?>
+            <a href="<?= e($navHref) ?>"><?= e($n['label']) ?></a>
+          <?php endforeach; ?>
+        </div>
+      </nav>
+      <section class="footer-contact" aria-label="Clinic contact and locations">
+        <div class="footer-contact-heading">
+          <h3>Contact &amp; locations</h3>
+          <p>Contact the clinic to confirm appointment availability.</p>
+        </div>
+        <div class="footer-contact-methods">
+          <?php if ($sitePhone): ?>
+            <a class="footer-contact-item" href="tel:<?= e($telPhone) ?>">
+              <span>Call the clinic</span>
+              <strong><?= e($sitePhone) ?></strong>
+            </a>
+          <?php endif; ?>
+          <?php if ($siteEmail): ?>
+            <a class="footer-contact-item" href="mailto:<?= e($siteEmail) ?>">
+              <span>Email</span>
+              <strong><?= e($siteEmail) ?></strong>
+            </a>
+          <?php endif; ?>
+        </div>
+        <div class="footer-location-list">
         <?php foreach ($locs as $l): ?>
-          <p style="font-size:.85rem;margin-top:10px"><?= e($l['name']) ?><br><?= e($l['address']) ?><br><?= e($l['hours_weekday']) ?> · <?= e($l['hours_sunday']) ?></p>
+          <article class="footer-location-card">
+            <h4><?= e($l['name']) ?></h4>
+            <address><?= e($l['address']) ?></address>
+            <div class="footer-hours">
+              <span class="footer-hours-label">Centre hours</span>
+              <span><?= e($l['hours_weekday']) ?><br><?= e($l['hours_sunday']) ?></span>
+            </div>
+          </article>
         <?php endforeach; ?>
-        <a href="<?= e(visionplus_booking_url('footer')) ?>" target="_blank" rel="noopener noreferrer">Book at Vision Plus</a>
-      </div>
+        </div>
+      </section>
     </div>
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> Dr. Ritu Aurora · Vision Plus Eye Centre, Noida. All rights reserved.</span>
-      <span><a href="<?= APP_URL ?>/privacy-policy/">Privacy</a> · <a href="<?= APP_URL ?>/medical-disclaimer/">Medical disclaimer</a></span>
+      <nav class="footer-legal-links" aria-label="Legal information">
+        <?php foreach ($footerLegalLinks as $n): $navExternal=str_starts_with((string)$n['url'],'https://'); $navHref=$navExternal?(string)$n['url']:APP_URL.(string)$n['url']; ?>
+          <a href="<?= e($navHref) ?>"<?= $navExternal?' target="_blank" rel="noopener noreferrer"':'' ?>><?= e($n['label']) ?></a>
+        <?php endforeach; ?>
+      </nav>
     </div>
   </div>
 </footer>
