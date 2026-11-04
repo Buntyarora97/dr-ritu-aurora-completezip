@@ -10,24 +10,24 @@ $path = current_path();
 $meta = page_meta($path);
 $standardSeo = [
     '/' => [
-        'meta_title' => 'Dr. Ritu Aurora | Cataract & Refractive Consultant, Noida',
-        'meta_description' => 'Dr. Ritu Aurora is Medical Director and Cataract & Refractive Consultant at Vision Plus Eye Centre, Noida. Book through the Vision Plus appointment system.',
+        'meta_title' => 'Dr. Ritu Aurora | Cataract & Refractive Surgeon, Noida',
+        'meta_description' => 'Official profile and clinic information for Dr. Ritu Aurora, cataract and refractive consultant at Vision Plus Eye Centre in Noida.',
     ],
     '/about' => [
-        'meta_title' => 'About Dr. Ritu Aurora | Vision Plus Eye Centre',
-        'meta_description' => 'View Dr. Ritu Aurora’s professional profile and verified information from Vision Plus Eye Centre, Noida.',
+        'meta_title' => 'About Dr. Ritu Aurora | Eye Surgeon in Noida',
+        'meta_description' => 'Learn about Dr. Ritu Aurora’s professional profile, qualifications and experience at Vision Plus Eye Centre in Noida.',
     ],
     '/contact' => [
         'meta_title' => 'Contact & Centre Timings | Dr. Ritu Aurora',
         'meta_description' => 'Contact Vision Plus Eye Centre in Sector 51, Noida or Noida Extension. Check centre hours, directions and book Dr. Ritu Aurora.',
     ],
     '/faq' => [
-        'meta_title' => 'FAQs | Dr. Ritu Aurora, Vision Plus Eye Centre',
-        'meta_description' => 'Answers to common questions about contacting Vision Plus Eye Centre and booking a consultation with Dr. Ritu Aurora.',
+        'meta_title' => 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida',
+        'meta_description' => 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.',
     ],
     '/patient-guides' => [
-        'meta_title' => 'Eye Health Guides | Dr. Ritu Aurora',
-        'meta_description' => 'Patient guide topics planned for review by Dr. Ritu Aurora at Vision Plus Eye Centre, Noida.',
+        'meta_title' => 'Eye Health Guides by Dr. Ritu Aurora',
+        'meta_description' => 'Plain-language guides on cataract, glaucoma, children’s eyes and dry eye, with questions to help prepare for an eye-care visit.',
     ],
     '/privacy-policy' => [
         'meta_title' => 'Privacy Policy | Dr. Ritu Aurora',
@@ -37,23 +37,69 @@ $standardSeo = [
         'meta_title' => 'Medical Disclaimer | Dr. Ritu Aurora',
         'meta_description' => 'Important information about educational content and contacting a qualified eye-care professional.',
     ],
+    '/locations' => [
+        'meta_title' => 'Clinic Locations in Noida | Dr. Ritu Aurora',
+        'meta_description' => 'Find Vision Plus Eye Centre locations in Noida, published centre hours, contact details and directions before planning a visit.',
+    ],
+    '/blogs' => [
+        'meta_title' => 'Eye Health Blog | Dr. Ritu Aurora',
+        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre, published after clinic review.',
+    ],
+    '/blog' => [
+        'meta_title' => 'Eye Health Blog | Dr. Ritu Aurora',
+        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre, published after clinic review.',
+    ],
+    '/gallery' => [
+        'meta_title' => 'Clinic Gallery | Dr. Ritu Aurora',
+        'meta_description' => 'Clinic-approved photographs from Vision Plus Eye Centre, published after image consent and verification.',
+    ],
+    '/videos' => [
+        'meta_title' => 'Eye-Care Videos | Dr. Ritu Aurora',
+        'meta_description' => 'Watch clinic-approved eye-care videos from Dr. Ritu Aurora and Vision Plus Eye Centre after review and verification.',
+    ],
+    '/terms' => [
+        'meta_title' => 'Terms of Use | Dr. Ritu Aurora',
+        'meta_description' => 'Review the terms for using this website, its educational information, external links and Vision Plus appointment booking.',
+    ],
+    '/diagnostics' => [
+        'meta_title' => 'Eye Diagnostic Tests | Vision Plus, Noida',
+        'meta_description' => 'Learn about eye diagnostic tests listed by Vision Plus Eye Centre in Noida and what to confirm before an appointment.',
+    ],
+    '/patient-resources' => [
+        'meta_title' => 'Patient Resources | Dr. Ritu Aurora',
+        'meta_description' => 'Find practical eye-care resources, appointment preparation tips and questions to discuss with a qualified clinician.',
+    ],
+    '/qualifications' => [
+        'meta_title' => 'Qualifications | Dr. Ritu Aurora',
+        'meta_description' => 'Review clinic-verified education and professional qualifications for Dr. Ritu Aurora at Vision Plus Eye Centre.',
+    ],
+    '/achievements' => [
+        'meta_title' => 'Achievements & Contributions | Dr. Ritu Aurora',
+        'meta_description' => 'Explore verified professional achievements and contributions associated with Dr. Ritu Aurora.',
+    ],
+    '/research' => [
+        'meta_title' => 'Research & Publications | Dr. Ritu Aurora',
+        'meta_description' => 'Browse verified research, publications and academic contributions associated with Dr. Ritu Aurora.',
+    ],
+    '/education' => [
+        'meta_title' => 'Professional Profile | Dr. Ritu Aurora',
+        'meta_description' => 'Explore verified professional profile information for Dr. Ritu Aurora at Vision Plus Eye Centre, Noida.',
+    ],
 ];
 $meta = array_merge($meta, $standardSeo[$path] ?? []);
 $siteOrigin = site_origin();
 $pageTitle = $seoTitle ?? ($meta['meta_title'] ?? ($doc['meta_title'] ?? 'Dr. Ritu Aurora | Vision Plus Eye Centre, Noida'));
 $pageDesc  = $seoDescription ?? ($meta['meta_description'] ?? 'Dr. Ritu Aurora at Vision Plus Eye Centre, Noida. Book a consultation through the clinic appointment system.');
 $canonicalPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
-$canonical = (isset($meta['canonical']) && $meta['canonical']) ? $meta['canonical'] : $siteOrigin . $canonicalPath;
+$canonical = $siteOrigin . $canonicalPath;
 $verifiedLocations = official_clinic_locations();
 $sitePhone = (string)($verifiedLocations[0]['phone1'] ?? '');
 $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);
 $requestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
 $requestHost = preg_replace('/:\d+$/', '', $requestHost);
 $isFinalHost = in_array($requestHost, ['drrituaurora.com', 'www.drrituaurora.com'], true);
-$requiresClinicalReview = !empty($pageNeedsClinicalReview)
-    || in_array($path, ['/', '/about', '/faq', '/patient-guides'], true)
-    || blueprint_page_for_path($path) !== null;
-$requiresLegalReview = in_array($path, ['/privacy-policy', '/medical-disclaimer'], true);
+$requiresLegalReview = in_array($path, ['/privacy-policy', '/medical-disclaimer', '/terms'], true);
+$requiresClinicalReview = !$requiresLegalReview;
 $noindex = !empty($pageNoindex)
     || !$isFinalHost
     || ($requiresClinicalReview && setting('clinical_content_approved') !== '1')
@@ -174,9 +220,20 @@ $brandTokens = [
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:type" content="website">
-<meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/dr-ritu-aurora-logo.webp">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Dr. Ritu Aurora | Vision Plus Eye Centre">
+<meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/og-dr-ritu-aurora.jpg">
+<meta property="og:image:alt" content="Dr. Ritu Aurora and Vision Plus Eye Centre">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($pageTitle) ?>">
+<meta name="twitter:description" content="<?= e($pageDesc) ?>">
+<meta name="twitter:image" content="<?= e($siteOrigin) ?>/assets/images/og-dr-ritu-aurora.jpg">
+<meta name="theme-color" content="#174783">
 <link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/assets/favicon.svg">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/vision-plus-theme.css">
@@ -188,7 +245,30 @@ $physicianId = $siteOrigin . '/#physician';
 $websiteId = $siteOrigin . '/#website';
 $clinicId = 'https://visionplus.net.in/#clinic';
 $profilePage = in_array($path, ['/', '/about'], true);
+$clinicalSchemaApproved = setting('clinical_content_approved') === '1';
+$isMedicalContentPage = blueprint_page_for_path($path) !== null
+    || preg_match('#^/patient-guides/[^/]+$#', $path) === 1;
 $schemaPageType = $pageStructuredType ?? ($profilePage ? 'ProfilePage' : 'WebPage');
+if ($isMedicalContentPage && $clinicalSchemaApproved) {
+  $schemaPageType = 'MedicalWebPage';
+}
+if ($path === '/patient-guides') {
+  $schemaPageType = 'CollectionPage';
+}
+$pageMainEntity = $path === '/patient-guides'
+  ? ['@id' => $canonical . '#guide-list']
+  : ['@id' => $physicianId];
+$guideListItems = [];
+if ($path === '/patient-guides' && isset($guides) && is_array($guides)) {
+  foreach ($guides as $slug => $guideItem) {
+    $guideListItems[] = [
+      '@type' => 'ListItem',
+      'position' => count($guideListItems) + 1,
+      'name' => (string)($guideItem['title'] ?? ucwords(str_replace('-', ' ', (string)$slug))),
+      'url' => $siteOrigin . '/patient-guides/' . trim((string)$slug, '/') . '/',
+    ];
+  }
+}
 $clinicAddresses = [];
 foreach ($verifiedLocations as $location) {
   $clinicAddresses[] = [
@@ -236,15 +316,41 @@ echo jsonld([
       'description' => $pageDesc,
       'inLanguage' => 'en-IN',
       'isPartOf' => ['@id' => $websiteId],
-      'mainEntity' => ['@id' => $physicianId],
+      'mainEntity' => $pageMainEntity,
+      ...($isMedicalContentPage && $clinicalSchemaApproved ? [
+        'author' => ['@id' => $physicianId],
+        'reviewedBy' => ['@id' => $physicianId],
+      ] : []),
     ],
   ],
 ]);
+if ($guideListItems) {
+  echo jsonld([
+    '@context' => 'https://schema.org',
+    '@type' => 'ItemList',
+    '@id' => $canonical . '#guide-list',
+    'itemListElement' => $guideListItems,
+  ]);
+}
 $faqItems = match ($path) {
   '/' => faqs_for('homepage'),
-  '/faq' => all_approved_faqs(),
+  '/faq' => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems) ? $pageFaqSchemaItems : all_approved_faqs(),
   default => [],
 };
+if ($clinicalSchemaApproved && $isMedicalContentPage) {
+  $pageFaqs = $path !== '/patient-guides' && isset($page['faqs']) && is_array($page['faqs'])
+      ? $page['faqs']
+      : (isset($guideCopy['faqs']) && is_array($guideCopy['faqs']) ? $guideCopy['faqs'] : []);
+  if ($pageFaqs) {
+    $faqItems = $pageFaqs;
+  }
+}
+$faqItems = array_values(array_filter(array_map(static function (array $faq): array {
+  return [
+    'question' => trim((string)($faq['question'] ?? $faq['q'] ?? '')),
+    'answer' => trim((string)($faq['answer'] ?? $faq['a'] ?? '')),
+  ];
+}, array_filter($faqItems, 'is_array')), static fn(array $faq): bool => $faq['question'] !== '' && $faq['answer'] !== ''));
 if ($faqItems) {
   echo jsonld([
     '@context' => 'https://schema.org',
@@ -257,22 +363,54 @@ if ($faqItems) {
   ]);
 }
 if ($path !== '/') {
-  $label = match ($path) {
-    '/about' => 'About Dr. Ritu Aurora',
-    '/contact' => 'Contact',
-    '/faq' => 'FAQs',
-    '/patient-guides' => 'Patient Guides',
-    '/privacy-policy' => 'Privacy Policy',
-    '/medical-disclaimer' => 'Medical Disclaimer',
-    default => ucwords(str_replace('-', ' ', basename($path))),
-  };
+  $crumbs = [];
+  if (isset($longForm['breadcrumbs']) && is_array($longForm['breadcrumbs'])) {
+    $crumbs = $longForm['breadcrumbs'];
+  } elseif (preg_match('#^/patient-guides/([^/]+)$#', $path, $match) === 1) {
+    $guideTitle = (string)($guide['title'] ?? ucwords(str_replace('-', ' ', $match[1])));
+    $crumbs = [
+      ['label' => 'Home', 'url' => '/'],
+      ['label' => 'Patient Guides', 'url' => '/patient-guides/'],
+      ['label' => $guideTitle],
+    ];
+  } else {
+    $label = match ($path) {
+      '/about' => 'About Dr. Ritu Aurora',
+      '/contact' => 'Contact',
+      '/faq' => 'FAQs',
+      '/patient-guides' => 'Patient Guides',
+      '/privacy-policy' => 'Privacy Policy',
+      '/medical-disclaimer' => 'Medical Disclaimer',
+      '/terms' => 'Terms of Use',
+      '/locations' => 'Clinic Locations',
+      '/treatments' => 'Treatments',
+      '/eye-conditions' => 'Eye Conditions',
+      default => ucwords(str_replace('-', ' ', basename($path))),
+    };
+    $crumbs = [
+      ['label' => 'Home', 'url' => '/'],
+      ['label' => $label],
+    ];
+  }
+  $breadcrumbItems = [];
+  foreach ($crumbs as $index => $crumb) {
+    if (!is_array($crumb) || empty($crumb['label'])) {
+      continue;
+    }
+    $crumbUrl = !empty($crumb['url'])
+      ? (str_starts_with((string)$crumb['url'], 'http') ? (string)$crumb['url'] : $siteOrigin . '/' . ltrim((string)$crumb['url'], '/'))
+      : $canonical;
+    $breadcrumbItems[] = [
+      '@type' => 'ListItem',
+      'position' => count($breadcrumbItems) + 1,
+      'name' => (string)$crumb['label'],
+      'item' => $crumbUrl,
+    ];
+  }
   echo jsonld([
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-      ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteOrigin . '/'],
-      ['@type' => 'ListItem', 'position' => 2, 'name' => $label, 'item' => $canonical],
-    ],
+    'itemListElement' => $breadcrumbItems,
   ]);
 }
 ?>

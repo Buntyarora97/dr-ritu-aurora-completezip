@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
-if (!function_exists('e')) { require_once dirname(__DIR__) . '/app/views/public-header.php'; }
+$pageNoindex = true;
+$isNotFoundPage = true;
+require_once dirname(__DIR__) . '/app/views/public-header.php';
 http_response_code(404);
 ?>
 <section class="section not-found-page" style="text-align:center;padding-top:100px">

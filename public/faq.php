@@ -4,11 +4,11 @@ require_once dirname(__DIR__) . '/app/config/config.php';
 require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 
-$pageNoindex = true;
+$pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
-$seoTitle = 'Eye Care FAQs | Cataract, Glaucoma, Myopia & Noida Clinic';
-$seoDescription = 'Answers to common questions about cataract surgery, phaco, glaucoma and MIGS, children’s eye checks, dry eye, myopia, appointments and CGHS.';
+$seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
+$seoDescription = 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.';
 
 $approvedFaqs = all_approved_faqs();
 $approvedByQuestion = [];
@@ -35,12 +35,14 @@ foreach ($faqTopics as $faqTopic) {
 }
 $allFaqsApproved = count($displayFaqs) === count($faqTopics)
     && count($approvedByQuestion) >= count($faqTopics);
+$pageFaqSchemaItems = array_values(array_filter(
+    $displayFaqs,
+    static fn(array $faq): bool => !empty($faq['is_approved'])
+));
 $pageNoindex = !$allFaqsApproved;
 $pageNeedsClinicalReview = $pageNoindex;
-$seoTitle = $allFaqsApproved
-    ? 'Eye Care FAQs | Dr. Ritu Aurora, Noida'
-    : 'Eye Care FAQs | Cataract, Glaucoma, Myopia & Noida Clinic';
-$seoDescription = 'Answers to common questions about cataract surgery, phaco, glaucoma and MIGS, children’s eye checks, dry eye, myopia, appointments and CGHS.';
+$seoTitle = 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida';
+$seoDescription = 'Answers to common questions about Dr. Ritu Aurora, clinic visits, appointments, eye-care topics and where to confirm current services.';
 
 $faqGroups = [];
 foreach ($displayFaqs as $faq) {
@@ -57,7 +59,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
         <span aria-current="page">FAQs</span>
       </nav>
       <span class="treatment-kicker">EYE CARE · PATIENT QUESTIONS</span>
-      <h1>Eye Care FAQs: Clear Answers for Your Next Step</h1>
+      <h1>Frequently Asked Questions about Dr. Ritu Aurora</h1>
       <p class="lf-intro">Find answers to common searches about cataract surgery in Noida, phaco, glaucoma and MIGS, children’s vision, dry eye, myopia management and clinic visits. These general answers help you prepare questions; they cannot diagnose an eye condition or replace advice based on your examination.</p>
       <div class="treatment-hero-actions">
         <a class="btn btn-gold" href="#faq-library">Browse all FAQs</a>

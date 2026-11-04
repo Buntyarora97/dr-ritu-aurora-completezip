@@ -10,6 +10,8 @@ $clinicalApproved = setting('clinical_content_approved') === '1';
 $legalApproved = setting('legal_content_approved') === '1';
 $blueprintFaqs = seo_blueprint()['faqs'];
 $homeQuestions = array_values(array_filter($blueprintFaqs, static fn(array $faq): bool => str_contains($faq['page'], 'Home')));
+$blueprintPages = seo_blueprint()['pages'];
+$guidePages = seo_blueprint()['guides'];
 $approvedHomeQuestions = array_unique(array_map(
     static fn(array $faq): string => strtolower(trim((string)$faq['question'])),
     faqs_for('homepage')
@@ -21,17 +23,71 @@ $approvedFaqQuestions = array_unique(array_map(
 $urls = [];
 if ($isFinalHost) {
     if ($clinicalApproved) {
-        $urls[] = '/about/';
+        $urls = [
+            '/about/',
+            '/contact/',
+            '/locations/',
+            '/qualifications/',
+            '/professional-experience/',
+            '/achievements/',
+            '/research/',
+            '/teaching-and-talks/',
+            '/community-eye-camps/',
+            '/patient-guides/',
+            '/patient-resources/',
+            '/treatments/',
+        ];
+        foreach (array_keys($blueprintPages) as $slug) {
+            $urls[] = '/' . trim((string)$slug, '/') . '/';
+        }
+        foreach (array_keys($guidePages) as $slug) {
+            $urls[] = '/patient-guides/' . trim((string)$slug, '/') . '/';
+        }
         if (count($approvedHomeQuestions) >= count($homeQuestions)) { $urls[] = '/'; }
         if (count($approvedFaqQuestions) >= count($blueprintFaqs)) { $urls[] = '/faq/'; }
+
+        $conditions = published('eye_conditions');
+        if ($conditions) {
+            $urls[] = '/eye-conditions/';
+            foreach ($conditions as $condition) {
+                if (!empty($condition['slug'])) {
+                    $urls[] = '/eye-conditions/' . trim((string)$condition['slug'], '/') . '/';
+                }
+            }
+        }
+
+        $tests = published('diagnostic_tests');
+        if ($tests) {
+            $urls[] = '/diagnostics/';
+        }
+
+        $treatments = published('treatments');
+        foreach ($treatments as $treatment) {
+            if (!empty($treatment['slug'])) {
+                $urls[] = '/treatments/' . trim((string)$treatment['slug'], '/') . '/';
+            }
+        }
+
+        $posts = published('blog_posts');
+        if ($posts) {
+            $urls[] = '/blogs/';
+            foreach ($posts as $post) {
+                if (!empty($post['slug'])) {
+                    $urls[] = '/blog/' . trim((string)$post['slug'], '/') . '/';
+                }
+            }
+        }
     }
-    $urls[] = '/contact/';
-    if ($legalApproved) { $urls[] = '/privacy-policy/'; $urls[] = '/medical-disclaimer/'; }
+    if ($legalApproved) {
+        $urls[] = '/privacy-policy/';
+        $urls[] = '/medical-disclaimer/';
+        $urls[] = '/terms/';
+    }
 }
 $urls = array_values(array_unique($urls));
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $u) {
-    echo '  <url><loc>' . htmlspecialchars(site_origin() . $u, ENT_XML1) . '</loc><changefreq>weekly</changefreq></url>' . "\n";
+    echo '  <url><loc>' . htmlspecialchars(site_origin() . $u, ENT_XML1) . '</loc></url>' . "\n";
 }
 echo '</urlset>';

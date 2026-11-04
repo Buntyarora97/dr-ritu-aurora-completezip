@@ -5,9 +5,10 @@ require_once dirname(__DIR__) . '/app/config/config.php';
 require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 
-$pageNoindex = true;
+$pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
+$pageStructuredType = 'CollectionPage';
 $seoTitle = 'Eye Conditions Information | Vision Plus Eye Centre, Noida';
 $seoDescription = 'Browse general information on cataract, refractive errors and eye-surface concerns. Learn what to ask and when to contact an eye-care professional.';
 $bookingUrl = visionplus_booking_url('eye-conditions-directory');

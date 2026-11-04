@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
-require_once dirname(__DIR__) . '/app/views/public-header.php';
+require_once dirname(__DIR__) . '/app/config/config.php';
+require_once dirname(__DIR__) . '/app/config/db.php';
+require_once dirname(__DIR__) . '/app/core/functions.php';
 $page = max(1, (int)($_GET['page'] ?? 1));
 $per = 6; $off = ($page-1)*$per;
 $approved = "status='published' AND medical_reviewer IS NOT NULL AND medical_reviewer<>'' AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL AND source_references<>''";
@@ -8,6 +10,10 @@ $total = (int)db()->query("SELECT COUNT(*) FROM blog_posts WHERE $approved")->fe
 $st = db()->prepare("SELECT p.*, c.name AS cat FROM blog_posts p LEFT JOIN blog_categories c ON c.id=p.category_id WHERE p.$approved ORDER BY p.published_at DESC LIMIT $per OFFSET $off");
 $st->execute(); $posts = $st->fetchAll();
 $pages = max(1, (int)ceil($total/$per));
+$pageNoindex = $total === 0 || current_path() === '/blog';
+$pageNeedsClinicalReview = true;
+$pageStructuredType = 'CollectionPage';
+require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Blog</div>

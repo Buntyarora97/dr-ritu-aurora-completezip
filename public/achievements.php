@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$pageNoindex = true;
+$pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $profilePageKey = 'achievements';
 require_once dirname(__DIR__) . '/app/views/public-header.php';

@@ -6,7 +6,14 @@ require_once dirname(__DIR__) . '/app/core/functions.php';
 $slug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['slug'] ?? ''));
 $st = db()->prepare("SELECT p.*, c.name AS cat FROM blog_posts p LEFT JOIN blog_categories c ON c.id=p.category_id WHERE p.slug=? AND p.status='published' AND p.medical_reviewer IS NOT NULL AND p.medical_reviewer<>'' AND p.medical_reviewed_at IS NOT NULL AND p.source_references IS NOT NULL AND p.source_references<>''");
 $st->execute([$slug]); $p = $st->fetch();
-if (!$p) { http_response_code(404); require_once dirname(__DIR__) . '/app/views/public-header.php'; require dirname(__DIR__) . '/public/404.php'; exit; }
+if (!$p) {
+    http_response_code(404);
+    $pageNoindex = true;
+    $isNotFoundPage = true;
+    require_once dirname(__DIR__) . '/app/views/public-header.php';
+    require dirname(__DIR__) . '/public/404.php';
+    exit;
+}
 $seoTitle = $p['meta_title'] ?: ($p['title'] . ' | Vision Plus Eye Centre Patient Education');
 $seoDescription = $p['meta_description'] ?: (string)$p['excerpt'];
 require_once dirname(__DIR__) . '/app/views/public-header.php';

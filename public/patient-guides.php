@@ -3,11 +3,12 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/config/config.php';
 require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
-$pageNoindex = true;
+$pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
-$seoTitle = 'Eye Health Guides | Dr. Ritu Aurora';
-$seoDescription = 'Explore educational eye-health guides on cataract, glaucoma, children’s vision and refractive care. Draft copy is under clinic review.';
+$pageStructuredType = 'CollectionPage';
+$seoTitle = 'Eye Health Guides by Dr. Ritu Aurora';
+$seoDescription = 'Plain-language guides on cataract, glaucoma, children’s eyes and dry eye, with questions to help prepare for an eye-care visit.';
 $guides = seo_blueprint()['guides'];
 $guideCopyBySlug = require dirname(__DIR__) . '/app/data/patient-guides-content.php';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
@@ -17,7 +18,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
     <div class="container lf-hero-inner">
       <nav class="lf-crumbs" aria-label="Breadcrumb"><a href="<?= APP_URL ?>/">Home</a><span class="lf-separator" aria-hidden="true">/</span><span aria-current="page">Patient Guides</span></nav>
       <span class="treatment-kicker">PATIENT GUIDES · EYE HEALTH</span>
-      <h1>Clearer answers for your eye-care questions</h1>
+      <h1>Eye Health Guides by Dr. Ritu Aurora</h1>
       <p class="lf-intro">Browse practical guides on cataract decisions, children’s eye health, glaucoma, dry eye and refractive care. Each article explains useful terms, suggests questions to ask and links to a relevant next step.</p>
       <div class="treatment-hero-actions">
         <a class="btn btn-gold" href="#guide-library">Explore all guides</a>

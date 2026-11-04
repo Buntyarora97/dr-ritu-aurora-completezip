@@ -1,10 +1,16 @@
 <?php
 declare(strict_types=1);
-require_once dirname(__DIR__) . '/app/views/public-header.php';
+require_once dirname(__DIR__) . '/app/config/config.php';
+require_once dirname(__DIR__) . '/app/config/db.php';
+require_once dirname(__DIR__) . '/app/core/functions.php';
 $locs = published('clinic_locations');
 if (!$locs) {
   $locs = official_clinic_locations();
 }
+$pageNoindex = empty($locs);
+$pageNeedsClinicalReview = true;
+$pageStructuredType = 'CollectionPage';
+require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Locations</div>

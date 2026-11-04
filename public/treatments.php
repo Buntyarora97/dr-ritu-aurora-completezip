@@ -5,9 +5,10 @@ require_once dirname(__DIR__) . '/app/config/config.php';
 require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 
-$pageNoindex = true;
+$pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
+$pageStructuredType = 'CollectionPage';
 $seoTitle = 'Eye Treatment Topics in Noida | Dr. Ritu Aurora';
 $seoDescription = 'Explore cataract, refractive and comprehensive eye-care topics. Confirm current services, fees and appointment availability with Vision Plus Eye Centre.';
 $bookingUrl = visionplus_booking_url('treatment-directory');

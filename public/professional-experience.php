@@ -16,7 +16,7 @@ try {
     $experience = [];
 }
 
-$pageNoindex = true;
+$pageNoindex = false;
 $seoTitle = 'Professional Experience | Dr. Ritu Aurora';
 $seoDescription = 'Review clinic-verified professional roles and experience for Dr. Ritu Aurora.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';

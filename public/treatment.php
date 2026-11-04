@@ -8,7 +8,14 @@ $slug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['slug'] ?? ''));
 $st = db()->prepare("SELECT t.*, c.name AS cat_name FROM treatments t LEFT JOIN treatment_categories c ON c.id=t.category_id WHERE t.slug = ? AND t.status = 'published' AND t.medical_reviewer IS NOT NULL AND t.medical_reviewed_at IS NOT NULL AND t.source_references IS NOT NULL");
 $st->execute([$slug]);
 $t = $st->fetch();
-if (!$t) { http_response_code(404); require_once dirname(__DIR__) . '/app/views/public-header.php'; require dirname(__DIR__) . '/public/404.php'; exit; }
+if (!$t) {
+    http_response_code(404);
+    $pageNoindex = true;
+    $isNotFoundPage = true;
+    require_once dirname(__DIR__) . '/app/views/public-header.php';
+    require dirname(__DIR__) . '/public/404.php';
+    exit;
+}
 $locs = published('clinic_locations');
 $sitePhone = (string)($locs[0]['phone1'] ?? '');
 $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);

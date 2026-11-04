@@ -8,7 +8,14 @@ $slug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['slug'] ?? ''));
 $st = db()->prepare("SELECT * FROM eye_conditions WHERE slug = ? AND status = 'published' AND medical_reviewer IS NOT NULL AND medical_reviewed_at IS NOT NULL AND source_references IS NOT NULL");
 $st->execute([$slug]);
 $c = $st->fetch();
-if (!$c) { http_response_code(404); require_once dirname(__DIR__) . '/app/views/public-header.php'; require dirname(__DIR__) . '/public/404.php'; exit; }
+if (!$c) {
+    http_response_code(404);
+    $pageNoindex = true;
+    $isNotFoundPage = true;
+    require_once dirname(__DIR__) . '/app/views/public-header.php';
+    require dirname(__DIR__) . '/public/404.php';
+    exit;
+}
 $seoTitle = $c['meta_title'] ?: ($c['title'] . ' | Eye Health Information');
 $seoDescription = $c['meta_description'] ?: (string)$c['summary'];
 require_once dirname(__DIR__) . '/app/views/public-header.php';
