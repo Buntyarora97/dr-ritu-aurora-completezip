@@ -2,7 +2,7 @@
 $eyeCareTopics = [
     [
         'title' => 'Cataract surgeon',
-        'summary' => 'Page structure is mapped to the approved blueprint. Procedure details are held for clinician review.',
+        'summary' => 'Contact the clinic to confirm current services and discuss what may be appropriate for you.',
         'url' => '/cataract-surgeon-noida/',
     ],
     [
@@ -36,9 +36,9 @@ foreach ($eyeCareTopics as $index => $topic):
 <article class="card treat-card treatment-topic-card">
   <span class="num"><?= sprintf('%02d', $index + 1) ?></span>
   <span class="ic" aria-hidden="true"><?= sprintf('%02d', $index + 1) ?></span>
-  <small class="provider-note">Clinical review required</small>
+  <small class="provider-note">Eye-care information</small>
   <h3><?= e($topic['title']) ?></h3>
   <p><?= e($topic['summary']) ?></p>
-  <a class="link" href="<?= APP_URL . e($topic['url']) ?>">Review page outline →</a>
+  <a class="link" href="<?= APP_URL . e($topic['url']) ?>">Learn more about this topic →</a>
 </article>
 <?php endforeach; ?>

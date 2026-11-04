@@ -5,47 +5,47 @@ require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 $pageNoindex = true;
 $pageNeedsClinicalReview = true;
-$seoTitle = 'FAQ review draft | Dr. Ritu Aurora';
-$seoDescription = 'Questions from the approved SEO blueprint. Answers are withheld until medical review.';
+$seoTitle = 'FAQs | Dr. Ritu Aurora, Vision Plus Eye Centre';
+$seoDescription = 'Common questions about eye care, clinic locations and appointments at Vision Plus Eye Centre.';
 $approvedFaqs = all_approved_faqs();
 $approvedByQuestion = [];
 foreach ($approvedFaqs as $approvedFaq) {
     $approvedByQuestion[strtolower(trim((string)$approvedFaq['question']))] = $approvedFaq;
 }
-$blueprintFaqs = seo_blueprint()['faqs'];
-$allFaqsApproved = count($approvedByQuestion) >= count($blueprintFaqs);
+$faqTopics = seo_blueprint()['faqs'];
+$displayFaqs = array_values(array_filter(
+    $faqTopics,
+    static fn(array $faq): bool => isset($approvedByQuestion[strtolower(trim((string)$faq['question']))])
+));
+$allFaqsApproved = count($displayFaqs) >= count($faqTopics);
 $pageNoindex = !$allFaqsApproved;
 $pageNeedsClinicalReview = $pageNoindex;
 $seoTitle = $allFaqsApproved
     ? 'FAQs | Dr. Ritu Aurora, Eye Surgeon Noida'
-    : 'FAQ review draft | Dr. Ritu Aurora';
+    : 'FAQs | Dr. Ritu Aurora, Vision Plus Eye Centre';
 $seoDescription = $allFaqsApproved
     ? 'Answers to common questions about consulting Dr. Ritu Aurora: where, when, what to bring, surgeries she performs and how to book at Vision Plus.'
-    : 'Questions from the SEO blueprint. Answers are withheld until medical review.';
+    : 'Common questions about eye care, clinic locations and appointments at Vision Plus Eye Centre.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / FAQs</div>
-  <h1>Frequently Asked Questions</h1><p>Approved answers appear here after medical review and source verification.</p>
+  <h1>Frequently Asked Questions</h1><p>Find information about eye care and clinic visits. For personal advice, please contact the clinic.</p>
 </div></section>
 <section class="section"><div class="container" style="max-width:820px">
   <?php if (!$allFaqsApproved): ?>
   <div class="card" style="border-left:5px solid var(--gold);margin-bottom:30px">
-    <strong>FAQ answers are still waiting for doctor approval.</strong>
-    <p style="margin:8px 0 0">Unapproved answers are not shown. The workbook contains 16 questions; each answer must be reviewed in the clinic content approval flow.</p>
+    <strong>More answers are being prepared.</strong>
+    <p style="margin:8px 0 0">For current clinic information or advice about your own care, please contact Vision Plus Eye Centre.</p>
   </div>
   <?php endif; ?>
   <div class="faq">
-    <?php foreach ($blueprintFaqs as $faq): ?>
+    <?php foreach ($displayFaqs as $faq): ?>
       <?php $approved = $approvedByQuestion[strtolower(trim($faq['question']))] ?? null; ?>
       <details>
         <summary><?= e($faq['question']) ?></summary>
         <div class="faq-a">
-          <?php if ($approved): ?>
-            <?= e($approved['answer']) ?>
-          <?php else: ?>
-            <span class="provider-note">Answer withheld pending doctor approval · Page: <?= e($faq['page']) ?></span>
-          <?php endif; ?>
+          <?= e($approved['answer']) ?>
         </div>
       </details>
     <?php endforeach; ?>

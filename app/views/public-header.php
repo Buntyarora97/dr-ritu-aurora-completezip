@@ -60,58 +60,87 @@ $noindex = !empty($pageNoindex)
     || ($requiresLegalReview && setting('legal_content_approved') !== '1');
 $robotsDirective = $noindex ? 'noindex,follow' : 'index,follow';
 $blueprintNav = seo_blueprint();
-$primaryNavItems = [
-    ['label' => 'Home', 'url' => '/'],
-    ['label' => 'About', 'url' => '/about/#profile'],
-    ['label' => 'Treatments', 'url' => '/#treatments'],
-    ['label' => 'Guides', 'url' => '/patient-guides/'],
-    ['label' => 'Contact', 'url' => '/contact/'],
+$specialtySlugs = [
+    'cataract-surgeon-noida',
+    'phaco-cataract-surgery-noida',
+    'complicated-cataract-surgery',
+    'paediatric-cataract-surgery',
+    'refractive-surgeon-noida',
+    'glaucoma-surgery-migs-noida',
+    'child-eye-specialist-noida',
+    'dry-eye-specialist-noida',
+    'myopia-management-children',
+    'second-opinion',
 ];
-$primaryPageUrls = ['/', '/about/#profile', '/#treatments', '/patient-guides/', '/contact/', '/book-appointment/'];
-$headerPageGroups = [
-    [
-        'title' => 'More website pages',
-        'items' => [
-            ['label' => 'Home', 'url' => '/'],
-            ['label' => 'About & professional profile', 'url' => '/about/#profile'],
-            ['label' => 'Qualifications & experience', 'url' => '/about/#qualifications'],
-            ['label' => 'Achievements & contributions', 'url' => '/about/#achievements'],
-            ['label' => 'Treatments overview', 'url' => '/#treatments'],
-            ['label' => 'Eye conditions', 'url' => '/eye-conditions/'],
-            ['label' => 'Diagnostic tests', 'url' => '/diagnostics/'],
-            ['label' => 'Patient guides & resources', 'url' => '/patient-guides/'],
-            ['label' => 'FAQs', 'url' => '/faq/'],
-            ['label' => 'Clinic gallery', 'url' => '/gallery/'],
-            ['label' => 'Community eye camps', 'url' => '/community-eye-camps/'],
-            ['label' => 'Research & publications', 'url' => '/research/'],
-            ['label' => 'Teaching & talks', 'url' => '/teaching-and-talks/'],
-            ['label' => 'Educational videos', 'url' => '/videos/'],
-            ['label' => 'Contact & locations', 'url' => '/contact/'],
-            ['label' => 'Book appointment', 'url' => '/book-appointment/'],
-            ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
-            ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
-            ['label' => 'Terms of use', 'url' => '/terms/'],
-        ],
-    ],
-    ['title' => 'All specialist pages', 'items' => []],
-    ['title' => 'All patient guide articles', 'items' => []],
+$specialtyItems = [
+    ['label' => 'Specialist topics overview', 'url' => '/#treatments'],
 ];
-foreach ($blueprintNav['pages'] as $slug => $page) {
-    $headerPageGroups[1]['items'][] = [
-        'label' => (string)($page['h1'] ?? ucwords(str_replace('-', ' ', (string)$slug))),
-        'url' => '/' . $slug . '/',
+foreach ($specialtySlugs as $slug) {
+    if (isset($blueprintNav['pages'][$slug])) {
+        $specialtyItems[] = [
+            'label' => (string)$blueprintNav['pages'][$slug]['h1'],
+            'url' => '/' . $slug . '/',
+        ];
+    }
+}
+$treatmentItems = [
+    ['label' => 'All treatments', 'url' => '/treatments/'],
+    ['label' => 'Explore specialist topics', 'url' => '/#treatments'],
+];
+foreach (published('treatments') as $treatment) {
+    $treatmentItems[] = [
+        'label' => (string)$treatment['title'],
+        'url' => '/treatments/' . (string)$treatment['slug'] . '/',
     ];
 }
+$diseaseItems = [
+    ['label' => 'All eye conditions', 'url' => '/eye-conditions/'],
+];
+foreach (published('eye_conditions') as $condition) {
+    $diseaseItems[] = [
+        'label' => (string)$condition['title'],
+        'url' => '/eye-conditions/' . (string)$condition['slug'] . '/',
+    ];
+}
+$blogItems = [
+    ['label' => 'All blog articles', 'url' => '/blogs/'],
+    ['label' => 'Patient guides', 'url' => '/patient-guides/'],
+];
+foreach (array_slice(published('blog_posts'), 0, 5) as $post) {
+    $blogItems[] = [
+        'label' => (string)$post['title'],
+        'url' => '/blog/' . (string)$post['slug'] . '/',
+    ];
+}
+$guideItems = [];
 foreach ($blueprintNav['guides'] as $slug => $guide) {
-    $headerPageGroups[2]['items'][] = [
+    $guideItems[] = [
         'label' => (string)($guide['title'] ?? ucwords(str_replace('-', ' ', (string)$slug))),
         'url' => '/patient-guides/' . $slug . '/',
     ];
 }
-$headerPageGroups[0]['items'] = array_values(array_filter(
-    $headerPageGroups[0]['items'],
-    static fn(array $item): bool => !in_array($item['url'], $primaryPageUrls, true)
-));
+$navDropdowns = [
+    ['label' => 'About', 'groups' => [[
+        'title' => 'Dr. Ritu Aurora',
+        'items' => [
+            ['label' => 'Professional profile', 'url' => '/about/#profile'],
+            ['label' => 'Qualifications & experience', 'url' => '/about/#qualifications'],
+            ['label' => 'Achievements & contributions', 'url' => '/about/#achievements'],
+            ['label' => 'Research & publications', 'url' => '/research/'],
+            ['label' => 'Teaching & talks', 'url' => '/teaching-and-talks/'],
+            ['label' => 'Community eye camps', 'url' => '/community-eye-camps/'],
+            ['label' => 'Clinic gallery', 'url' => '/gallery/'],
+            ['label' => 'Educational videos', 'url' => '/videos/'],
+        ],
+    ]]],
+    ['label' => 'Specialties', 'groups' => [['title' => 'Specialist eye care', 'items' => $specialtyItems]]],
+    ['label' => 'Treatments', 'groups' => [['title' => 'Treatments & procedures', 'items' => $treatmentItems]]],
+    ['label' => 'Diseases', 'groups' => [['title' => 'Eye conditions', 'items' => $diseaseItems]]],
+    ['label' => 'Blogs', 'groups' => [
+        ['title' => 'Blog & resources', 'items' => $blogItems],
+        ['title' => 'Patient guide topics', 'items' => $guideItems],
+    ]],
+];
 $brandColor = static function (string $key, string $default): string {
     $value = setting($key, $default);
     return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : $default;
@@ -259,24 +288,26 @@ if ($path !== '/') {
     <input type="checkbox" id="nav-check">
     <label class="nav-toggle" for="nav-check" aria-label="Toggle menu" aria-controls="site-navigation"><span></span><span></span><span></span></label>
     <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
-      <?php foreach ($primaryNavItems as $navItem): ?>
-        <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . $navItem['url']) ?>"><?= e($navItem['label']) ?></a>
+      <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/') ?>">Home</a>
+      <?php foreach ($navDropdowns as $dropdown): ?>
+        <details class="nav-dropdown" name="site-header-menus">
+          <summary class="nav-primary-link"><?= e($dropdown['label']) ?></summary>
+          <div class="nav-menu-panel<?= count($dropdown['groups']) > 1 ? ' nav-menu-panel-wide' : '' ?>">
+            <?php foreach ($dropdown['groups'] as $group): ?>
+              <section class="nav-menu-section">
+                <h2><?= e($group['title']) ?></h2>
+                <div class="nav-menu-links">
+                  <?php foreach ($group['items'] as $menuLink): ?>
+                    <a href="<?= e(rtrim(APP_URL, '/') . $menuLink['url']) ?>"><?= e($menuLink['label']) ?></a>
+                  <?php endforeach; ?>
+                </div>
+              </section>
+            <?php endforeach; ?>
+          </div>
+        </details>
       <?php endforeach; ?>
-      <details class="nav-dropdown">
-        <summary>More pages</summary>
-        <div class="nav-pages-menu">
-          <?php foreach ($headerPageGroups as $group): ?>
-            <section class="nav-pages-group">
-              <h2><?= e($group['title']) ?></h2>
-              <div class="nav-pages-links">
-                <?php foreach ($group['items'] as $pageLink): ?>
-                  <a href="<?= e(rtrim(APP_URL, '/') . $pageLink['url']) ?>"><?= e($pageLink['label']) ?></a>
-                <?php endforeach; ?>
-              </div>
-            </section>
-          <?php endforeach; ?>
-        </div>
-      </details>
+      <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/faq/') ?>">FAQ</a>
+      <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/contact/') ?>">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="<?= e(visionplus_booking_url('header')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="header">Book at Vision Plus</a>

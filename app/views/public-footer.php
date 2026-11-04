@@ -2,6 +2,7 @@
 $footNav = [
   ['label' => 'About Dr. Aurora', 'url' => '/about/'],
   ['label' => 'Specialist topics', 'url' => '/#treatments'],
+  ['label' => 'Eye health blog', 'url' => '/blogs/'],
   ['label' => 'Patient guides', 'url' => '/patient-guides/'],
   ['label' => 'FAQs', 'url' => '/faq/'],
   ['label' => 'Contact', 'url' => '/contact/'],

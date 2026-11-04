@@ -78,7 +78,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
     <div class="center" style="margin-bottom:48px">
       <span class="eyebrow">Specialist Topics</span>
       <h2 class="section-title">Cataract &amp; Refractive Eye Care</h2>
-      <p class="section-sub">The page outlines follow the approved SEO blueprint. Clinical details are shown only after confirmation and medical review.</p>
+      <p class="section-sub">Explore eye-care topics, including cataract and refractive care. The clinic can confirm current services and discuss what may suit your needs.</p>
     </div>
     <div class="grid-3">
       <?php foreach ($treatments as $i => $t): ?>
@@ -93,7 +93,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       <?php endforeach; ?>
       <?php if (!$treatments) { require dirname(__DIR__) . '/app/views/treatment-topic-cards.php'; } ?>
     </div>
-    <?php if (!$treatments): ?><p class="treatment-review-note">These cards identify planned information pages; they do not confirm that a procedure is currently offered by Dr. Aurora. Ask the clinic team when booking.</p><?php endif; ?>
+    <?php if (!$treatments): ?><p class="treatment-review-note">Availability and suitability vary by patient. Please confirm current services with the clinic team.</p><?php endif; ?>
     <div class="center" style="margin-top:36px"><a class="btn btn-outline" href="<?= APP_URL ?>/patient-guides/">Patient Guides</a></div>
   </div>
 </section>
@@ -182,10 +182,10 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       <div class="grid-3" style="margin-top:18px">
         <?php foreach (array_slice(seo_blueprint()['guides'], 0, 3, true) as $slug => $guide): ?>
         <a class="card" href="<?= APP_URL ?>/patient-guides/<?= e($slug) ?>/" style="color:inherit">
-          <span class="date">Draft · doctor review required</span>
+          <span class="date">Eye health topic</span>
           <h3 style="margin-top:8px"><?= e($guide['title']) ?></h3>
-          <p>Article copy is not published until it has been reviewed by the clinic.</p>
-          <span class="link">View review outline →</span>
+          <p>Information about this topic is being prepared.</p>
+          <span class="link">Explore this topic →</span>
         </a>
         <?php endforeach; ?>
       </div>
@@ -230,17 +230,13 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
     <div class="faq">
       <?php foreach ($homeBlueprintFaqs as $f): ?>
       <?php $approvedFaq = $homeFaqAnswers[strtolower(trim($f['question']))] ?? null; ?>
+      <?php if (!$approvedFaq) { continue; } ?>
       <details>
         <summary><?= e($f['question']) ?></summary>
-        <div class="faq-a">
-          <?php if ($approvedFaq): ?>
-            <?= e($approvedFaq['answer']) ?>
-          <?php else: ?>
-            <span class="provider-note">Answer pending doctor approval.</span>
-          <?php endif; ?>
-        </div>
+        <div class="faq-a"><?= e($approvedFaq['answer']) ?></div>
       </details>
       <?php endforeach; ?>
+      <?php if (!$homeFaqAnswers): ?><p class="section-sub">For questions about eye care or clinic visits, please contact our team.</p><?php endif; ?>
     </div>
     <div class="center" style="margin-top:24px"><a class="btn btn-outline" href="<?= APP_URL ?>/faq/">All 16 FAQ topics</a></div>
   </div>

@@ -16,7 +16,7 @@ $more = $moreQuery->fetchAll();
 ?>
 <?= jsonld(['@context'=>'https://schema.org','@type'=>'Article','headline'=>$p['title'],'author'=>['@type'=>'Organization','name'=>$p['author']],'datePublished'=>$p['published_at'],'dateModified'=>$p['medical_reviewed_at'],'citation'=>$p['source_references']]) ?>
 <section class="page-hero"><div class="container">
-  <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / <a href="<?= APP_URL ?>/blog">Blog</a> / <?= e($p['title']) ?></div>
+  <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / <a href="<?= APP_URL ?>/blogs/">Blog</a> / <?= e($p['title']) ?></div>
   <h1><?= e($p['title']) ?></h1>
   <p><?= e($p['cat'] ?? 'Eye Health') ?> · Patient education by <?= e($p['author']) ?> · Medical review by <?= e($p['medical_reviewer']) ?> · Reviewed <?= e(date('d M Y', strtotime($p['medical_reviewed_at']))) ?></p>
 </div></section>

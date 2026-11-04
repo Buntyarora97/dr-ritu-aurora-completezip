@@ -12,19 +12,19 @@ if (!is_array($guide)) {
 }
 $pageNoindex = true;
 $pageNeedsClinicalReview = true;
-$seoTitle = 'Clinical review draft | Dr. Ritu Aurora';
-$seoDescription = 'This patient guide is an outline only and is not published medical advice.';
+$seoTitle = 'Eye Health Guide | Dr. Ritu Aurora';
+$seoDescription = 'Eye health information from Dr. Ritu Aurora and Vision Plus Eye Centre, Noida.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container">
-  <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / <a href="<?= APP_URL ?>/patient-guides/">Patient Guides</a> / Review draft</div>
+  <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / <a href="<?= APP_URL ?>/patient-guides/">Patient Guides</a> / Guide</div>
   <h1><?= e($guide['title']) ?></h1>
-  <p>Patient guide outline — full article copy is withheld until clinical review.</p>
+  <p>Information on this topic is being prepared. For current advice, please speak with an eye-care professional.</p>
 </div></section>
 <section class="section"><div class="container" style="max-width:900px">
   <div class="card" style="border-left:5px solid var(--gold)">
-    <strong>Not ready for publication</strong>
-    <p>The blueprint specifies a target of <?= e($guide['words']) ?> words, but does not include the full article. The clinic must provide and approve the copy before this guide can be published or indexed.</p>
+    <strong>More information is coming soon</strong>
+    <p>For guidance about your own eye health or to ask about this topic, please contact Vision Plus Eye Centre.</p>
   </div>
   <div class="grid-2" style="margin-top:24px">
     <a class="card" href="<?= APP_URL . e($guide['parent'][1]) ?>"><strong>Related topic</strong><p><?= e($guide['parent'][0]) ?> →</p></a>

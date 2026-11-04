@@ -1,1 +1,2 @@
 - [MariaDB migration checks](mariadb-migration.md) — use `information_schema.COLUMNS`; MariaDB rejects placeholders in prepared `SHOW COLUMNS` statements.
+- [Public website wording](public-copy-language.md) — keep internal SEO planning terms out of visitor-facing pages.
