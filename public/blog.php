@@ -15,7 +15,18 @@ $pages = max(1, (int)ceil($total/$per));
   <p>Patient education articles will appear here after clinic medical review and source verification.</p>
 </div></section>
 <section class="section"><div class="container">
-  <?php if (!$posts): ?><div class="empty-state">No articles published yet.</div><?php endif; ?>
+  <?php if (!$posts): ?>
+    <article class="empty-state blog-empty-state">
+      <div>
+        <span class="eyebrow">Patient information</span>
+        <h2>No articles published yet.</h2>
+      </div>
+      <nav class="blog-empty-actions" aria-label="More patient information">
+        <a class="btn btn-outline btn-sm" href="<?= APP_URL ?>/patient-guides/">Browse patient guides</a>
+        <a class="btn btn-primary btn-sm" href="<?= APP_URL ?>/contact/">Contact the clinic</a>
+      </nav>
+    </article>
+  <?php endif; ?>
   <div class="grid-3">
     <?php foreach ($posts as $p): ?>
     <a class="card post-card" href="<?= APP_URL ?>/blog/<?= e($p['slug']) ?>" style="color:inherit">

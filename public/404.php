@@ -3,7 +3,7 @@ declare(strict_types=1);
 if (!function_exists('e')) { require_once dirname(__DIR__) . '/app/views/public-header.php'; }
 http_response_code(404);
 ?>
-<section class="section" style="text-align:center;padding-top:100px">
+<section class="section not-found-page" style="text-align:center;padding-top:100px">
   <div class="container">
     <h1 class="section-title">Page Not Found</h1>
     <p style="color:var(--muted);margin-bottom:26px">The page you are looking for may have moved. Let us help you find your way back to clear vision.</p>

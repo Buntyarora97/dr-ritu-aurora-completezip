@@ -2,10 +2,13 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $locs = published('clinic_locations');
+if (!$locs) {
+  $locs = official_clinic_locations();
+}
 ?>
 <section class="page-hero"><div class="container">
   <div class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / Locations</div>
-  <h1>Clinic Locations</h1><p>Verified clinic addresses, hours and contact details will be listed here.</p>
+  <h1>Clinic Locations</h1><p>Verified clinic locations and their published opening hours are listed below. These are centre hours, not Dr. Aurora’s personal OPD schedule; please confirm her availability when booking.</p>
 </div></section>
 <section class="section"><div class="container"><div class="grid-2">
   <?php foreach ($locs as $l): ?>
