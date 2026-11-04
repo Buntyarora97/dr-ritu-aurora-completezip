@@ -240,7 +240,7 @@ button, input, select, textarea { font: inherit; }
   background:
     radial-gradient(circle at 94% 0%, rgba(237,116,30,.2), transparent 23rem),
     linear-gradient(120deg, #123969, #1d5089);
-  border-radius: 19px;
+  border-radius: 50%;
   box-shadow: 0 22px 50px rgba(18,57,105,.2);
 }
 .band::after { border-color: rgba(255,255,255,.16); }
@@ -441,7 +441,7 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 640px) {
   .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 28px; }
   .footer-contact { grid-column: auto; }
-  .footer-brand { flex-basis: 78px; width: 78px; height: 78px; border-radius: 16px; }
+  .footer-brand { flex-basis: 78px; width: 78px; height: 78px; border-radius: 50%; }
   .footer-location-list { grid-template-columns: 1fr; }
   .footer-bottom { align-items: flex-start; flex-direction: column; }
   .footer-legal-links { justify-content: flex-start; gap: 8px 14px; }
