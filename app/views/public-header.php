@@ -7,6 +7,10 @@ send_security_headers();
 
 $doc = get_doctor();
 $path = current_path();
+$docxCanonicalPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
+$isDocxPage = isset($docxPage) && is_array($docxPage);
+$isDocxLegalPage = $isDocxPage && in_array($docxCanonicalPath, ['/privacy/', '/disclaimer/'], true);
+$isDocxClinicalPage = $isDocxPage && !$isDocxLegalPage;
 $meta = page_meta($path);
 $standardSeo = [
     '/' => [
@@ -98,7 +102,7 @@ $telPhone = preg_replace('/[^0-9+]/', '', $sitePhone);
 $requestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
 $requestHost = preg_replace('/:\d+$/', '', $requestHost);
 $isFinalHost = in_array($requestHost, ['drrituaurora.com', 'www.drrituaurora.com'], true);
-$requiresLegalReview = in_array($path, ['/privacy-policy', '/medical-disclaimer', '/terms'], true);
+$requiresLegalReview = in_array($path, ['/privacy-policy', '/medical-disclaimer', '/terms', '/privacy', '/disclaimer'], true);
 $requiresClinicalReview = !$requiresLegalReview;
 $noindex = !empty($pageNoindex)
     || !$isFinalHost
@@ -210,7 +214,7 @@ $brandTokens = [
     '--bg-soft:' . $brandColor('brand_soft', '#f1f6fb'),
 ];
 ?><!DOCTYPE html>
-<html lang="en-IN">
+<html lang="<?= e((string)($pageHtmlLang ?? 'en-IN')) ?>">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -222,7 +226,7 @@ $brandTokens = [
 <meta property="og:description" content="<?= e($pageDesc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="<?= e(($pageHtmlLang ?? 'en-IN') === 'hi-IN' ? 'hi_IN' : 'en_IN') ?>">
 <meta property="og:site_name" content="Dr. Ritu Aurora | Vision Plus Eye Centre">
 <meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/og-dr-ritu-aurora.jpg">
 <meta property="og:image:alt" content="Dr. Ritu Aurora and Vision Plus Eye Centre">
@@ -241,15 +245,16 @@ $brandTokens = [
 <?php if (!empty($useLongFormStyles)): ?><link rel="stylesheet" href="<?= APP_URL ?>/assets/css/long-form.css"><?php endif; ?>
 <style>:root{<?= e(implode(';', $brandTokens)) ?>}</style>
 <?php
-$physicianId = $siteOrigin . '/#physician';
-$websiteId = $siteOrigin . '/#website';
-$clinicId = 'https://visionplus.net.in/#clinic';
-$profilePage = in_array($path, ['/', '/about'], true);
+$physicianId = $siteOrigin . ($isDocxPage ? '/#ritu' : '/#physician');
+$websiteId = $siteOrigin . ($isDocxPage ? '/#site' : '/#website');
+$clinicId = 'https://visionplus.net.in/' . ($isDocxPage ? '#visionplus' : '#clinic');
+$profilePage = in_array($path, ['/', '/about', '/about-dr-ritu-aurora'], true);
 $clinicalSchemaApproved = setting('clinical_content_approved') === '1';
 $isProfessionalProfilePage = $path === '/teaching-and-talks';
 $isMedicalContentPage = (blueprint_page_for_path($path) !== null
     && !in_array($path, ['/community-eye-camps', '/teaching-and-talks'], true))
-    || preg_match('#^/patient-guides/[^/]+$#', $path) === 1;
+    || preg_match('#^/patient-guides/[^/]+$#', $path) === 1
+    || $isDocxClinicalPage;
 $schemaPageType = $pageStructuredType ?? ($profilePage ? 'ProfilePage' : 'WebPage');
 if ($isProfessionalProfilePage) {
   $schemaPageType = 'ProfilePage';
@@ -281,6 +286,14 @@ $pageMedicalTopic = $clinicalSchemaApproved ? match ($path) {
   ],
   default => null,
 } : null;
+if ($clinicalSchemaApproved && $isDocxClinicalPage) {
+  $docxSchemaRequirements = (string)($docxPage['schemaRequirements'] ?? '');
+  if (str_contains($docxSchemaRequirements, 'MedicalProcedure')) {
+    $pageMedicalTopic = ['@type' => 'MedicalProcedure', 'name' => (string)($docxPage['h1'] ?? $pageTitle)];
+  } elseif (str_contains($docxSchemaRequirements, 'MedicalCondition')) {
+    $pageMedicalTopic = ['@type' => 'MedicalCondition', 'name' => (string)($docxPage['h1'] ?? $pageTitle)];
+  }
+}
 $guideListItems = [];
 if ($path === '/patient-guides' && isset($guides) && is_array($guides)) {
   foreach ($guides as $slug => $guideItem) {
@@ -314,16 +327,30 @@ echo jsonld([
       'inLanguage' => 'en-IN',
     ],
     [
-      '@type' => 'Physician',
+      '@type' => $isDocxPage ? ['Physician', 'Person'] : 'Physician',
       '@id' => $physicianId,
       'name' => $doc['full_name'] ?? 'Dr. Ritu Aurora',
       'medicalSpecialty' => 'Ophthalmology',
-      'url' => $siteOrigin . '/about/',
+      'url' => $siteOrigin . ($isDocxPage ? '/about-dr-ritu-aurora/' : '/about/'),
       'image' => $siteOrigin . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp',
       'worksFor' => ['@id' => $clinicId],
+      ...($isDocxPage ? [
+        'alternateName' => ['Dr Ritu Aurora', 'Ritu Aurora'],
+        'jobTitle' => 'Cataract and Refractive Surgeon, Co-founder and Medical Director',
+        'description' => 'Cataract and refractive surgeon at Vision Plus Eye Centre, Noida.',
+        'alumniOf' => [
+          ['@type' => 'CollegeOrUniversity', 'name' => 'Maulana Azad Medical College, New Delhi'],
+          ['@type' => 'Organization', 'name' => 'Raghudeep Eye Centre, Ahmedabad'],
+        ],
+        'sameAs' => [
+          'https://www.practo.com/noida/doctor/ritu-aurora-ophthalmologist',
+          'https://in.linkedin.com/in/ritu-aurora-b8a71b36',
+          'https://visionplus.net.in/doctors.php',
+        ],
+      ] : []),
     ],
     [
-      '@type' => 'MedicalClinic',
+      '@type' => $isDocxPage ? 'Organization' : 'MedicalClinic',
       '@id' => $clinicId,
       'name' => 'Vision Plus Eye Centre',
       'url' => 'https://visionplus.net.in/',
@@ -359,12 +386,14 @@ if ($guideListItems) {
 $faqItems = match ($path) {
   '/' => faqs_for('homepage'),
   '/faq' => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems) ? $pageFaqSchemaItems : all_approved_faqs(),
-  default => [],
+  default => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems) ? $pageFaqSchemaItems : [],
 };
 if ($clinicalSchemaApproved && $isMedicalContentPage) {
-  $pageFaqs = $path !== '/patient-guides' && isset($page['faqs']) && is_array($page['faqs'])
-      ? $page['faqs']
-      : (isset($guideCopy['faqs']) && is_array($guideCopy['faqs']) ? $guideCopy['faqs'] : []);
+  $pageFaqs = $isDocxPage && isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems)
+      ? $pageFaqSchemaItems
+      : ($path !== '/patient-guides' && isset($page['faqs']) && is_array($page['faqs'])
+          ? $page['faqs']
+          : (isset($guideCopy['faqs']) && is_array($guideCopy['faqs']) ? $guideCopy['faqs'] : []));
   if ($pageFaqs) {
     $faqItems = $pageFaqs;
   }

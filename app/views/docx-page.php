@@ -1,0 +1,308 @@
+<?php
+$docxRoute = (string)($docxPage['route'] ?? '/');
+$docxH1 = str_replace(['—', '–'], '-', (string)($docxPage['h1'] ?? $seoTitle));
+$docxIntro = str_replace(['—', '–'], '-', (string)($docxPage['intro'] ?? ''));
+$docxLastUpdated = trim((string)($docxPage['lastUpdated'] ?? ''));
+$docxBaseUrl = rtrim(APP_URL, '/');
+$docxNodes = is_array($docxPage['nodes'] ?? null) ? $docxPage['nodes'] : [];
+$docxHeadings = [];
+$docxHeadingIds = [];
+$docxHeadingIndex = 0;
+foreach ($docxNodes as $node) {
+    if (($node['type'] ?? '') === 'heading' && (int)($node['level'] ?? 0) === 2) {
+        $docxHeadingIndex++;
+        $title = str_replace(['—', '–'], '-', (string)($node['text'] ?? ''));
+        $id = docx_heading_id($title, $docxHeadingIndex);
+        $docxHeadingIds[] = $id;
+        $docxHeadings[] = ['id' => $id, 'title' => $title];
+    } else {
+        $docxHeadingIds[] = '';
+    }
+}
+$docxHasToc = $docxRoute !== '/' && $docxRoute !== '/patient-guides/' && count($docxHeadings) >= 4;
+$docxRelated = is_array($docxPage['internalLinksOut'] ?? null) ? $docxPage['internalLinksOut'] : [];
+$docxRelated = array_values(array_filter($docxRelated, static function (array $link): bool {
+    return isset($link['label'], $link['url'])
+        && str_starts_with((string)$link['url'], '/')
+        && !str_contains((string)$link['url'], '..');
+}));
+$docxRelated = array_slice($docxRelated, 0, 8);
+
+$docxVisionLinks = 0;
+$docxRetinaLinks = 0;
+$docxRenderText = static function (string $value) use ($docxBaseUrl, &$docxVisionLinks, &$docxRetinaLinks): string {
+    $value = str_replace(['—', '–'], '-', $value);
+    $pattern = '~\((/[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)|https?://[^\s<>()]+|mailto:[^\s<>()]+|tel:\+?[0-9() -]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}~iu';
+    $parts = preg_split($pattern, $value, -1, PREG_SPLIT_DELIM_CAPTURE);
+    if (!is_array($parts)) {
+        return e($value);
+    }
+    $out = '';
+    foreach ($parts as $part) {
+        if ($part === '') {
+            continue;
+        }
+        if (preg_match('~^\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)$~i', $part) === 1) {
+            $path = trim(substr($part, 1, -1));
+            $out .= '(<a href="' . e($docxBaseUrl . $path) . '">related page</a>)';
+            continue;
+        }
+        if (preg_match('~^https?://~i', $part) === 1) {
+            $url = rtrim($part, '.,;:!?');
+            $suffix = substr($part, strlen($url));
+            $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?? ''));
+            $path = (string)(parse_url($url, PHP_URL_PATH) ?? '/');
+            if (in_array($host, ['drrituaurora.com', 'www.drrituaurora.com'], true)) {
+                $out .= '<a href="' . e($docxBaseUrl . $path) . '">related page</a>' . e($suffix);
+            } elseif (str_contains($host, 'visionplus.net.in')) {
+                if ($docxVisionLinks < 2) {
+                    $docxVisionLinks++;
+                    $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre</a>' . e($suffix);
+                } else {
+                    $out .= e($url . $suffix);
+                }
+            } elseif (str_contains($host, 'drajayaurora.com')) {
+                if ($docxRetinaLinks < 1) {
+                    $docxRetinaLinks++;
+                    $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">Dr. Ajay Aurora</a>' . e($suffix);
+                } else {
+                    $out .= e($url . $suffix);
+                }
+            } else {
+                $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">' . e($url) . '</a>' . e($suffix);
+            }
+            continue;
+        }
+        if (preg_match('~^mailto:~i', $part) === 1) {
+            $out .= '<a href="' . e($part) . '">' . e(substr($part, 7)) . '</a>';
+            continue;
+        }
+        if (preg_match('~^tel:~i', $part) === 1) {
+            $phone = preg_replace('/[^0-9+]/', '', substr($part, 4));
+            $out .= '<a href="tel:' . e((string)$phone) . '">call</a>';
+            continue;
+        }
+        if (preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i', $part) === 1) {
+            $out .= '<a href="mailto:' . e($part) . '">' . e($part) . '</a>';
+            continue;
+        }
+        $out .= e($part);
+    }
+    return $out;
+};
+
+$docxRenderNode = static function (array $node, bool $listItem = false) use ($docxRenderText, $docxBaseUrl): string {
+    $type = (string)($node['type'] ?? '');
+    if ($type === 'paragraph') {
+        $text = trim((string)($node['text'] ?? ''));
+        return $text === '' ? '' : '<p>' . $docxRenderText($text) . '</p>';
+    }
+    if ($type === 'list') {
+        $tag = !empty($node['ordered']) ? 'ol' : 'ul';
+        $html = '<' . $tag . '>';
+        foreach (($node['items'] ?? []) as $item) {
+            $item = trim((string)$item);
+            if ($item === '') {
+                continue;
+            }
+            if (preg_match('~^(.+?)\s+\((/[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)(?::\s*(.*))?$~iu', $item, $match) === 1) {
+                $label = trim($match[1]);
+                $url = trim($match[2]);
+                $description = trim((string)($match[3] ?? ''));
+                $html .= '<li><a class="docx-inline-card-link" href="' . e($docxBaseUrl . $url) . '">' . e(str_replace(['—', '–'], '-', $label)) . '</a>';
+                if ($description !== '') {
+                    $html .= '<span class="docx-list-description"> ' . $docxRenderText($description) . '</span>';
+                }
+                $html .= '</li>';
+            } else {
+                $html .= '<li>' . $docxRenderText($item) . '</li>';
+            }
+        }
+        return $html . '</' . $tag . '>';
+    }
+    if ($type === 'table') {
+        $rows = is_array($node['rows'] ?? null) ? $node['rows'] : [];
+        if (!$rows) {
+            return '';
+        }
+        if (count($rows) === 4 && array_reduce($rows, static fn(bool $ok, $row): bool => $ok && is_array($row) && count($row) === 2, true)) {
+            $html = '<div class="docx-proof-grid">';
+            foreach ($rows as $row) {
+                $html .= '<article class="docx-proof-card"><strong>' . $docxRenderText((string)($row[0] ?? '')) . '</strong><span>' . $docxRenderText((string)($row[1] ?? '')) . '</span></article>';
+            }
+            return $html . '</div>';
+        }
+        $html = '<div class="docx-table-scroll" role="region" tabindex="0" aria-label="Scroll to read this table"><table class="docx-table">';
+        $first = array_shift($rows);
+        if (is_array($first)) {
+            $html .= '<thead><tr>';
+            foreach ($first as $cell) {
+                $html .= '<th scope="col">' . $docxRenderText((string)$cell) . '</th>';
+            }
+            $html .= '</tr></thead>';
+        }
+        $html .= '<tbody>';
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $html .= '<tr>';
+            foreach ($row as $cellIndex => $cell) {
+                $html .= $cellIndex === 0
+                    ? '<th scope="row">' . $docxRenderText((string)$cell) . '</th>'
+                    : '<td>' . $docxRenderText((string)$cell) . '</td>';
+            }
+            $html .= '</tr>';
+        }
+        return $html . '</tbody></table></div>';
+    }
+    return '';
+};
+
+$docxFaqHeadingIndex = null;
+foreach ($docxNodes as $index => $node) {
+    if (($node['type'] ?? '') === 'heading' && (int)($node['level'] ?? 0) === 2
+        && preg_match('/faq|frequently asked questions/i', (string)($node['text'] ?? '')) === 1) {
+        $docxFaqHeadingIndex = $index;
+        break;
+    }
+}
+?>
+<main class="vp-longform docx-page<?= $pageHtmlLang === 'hi-IN' ? ' docx-page-hindi' : '' ?><?= $docxRoute === '/' ? ' docx-page-home' : '' ?>">
+  <section class="docx-hero">
+    <div class="container">
+      <?php if ($longForm['breadcrumbs']): ?>
+        <nav class="docx-breadcrumbs" aria-label="Breadcrumb">
+          <?php foreach ($longForm['breadcrumbs'] as $index => $crumb): ?>
+            <?php if ($index > 0): ?><span aria-hidden="true">/</span><?php endif; ?>
+            <?php if (!empty($crumb['url'])): ?>
+              <a href="<?= e($docxBaseUrl . $crumb['url']) ?>"><?= e((string)$crumb['label']) ?></a>
+            <?php else: ?>
+              <span aria-current="page"><?= e((string)$crumb['label']) ?></span>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </nav>
+      <?php endif; ?>
+      <div class="docx-hero-grid<?= in_array($docxRoute, ['/privacy/', '/disclaimer/'], true) ? ' docx-hero-text-only' : '' ?>">
+        <div class="docx-hero-copy">
+          <p class="docx-eyebrow"><span></span><?= e($docxRoute === '/' ? 'Cataract and refractive eye care in Noida' : (string)($docxPage['primaryKeyword'] ?? 'Dr. Ritu Aurora')) ?></p>
+          <h1><?= e($docxH1) ?></h1>
+          <?php if ($docxIntro !== ''): ?><p class="docx-lead"><?= $docxRenderText($docxIntro) ?></p><?php endif; ?>
+          <?php if (!$isDocxLegalPage): ?>
+            <div class="docx-hero-actions">
+              <a class="btn btn-primary" href="<?= e(visionplus_booking_url('docx-page')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="docx-page">Book at Vision Plus <span aria-hidden="true">↗</span></a>
+              <a class="docx-call-link" href="tel:+918800313134">Call +91 88003 13134</a>
+            </div>
+          <?php endif; ?>
+          <div class="docx-meta-line">
+            <?php if ($docxLastUpdated !== ''): ?><span>Updated <?= e($docxLastUpdated) ?></span><?php endif; ?>
+            <?php if (!$isDocxLegalPage): ?><span>Clinical content reviewed by Dr. Ritu Aurora</span><?php endif; ?>
+          </div>
+        </div>
+        <?php if (!in_array($docxRoute, ['/privacy/', '/disclaimer/'], true)): ?>
+          <figure class="docx-hero-image">
+            <img src="<?= e($docxBaseUrl . $docxHeroImage['src']) ?>" alt="<?= e($docxHeroImage['alt']) ?>" width="720" height="760"<?= $docxRoute === '/' ? ' fetchpriority="high" loading="eager"' : ' loading="lazy"' ?>>
+            <figcaption>Vision Plus Eye Centre, Noida</figcaption>
+          </figure>
+        <?php endif; ?>
+      </div>
+    </div>
+  </section>
+
+  <section class="docx-main-section">
+    <div class="container docx-main-grid<?= $docxHasToc ? '' : ' docx-main-grid-no-toc' ?>">
+      <?php if ($docxHasToc): ?>
+        <aside class="docx-toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <?php foreach ($docxHeadings as $item): ?>
+              <li><a href="#<?= e($item['id']) ?>"><?= e($item['title']) ?></a></li>
+            <?php endforeach; ?>
+          </ol>
+        </aside>
+      <?php endif; ?>
+
+      <article class="lf-content docx-article">
+        <?php
+        $faqRendered = false;
+        $faqOpen = false;
+        foreach ($docxNodes as $index => $node):
+            $type = (string)($node['type'] ?? '');
+            $level = (int)($node['level'] ?? 0);
+            $text = str_replace(['—', '–'], '-', (string)($node['text'] ?? ''));
+            if ($faqOpen) {
+                if ($type === 'heading' && $level <= 2) {
+                    $faqOpen = false;
+                } else {
+                    continue;
+                }
+            }
+            if ($index === $docxFaqHeadingIndex && $docxPageFaqs):
+                $faqOpen = true;
+                $faqRendered = true;
+                ?>
+                <section class="docx-faq-section" aria-labelledby="docx-faq-title">
+                  <h2 id="<?= e($docxHeadingIds[$index] ?? 'frequently-asked-questions') ?>"><?= e($text) ?></h2>
+                  <div class="lf-faq">
+                    <?php foreach ($docxPageFaqs as $faq): ?>
+                      <details>
+                        <summary><?= e(str_replace(['—', '–'], '-', (string)$faq['question'])) ?></summary>
+                        <div class="lf-answer"><p><?= $docxRenderText((string)$faq['answer']) ?></p></div>
+                      </details>
+                    <?php endforeach; ?>
+                  </div>
+                </section>
+                <?php
+                continue;
+            endif;
+            if ($type === 'heading') {
+                if ($level === 2) {
+                    $id = $docxHeadingIds[$index] ?? docx_heading_id($text);
+                    echo '<h2 id="' . e($id) . '">' . e($text) . '</h2>';
+                } elseif ($level === 3) {
+                    echo '<h3>' . e($text) . '</h3>';
+                } elseif ($level >= 4) {
+                    echo '<h4>' . e($text) . '</h4>';
+                }
+            } else {
+                echo $docxRenderNode($node);
+            }
+        endforeach;
+        ?>
+        <?php if (!$faqRendered && $docxPageFaqs): ?>
+          <section class="docx-faq-section" aria-labelledby="docx-faq-title">
+            <h2 id="docx-faq-title">Frequently asked questions</h2>
+            <div class="lf-faq">
+              <?php foreach ($docxPageFaqs as $faq): ?>
+                <details><summary><?= e((string)$faq['question']) ?></summary><div class="lf-answer"><p><?= $docxRenderText((string)$faq['answer']) ?></p></div></details>
+              <?php endforeach; ?>
+            </div>
+          </section>
+        <?php endif; ?>
+
+        <?php if ($docxRelated): ?>
+          <section class="docx-related" aria-labelledby="docx-related-title">
+            <h2 id="docx-related-title">Related pages</h2>
+            <div class="docx-related-grid">
+              <?php foreach ($docxRelated as $link): ?>
+                <a href="<?= e($docxBaseUrl . (string)$link['url']) ?>"><?= e((string)$link['label']) ?><span aria-hidden="true">→</span></a>
+              <?php endforeach; ?>
+            </div>
+          </section>
+        <?php endif; ?>
+      </article>
+    </div>
+  </section>
+
+  <?php if (!$isDocxLegalPage): ?>
+    <section class="docx-bottom-cta">
+      <div class="container docx-bottom-cta-inner">
+        <div><p class="docx-eyebrow"><span></span>Vision Plus Eye Centre</p><h2>Speak with the clinic about your eye-care visit</h2><p>Call or WhatsApp the appointment desk to confirm availability and the right centre before you travel.</p></div>
+        <div class="docx-bottom-actions">
+          <a class="btn btn-primary" href="<?= e(visionplus_booking_url('docx-page-bottom')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="docx-page-bottom">Book at Vision Plus <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/918800313134" target="_blank" rel="noopener noreferrer">WhatsApp the clinic</a>
+        </div>
+      </div>
+    </section>
+  <?php endif; ?>
+</main>

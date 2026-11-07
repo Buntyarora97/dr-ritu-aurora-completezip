@@ -18,7 +18,16 @@ if (str_contains($path, "\0") || preg_match('~(?:^|/)\.\.(?:/|$)~', $path) || st
 }
 
 $mappedScript = null;
-if ($normalizedPath === '/robots.txt') {
+$docPageRoute = $normalizedPath === '/' ? '/' : rtrim($normalizedPath, '/') . '/';
+$docPageRoutes = require $root . '/app/data/docx-page-routes.php';
+if (in_array($docPageRoute, $docPageRoutes, true)) {
+    $_GET['docx_path'] = $docPageRoute;
+    $mappedScript = '/docx-page.php';
+}
+
+if ($mappedScript !== null) {
+    // Routed from the current Word content document.
+} elseif ($normalizedPath === '/robots.txt') {
     $mappedScript = '/robots.php';
 } elseif ($normalizedPath === '/sitemap.xml') {
     $mappedScript = '/sitemap.php';
@@ -89,7 +98,7 @@ if (str_starts_with($path, '/admin/')) {
 } else {
     $relative = ltrim($mappedScript ?? $path, '/');
     $file = realpath($public . '/' . $relative);
-    if ($path === '/') {
+    if ($path === '/' && $mappedScript === null) {
         $file = realpath($public . '/index.php');
     }
     if (!$file || !str_starts_with($file, realpath($public) . DIRECTORY_SEPARATOR) || !is_file($file)) {
