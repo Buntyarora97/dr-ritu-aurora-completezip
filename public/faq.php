@@ -58,28 +58,35 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
         <span class="lf-separator" aria-hidden="true">/</span>
         <span aria-current="page">FAQs</span>
       </nav>
-      <span class="treatment-kicker">EYE CARE · PATIENT QUESTIONS</span>
-      <h1>Frequently Asked Questions</h1>
-      <p class="lf-intro">Find answers to common searches about cataract surgery in Noida, phaco, glaucoma and MIGS, children’s vision, dry eye, myopia management and clinic visits. These general answers help you prepare questions; they cannot diagnose an eye condition or replace advice based on your examination.</p>
-      <div class="treatment-hero-actions">
-        <a class="btn btn-gold" href="#faq-library">Browse all FAQs</a>
-        <a class="btn btn-white" href="<?= APP_URL ?>/contact/">Contact Vision Plus</a>
-      </div>
-      <div class="treatment-trust-row" aria-label="FAQ topics">
-        <span>Cataract &amp; phaco</span><span>Glaucoma &amp; MIGS</span><span>Children’s eye health</span><span>Appointments &amp; costs</span>
+      <div class="faq-hero-layout">
+        <div class="faq-hero-copy">
+          <span class="treatment-kicker">EYE CARE · PATIENT QUESTIONS</span>
+          <h1>Frequently Asked Questions</h1>
+          <p class="lf-intro">Find answers to common searches about cataract surgery in Noida, phaco, glaucoma and MIGS, children’s vision, dry eye, myopia management and clinic visits. These general answers help you prepare questions; they cannot diagnose an eye condition or replace advice based on your examination.</p>
+          <div class="treatment-hero-actions">
+            <a class="btn btn-gold" href="#faq-library">Browse all FAQs</a>
+            <a class="btn btn-white" href="<?= APP_URL ?>/contact/">Contact Vision Plus</a>
+          </div>
+          <div class="treatment-trust-row" aria-label="FAQ topics">
+            <span>Cataract &amp; phaco</span><span>Glaucoma &amp; MIGS</span><span>Children’s eye health</span><span>Appointments &amp; costs</span>
+          </div>
+        </div>
+        <aside class="faq-hero-visual" aria-label="Helpful questions to take to your appointment">
+          <img src="<?= APP_URL ?>/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp" alt="" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
+          <div class="faq-hero-visual-card">
+            <span class="faq-hero-visual-label">FOR YOUR NEXT VISIT</span>
+            <strong>Questions worth asking</strong>
+            <span>What did the examination show?</span>
+            <span>What options should I discuss?</span>
+            <span>When should I follow up?</span>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
   <section class="section faq-directory-intro">
     <div class="container">
-      <?php if ($pageNoindex): ?>
-      <aside class="treatment-review-card faq-review-note">
-        <span class="treatment-review-icon" aria-hidden="true">i</span>
-        <h2>General information; clinic review pending</h2>
-        <p>These keyword-focused answers are educational drafts. Personal medical decisions, current clinic services, doctor details, appointment schedules, insurance and CGHS eligibility must be confirmed with the clinic.</p>
-      </aside>
-      <?php endif; ?>
       <div class="faq-category-nav" aria-label="FAQ categories">
         <?php foreach ($faqGroups as $category => $items): ?>
         <?php $categoryId = 'faq-' . strtolower(trim((string)preg_replace('/[^a-z0-9]+/i', '-', $category), '-')); ?>

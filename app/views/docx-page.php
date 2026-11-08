@@ -57,16 +57,17 @@ $docxRenderText = static function (string $value) use ($docxBaseUrl, &$docxVisio
             } elseif (str_contains($host, 'visionplus.net.in')) {
                 if ($docxVisionLinks < 2) {
                     $docxVisionLinks++;
-                    $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre</a>' . e($suffix);
+                    $campaign = trim($docxRoute, '/') ?: 'home';
+                    $out .= '<a href="' . e(visionplus_tracking_url($url, $campaign)) . '" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre</a>' . e($suffix);
                 } else {
-                    $out .= e($url . $suffix);
+                    $out .= e('Vision Plus Eye Centre' . $suffix);
                 }
             } elseif (str_contains($host, 'drajayaurora.com')) {
                 if ($docxRetinaLinks < 1) {
                     $docxRetinaLinks++;
                     $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">Dr. Ajay Aurora</a>' . e($suffix);
                 } else {
-                    $out .= e($url . $suffix);
+                    $out .= e('Dr. Ajay Aurora' . $suffix);
                 }
             } else {
                 $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">' . e($url) . '</a>' . e($suffix);
@@ -91,7 +92,7 @@ $docxRenderText = static function (string $value) use ($docxBaseUrl, &$docxVisio
     return $out;
 };
 
-$docxRenderNode = static function (array $node, bool $listItem = false) use ($docxRenderText, $docxBaseUrl): string {
+$docxRenderNode = static function (array $node, bool $listItem = false) use ($docxRenderText, $docxBaseUrl, $docxRoute): string {
     $type = (string)($node['type'] ?? '');
     if ($type === 'paragraph') {
         $text = trim((string)($node['text'] ?? ''));
@@ -99,8 +100,10 @@ $docxRenderNode = static function (array $node, bool $listItem = false) use ($do
     }
     if ($type === 'list') {
         $tag = !empty($node['ordered']) ? 'ol' : 'ul';
-        $html = '<' . $tag . '>';
-        foreach (($node['items'] ?? []) as $item) {
+        $items = is_array($node['items'] ?? null) ? $node['items'] : [];
+        $isLinkedList = $docxRoute === '/' && count(array_filter($items, static fn($item): bool => is_string($item) && preg_match('~\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)~i', $item) === 1)) > 0;
+        $html = '<' . $tag . ($isLinkedList ? ' class="docx-treatment-grid"' : '') . '>';
+        foreach ($items as $item) {
             $item = trim((string)$item);
             if ($item === '') {
                 continue;
@@ -109,7 +112,7 @@ $docxRenderNode = static function (array $node, bool $listItem = false) use ($do
                 $label = trim($match[1]);
                 $url = trim($match[2]);
                 $description = trim((string)($match[3] ?? ''));
-                $html .= '<li><a class="docx-inline-card-link" href="' . e($docxBaseUrl . $url) . '">' . e(str_replace(['—', '–'], '-', $label)) . '</a>';
+                $html .= '<li><a class="docx-inline-card-link" href="' . e($docxBaseUrl . $url) . '">' . e(str_replace(['—', '–'], '-', $label)) . '<span aria-hidden="true">→</span></a>';
                 if ($description !== '') {
                     $html .= '<span class="docx-list-description"> ' . $docxRenderText($description) . '</span>';
                 }
@@ -168,7 +171,7 @@ foreach ($docxNodes as $index => $node) {
     }
 }
 ?>
-<main class="vp-longform docx-page<?= $pageHtmlLang === 'hi-IN' ? ' docx-page-hindi' : '' ?><?= $docxRoute === '/' ? ' docx-page-home' : '' ?>">
+<main class="vp-longform docx-page<?= $pageHtmlLang === 'hi' ? ' docx-page-hindi' : '' ?><?= $docxRoute === '/' ? ' docx-page-home' : '' ?>">
   <section class="docx-hero">
     <div class="container">
       <?php if ($longForm['breadcrumbs']): ?>
@@ -185,7 +188,7 @@ foreach ($docxNodes as $index => $node) {
       <?php endif; ?>
       <div class="docx-hero-grid<?= in_array($docxRoute, ['/privacy/', '/disclaimer/'], true) ? ' docx-hero-text-only' : '' ?>">
         <div class="docx-hero-copy">
-          <p class="docx-eyebrow"><span></span><?= e($docxRoute === '/' ? 'Cataract and refractive eye care in Noida' : (string)($docxPage['primaryKeyword'] ?? 'Dr. Ritu Aurora')) ?></p>
+          <p class="docx-eyebrow"><span></span><?= e(docx_page_eyebrow($docxPage)) ?></p>
           <h1><?= e($docxH1) ?></h1>
           <?php if ($docxIntro !== ''): ?><p class="docx-lead"><?= $docxRenderText($docxIntro) ?></p><?php endif; ?>
           <?php if (!$isDocxLegalPage): ?>
@@ -209,6 +212,49 @@ foreach ($docxNodes as $index => $node) {
     </div>
   </section>
 
+  <?php
+    $docxLocationCards = [];
+    if ($docxRoute === '/contact-dr-ritu-aurora-noida/' || $docxRoute === '/eye-surgeon-greater-noida/') {
+        $docxLocationCards = $docxLocations;
+    } elseif ($docxRoute === '/eye-surgeon-sector-51-noida/') {
+        $docxLocationCards = array_slice($docxLocations, 0, 1);
+    } elseif ($docxRoute === '/eye-surgeon-noida-extension-gaur-city/') {
+        $docxLocationCards = array_slice($docxLocations, 1, 1);
+    }
+  ?>
+  <?php if ($docxLocationCards): ?>
+    <section class="docx-locations-section" aria-labelledby="docx-locations-title">
+      <div class="container">
+        <div class="docx-location-heading">
+          <p class="docx-eyebrow"><span></span>Visit Vision Plus</p>
+          <h2 id="docx-locations-title"><?= $docxRoute === '/contact-dr-ritu-aurora-noida/' ? 'Choose the centre that works for you' : 'Clinic address and opening hours' ?></h2>
+          <p>These are centre opening hours. Confirm Dr. Aurora’s consultation day with the appointment desk before travelling.</p>
+        </div>
+        <div class="docx-location-grid">
+          <?php foreach ($docxLocationCards as $location): ?>
+            <article class="docx-location-card">
+              <div class="docx-location-card-top">
+                <span class="docx-location-mark" aria-hidden="true">VP</span>
+                <div>
+                  <h3><?= e(str_replace(['—', '–'], '-', (string)$location['name'])) ?></h3>
+                  <address><?= e(str_replace(['—', '–'], '-', (string)$location['address'])) ?></address>
+                </div>
+              </div>
+              <dl class="docx-hours">
+                <div><dt>Monday to Saturday</dt><dd><?= e(str_replace(['—', '–'], '-', (string)$location['hours_weekday'])) ?></dd></div>
+                <div><dt>Sunday</dt><dd><?= e(str_replace(['—', '–'], '-', (string)$location['hours_sunday'])) ?></dd></div>
+              </dl>
+              <div class="docx-location-actions">
+                <a class="btn btn-outline btn-sm" href="<?= e((string)$location['map_link']) ?>" target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a>
+                <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', (string)$location['phone1'])) ?>">Call <?= e((string)$location['phone1']) ?></a>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </section>
+  <?php endif; ?>
+
   <section class="docx-main-section">
     <div class="container docx-main-grid<?= $docxHasToc ? '' : ' docx-main-grid-no-toc' ?>">
       <?php if ($docxHasToc): ?>
@@ -226,10 +272,15 @@ foreach ($docxNodes as $index => $node) {
         <?php
         $faqRendered = false;
         $faqOpen = false;
+        $emergencyOpen = false;
         foreach ($docxNodes as $index => $node):
             $type = (string)($node['type'] ?? '');
             $level = (int)($node['level'] ?? 0);
             $text = str_replace(['—', '–'], '-', (string)($node['text'] ?? ''));
+            if ($emergencyOpen && $type === 'heading' && $level <= 2) {
+                echo '</div></section>';
+                $emergencyOpen = false;
+            }
             if ($faqOpen) {
                 if ($type === 'heading' && $level <= 2) {
                     $faqOpen = false;
@@ -258,6 +309,11 @@ foreach ($docxNodes as $index => $node) {
             if ($type === 'heading') {
                 if ($level === 2) {
                     $id = $docxHeadingIds[$index] ?? docx_heading_id($text);
+                    if (str_contains($docxRoute, 'glaucoma') && preg_match('/when to see a doctor without delay|urgent eye symptoms/i', $text) === 1) {
+                        $emergencyOpen = true;
+                        echo '<section class="docx-emergency" aria-labelledby="' . e($id) . '"><h2 id="' . e($id) . '">' . e($text) . '</h2><div class="docx-emergency-body">';
+                        continue;
+                    }
                     echo '<h2 id="' . e($id) . '">' . e($text) . '</h2>';
                 } elseif ($level === 3) {
                     echo '<h3>' . e($text) . '</h3>';
@@ -265,9 +321,17 @@ foreach ($docxNodes as $index => $node) {
                     echo '<h4>' . e($text) . '</h4>';
                 }
             } else {
+                if (str_contains($docxRoute, 'glaucoma') && $type === 'paragraph'
+                    && preg_match('/acute angle closure|that is an emergency|this is an emergency/i', (string)($node['text'] ?? '')) === 1) {
+                    echo '<aside class="docx-emergency" role="note"><strong>Seek urgent eye care</strong>' . $docxRenderNode($node) . '</aside>';
+                    continue;
+                }
                 echo $docxRenderNode($node);
             }
         endforeach;
+        if ($emergencyOpen) {
+            echo '</div></section>';
+        }
         ?>
         <?php if (!$faqRendered && $docxPageFaqs): ?>
           <section class="docx-faq-section" aria-labelledby="docx-faq-title">
@@ -293,6 +357,26 @@ foreach ($docxNodes as $index => $node) {
       </article>
     </div>
   </section>
+
+  <?php if ($docxRoute === '/patient-guides/' && !empty($blueprintNav['guides']) && is_array($blueprintNav['guides'])): ?>
+    <section class="docx-workbook-guides" aria-labelledby="docx-workbook-guides-title">
+      <div class="container">
+        <div class="docx-location-heading">
+          <p class="docx-eyebrow"><span></span>More patient education</p>
+          <h2 id="docx-workbook-guides-title">Browse more eye-care guides</h2>
+          <p>Practical reading on cataract, glaucoma, children's vision and refractive surgery.</p>
+        </div>
+        <div class="docx-workbook-guide-grid">
+          <?php foreach ($blueprintNav['guides'] as $slug => $guideItem): ?>
+            <a href="<?= e($docxBaseUrl . '/patient-guides/' . trim((string)$slug, '/') . '/') ?>">
+              <span><?= e((string)($guideItem['title'] ?? ucwords(str_replace('-', ' ', (string)$slug)))) ?></span>
+              <span aria-hidden="true">→</span>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </section>
+  <?php endif; ?>
 
   <?php if (!$isDocxLegalPage): ?>
     <section class="docx-bottom-cta">

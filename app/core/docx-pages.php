@@ -87,6 +87,30 @@ function docx_page_faqs(array $nodes): array
     return $faqs;
 }
 
+function docx_schema_plain_text(string $text): string
+{
+    $text = str_replace(['—', '–'], '-', $text);
+    $text = preg_replace('~\((/[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)~i', '(related page)', $text) ?? $text;
+    $text = preg_replace_callback('~https?://[^\s<>()]+~iu', static function (array $match): string {
+        $url = rtrim($match[0], '.,;:!?');
+        $suffix = substr($match[0], strlen($url));
+        $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?? ''));
+        if (str_contains($host, 'visionplus.net.in')) {
+            return 'Vision Plus Eye Centre' . $suffix;
+        }
+        if (str_contains($host, 'drajayaurora.com')) {
+            return 'Dr. Ajay Aurora' . $suffix;
+        }
+        if (in_array($host, ['drrituaurora.com', 'www.drrituaurora.com'], true)) {
+            return 'related page' . $suffix;
+        }
+        return $match[0];
+    }, $text) ?? $text;
+    $text = preg_replace('~mailto:([^\s<>()]+)~iu', '$1', $text) ?? $text;
+    $text = preg_replace('~tel:\+?[0-9() -]+~iu', 'call', $text) ?? $text;
+    return trim($text);
+}
+
 function docx_page_breadcrumbs(array $page): array
 {
     $route = (string)($page['route'] ?? '/');
@@ -103,35 +127,66 @@ function docx_page_breadcrumbs(array $page): array
         || str_contains($route, 'ophthalmologist') || str_contains($route, 'treatment') || str_contains($route, 'myopia')) {
         $crumbs[] = ['label' => 'Specialist eye care', 'url' => '/treatments/'];
     }
-    $crumbs[] = ['label' => $h1];
+    $crumbs[] = ['label' => str_replace(['—', '–'], '-', $h1)];
     return $crumbs;
+}
+
+function docx_page_eyebrow(array $page): string
+{
+    $route = (string)($page['route'] ?? '');
+    if ($route === '/') {
+        return 'Cataract and refractive eye care in Noida';
+    }
+    if ($route === '/about-dr-ritu-aurora/') {
+        return 'Professional profile';
+    }
+    if ($route === '/contact-dr-ritu-aurora-noida/') {
+        return 'Contact and appointments';
+    }
+    if ($route === '/second-opinion-eye-surgery-noida/') {
+        return 'Second opinion';
+    }
+    if ($route === '/patient-guides/') {
+        return 'Patient guides and resources';
+    }
+    if (str_starts_with($route, '/patient-guides/')) {
+        return 'Patient guide';
+    }
+    if (in_array($route, ['/privacy/', '/disclaimer/'], true)) {
+        return $route === '/privacy/' ? 'Privacy information' : 'Medical information';
+    }
+    if (str_starts_with($route, '/eye-surgeon-')) {
+        return 'Clinic locations';
+    }
+    if (preg_match('/child|paediatric|pediatric|squint|lazy-eye|myopia/i', $route) === 1) {
+        return "Children's eye care";
+    }
+    if (str_contains($route, 'glaucoma')) {
+        return 'Glaucoma care';
+    }
+    if (str_contains($route, 'dry-eye')) {
+        return 'Dry eye care';
+    }
+    if (preg_match('/lasik|icl|refractive|chashma/i', $route) === 1) {
+        return 'Refractive eye care';
+    }
+    if (preg_match('/cataract|phaco|motiyabind|pco/i', $route) === 1) {
+        return 'Cataract care';
+    }
+    return 'Specialist eye care';
 }
 
 function docx_page_hero_image(array $page): array
 {
     $imageRoot = dirname(__DIR__, 2) . '/public/assets/images/';
-    $specs = is_array($page['images'] ?? null) ? $page['images'] : [];
-    foreach ($specs as $spec) {
-        $file = basename((string)($spec['file'] ?? ''));
-        if ($file !== '' && is_file($imageRoot . $file)) {
-            return [
-                'src' => '/assets/images/' . $file,
-                'alt' => trim((string)($spec['alt'] ?? 'Dr. Ritu Aurora at Vision Plus Eye Centre, Noida')),
-            ];
-        }
-    }
-
     $route = (string)($page['route'] ?? '');
     $h1 = (string)($page['h1'] ?? '');
-    if (preg_match('/child|paediatric|pediatric|school|myopia/i', $route . ' ' . $h1) === 1) {
-        $file = 'paediatric-eye-examination-with-slit-lamp-1793612074388.webp';
-        $alt = 'Paediatric eye examination at Vision Plus Eye Centre, Noida';
+    if (preg_match('/sector-51|gaur-city|greater-noida|contact/i', $route) === 1) {
+        $file = 'professional-eye-clinic-examination-room-1793612074389.webp';
+        $alt = 'Eye examination room at Vision Plus Eye Centre, Noida';
     } elseif (preg_match('/cataract|phaco|glaucoma|squint|pterygium|lasik|icl|refractive|dry-eye|eye-checkup/i', $route) === 1) {
         $file = 'ophthalmologist-at-the-slit-lamp-workstation-1793612074387.webp';
-        $alt = 'Ophthalmologist examining a patient at a slit lamp in an eye clinic';
-    } elseif (preg_match('/contact|sector-51|gaur-city|greater-noida|second-opinion/i', $route) === 1) {
-        $file = 'eye-clinic-consultation-with-document-1793612074385.webp';
-        $alt = 'Eye doctor discussing a consultation with a patient at Vision Plus Eye Centre';
+        $alt = 'Dr. Ritu Aurora at a slit-lamp examination workstation';
     } else {
         $file = 'friendly-eye-doctor-in-modern-clinic-1793612074386.webp';
         $alt = 'Dr. Ritu Aurora at Vision Plus Eye Centre, Noida';

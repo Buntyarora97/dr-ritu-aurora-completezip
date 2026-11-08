@@ -143,12 +143,12 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
       <article class="card">
         <h3>Vision Plus Eye Centre</h3>
         <p>Visit the official clinic website for centre information and services.</p>
-        <a href="https://visionplus.net.in/about.php" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre <span aria-hidden="true">↗</span></a>
+        <a href="<?= e(visionplus_tracking_url('https://visionplus.net.in/about.php', 'about')) ?>" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre <span aria-hidden="true">↗</span></a>
       </article>
       <article class="card">
         <h3>Dr. Ritu Aurora at Vision Plus</h3>
         <p>View Dr. Aurora in the official Vision Plus doctors directory and confirm current appointment details with the clinic.</p>
-        <a href="https://visionplus.net.in/doctors.php" target="_blank" rel="noopener noreferrer">Dr. Aurora’s page at Vision Plus <span aria-hidden="true">↗</span></a>
+        <a href="<?= e(visionplus_tracking_url('https://visionplus.net.in/doctors.php', 'about')) ?>" target="_blank" rel="noopener noreferrer">Dr. Aurora’s page at Vision Plus <span aria-hidden="true">↗</span></a>
       </article>
     </div>
   </div>

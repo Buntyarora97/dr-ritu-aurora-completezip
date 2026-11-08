@@ -25,11 +25,10 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
   <p>The application may use an essential session cookie for security and basic site operation. No analytics or advertising tracker is configured in this website code. The hosting provider may process technical access logs as part of operating the service; the clinic must confirm its provider, retention period and any additional services before launch.</p>
 
   <h2>Information shared with Vision Plus</h2>
-  <p>When you follow a booking link, the destination is <a href="https://visionplus.net.in/appointment.php" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre’s appointment system</a>. UTM parameters identify the referral source; this site does not transmit form answers or medical records.</p>
-  <p>Read the <a href="https://visionplus.net.in/privacy.php" target="_blank" rel="noopener noreferrer">Vision Plus privacy policy</a> for how information entered on its website is handled.</p>
+  <p>When you follow a booking link, the destination is <a href="<?= e(visionplus_tracking_url('https://visionplus.net.in/appointment.php', 'privacy-policy')) ?>" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre’s appointment system</a>. UTM parameters identify the referral source; this site does not transmit form answers or medical records.</p>
+  <p>Read the <a href="<?= e(visionplus_tracking_url('https://visionplus.net.in/privacy.php', 'privacy-policy')) ?>" target="_blank" rel="noopener noreferrer">Vision Plus privacy policy</a> for how information entered on its website is handled.</p>
 
   <h2>Your choices and contact</h2>
   <p>For questions about information submitted through Vision Plus, contact the clinic at <a href="mailto:wecare@visionplus.net.in">wecare@visionplus.net.in</a> or call <a href="tel:+918800313134">+91-8800313134</a>.</p>
-  <?php if (!$legalApproved): ?><div class="card" style="border-left:5px solid var(--gold);margin-top:24px"><strong>Legal review pending</strong><p style="margin:8px 0 0">The clinic must confirm data retention, hosting and service providers, cookies, user-rights handling and required notices before this policy is published.</p></div><?php endif; ?>
 </div></section>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

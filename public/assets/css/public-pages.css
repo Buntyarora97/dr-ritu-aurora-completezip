@@ -368,15 +368,67 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
     linear-gradient(116deg, #12345d 0%, #174783 58%, #22578b 100%);
 }
 .faq-directory .lf-hero::after {
-  right: clamp(15px, 7vw, 110px);
-  top: 50%;
-  width: clamp(210px, 28vw, 360px);
-  height: clamp(210px, 28vw, 360px);
-  border: 1px solid rgba(255,255,255,.17);
-  box-shadow: 0 0 0 26px rgba(255,255,255,.035), 0 0 0 62px rgba(237,116,30,.045);
-  transform: translateY(-50%);
+  display: none;
 }
 .faq-directory .lf-hero-inner { z-index: 1; }
+.faq-directory .faq-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(275px, .8fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+.faq-directory .faq-hero-copy { min-width: 0; }
+.faq-directory .faq-hero-visual {
+  position: relative;
+  display: flex;
+  min-height: 410px;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: min(100%, 360px);
+}
+.faq-directory .faq-hero-visual > img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  border: 7px solid rgba(255,255,255,.94);
+  border-radius: 190px 190px 18px 18px;
+  object-fit: cover;
+  object-position: center 35%;
+  box-shadow: 0 24px 58px rgba(5,23,45,.28);
+}
+.faq-directory .faq-hero-visual-card {
+  position: absolute;
+  right: -24px;
+  bottom: 18px;
+  display: grid;
+  width: min(290px, 88%);
+  gap: 9px;
+  padding: 17px 19px;
+  border: 1px solid #dce6ef;
+  border-radius: 14px;
+  background: #fffefa;
+  box-shadow: 0 15px 36px rgba(7,31,57,.2);
+  color: #29445f;
+  font-size: .84rem;
+  line-height: 1.4;
+}
+.faq-directory .faq-hero-visual-label {
+  color: #a95620;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.faq-directory .faq-hero-visual-card strong {
+  margin-bottom: 1px;
+  color: #173b67;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+.faq-directory .faq-hero-visual-card > span:not(.faq-hero-visual-label) {
+  padding-top: 7px;
+  border-top: 1px solid #e8edf2;
+}
 .faq-directory .lf-crumbs {
   margin-bottom: clamp(25px, 4vw, 42px);
   color: #d4e1ee;
@@ -780,6 +832,11 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
     transform: none;
     opacity: .7;
   }
+  .faq-directory .faq-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .faq-directory .faq-hero-visual { justify-self: start; min-height: 225px; width: 100%; justify-content: flex-start; }
+  .faq-directory .faq-hero-visual > img { width: 150px; height: 218px; border-width: 5px; border-radius: 90px 90px 14px 14px; }
+  .faq-directory .faq-hero-visual-card { right: auto; left: 98px; bottom: 0; width: min(248px, calc(100% - 98px)); padding: 13px; gap: 6px; font-size: .75rem; }
+  .faq-directory .faq-hero-visual-card strong { font-size: 1rem; }
   .faq-directory .lf-crumbs { margin-bottom: 25px; }
   .faq-directory .lf-hero h1 { max-width: 100%; font-size: clamp(2.1rem, 10vw, 2.85rem); }
   .faq-directory .lf-intro { font-size: 1rem; }

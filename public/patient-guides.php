@@ -44,11 +44,6 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
         </a>
         <?php endforeach; ?>
       </div>
-      <div class="treatment-review-card guide-review-note">
-        <span class="treatment-review-icon" aria-hidden="true">i</span>
-        <h2>Medical review status</h2>
-        <p>These pages are educational drafts awaiting clinic review. They are not a diagnosis, a personal treatment plan, or confirmation that a specific service is available. Contact the clinic to confirm current services and appointment details.</p>
-      </div>
     </div>
   </section>
 </main>

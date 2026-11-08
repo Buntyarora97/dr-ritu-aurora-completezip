@@ -1,24 +1,28 @@
 <?php
 $footerExplore = [
-  ['label' => 'About Dr. Aurora', 'url' => '/about/'],
+  ['label' => 'About Dr. Aurora', 'url' => '/about-dr-ritu-aurora/'],
   ['label' => 'Qualifications', 'url' => '/qualifications/'],
   ['label' => 'Professional experience', 'url' => '/professional-experience/'],
   ['label' => 'Achievements', 'url' => '/achievements/'],
+  ['label' => 'Cataract surgery', 'url' => '/cataract-surgery-noida/'],
+  ['label' => 'LASIK surgery', 'url' => '/lasik-surgery-noida/'],
   ['label' => 'Specialist topics', 'url' => '/treatments/'],
   ['label' => 'Clinic locations', 'url' => '/locations/'],
 ];
 $footerPatientLinks = [
   ['label' => 'Eye health blog', 'url' => '/blogs/'],
   ['label' => 'Patient guides', 'url' => '/patient-guides/'],
+  ['label' => 'Choosing a cataract surgeon', 'url' => '/patient-guides/how-to-choose-a-cataract-surgeon-noida/'],
+  ['label' => 'LASIK eligibility', 'url' => '/patient-guides/lasik-eligibility-noida/'],
   ['label' => 'Patient resources', 'url' => '/patient-resources/'],
   ['label' => 'FAQs', 'url' => '/faq/'],
-  ['label' => 'Contact', 'url' => '/contact/'],
+  ['label' => 'Contact', 'url' => '/contact-dr-ritu-aurora-noida/'],
 ];
 $footerLegalLinks = [
-  ['label' => 'Privacy policy', 'url' => '/privacy-policy/'],
-  ['label' => 'Medical disclaimer', 'url' => '/medical-disclaimer/'],
+  ['label' => 'Privacy policy', 'url' => '/privacy/'],
+  ['label' => 'Medical disclaimer', 'url' => '/disclaimer/'],
   ['label' => 'Terms of use', 'url' => '/terms/'],
-  ['label' => 'Vision Plus Eye Centre', 'url' => 'https://visionplus.net.in/'],
+  ['label' => 'Vision Plus Eye Centre', 'url' => visionplus_tracking_url('https://visionplus.net.in/', 'footer')],
 ];
 $locs = official_clinic_locations();
 $sitePhone = (string)($locs[0]['phone1'] ?? '');
@@ -80,11 +84,11 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
         <div class="footer-location-list">
         <?php foreach ($locs as $l): ?>
           <article class="footer-location-card">
-            <h4><?= e($l['name']) ?></h4>
-            <address><?= e($l['address']) ?></address>
+             <h4><?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)$l['name']) : (string)$l['name']) ?></h4>
+             <address><?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)$l['address']) : (string)$l['address']) ?></address>
             <div class="footer-hours">
               <span class="footer-hours-label">Centre hours</span>
-              <span><?= e($l['hours_weekday']) ?><br><?= e($l['hours_sunday']) ?></span>
+               <span><?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)$l['hours_weekday']) : (string)$l['hours_weekday']) ?><br><?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)$l['hours_sunday']) : (string)$l['hours_sunday']) ?></span>
             </div>
           </article>
         <?php endforeach; ?>

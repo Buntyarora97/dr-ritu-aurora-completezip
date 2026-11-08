@@ -89,14 +89,31 @@ function official_clinic_locations(): array {
     return $locations;
 }
 
-function visionplus_booking_url(string $campaign = 'doctor-site'): string {
+function visionplus_tracking_url(string $url, string $campaign = 'doctor-site'): string {
     $campaign = preg_replace('/[^a-z0-9_-]/i', '-', trim($campaign)) ?: 'doctor-site';
-    return 'https://visionplus.net.in/appointment.php?' . http_build_query([
-        'doctor' => 'Dr. Ritu Aurora',
-        'utm_source' => 'drrituaurora.com',
-        'utm_medium' => 'referral',
-        'utm_campaign' => $campaign,
-    ]);
+    $parts = parse_url($url);
+    $host = strtolower((string)($parts['host'] ?? ''));
+    if (!in_array($host, ['visionplus.net.in', 'www.visionplus.net.in'], true)) {
+        return $url;
+    }
+    $query = [];
+    if (!empty($parts['query'])) {
+        parse_str((string)$parts['query'], $query);
+    }
+    $query['utm_source'] = 'drrituaurora';
+    $query['utm_medium'] = 'doctor-site';
+    $query['utm_campaign'] = $campaign;
+    $scheme = (string)($parts['scheme'] ?? 'https');
+    $path = (string)($parts['path'] ?? '/');
+    $fragment = isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
+    return $scheme . '://' . $host . $path . '?' . http_build_query($query) . $fragment;
+}
+
+function visionplus_booking_url(string $campaign = 'doctor-site'): string {
+    return visionplus_tracking_url(
+        'https://visionplus.net.in/appointment.php?' . http_build_query(['doctor' => 'Dr. Ritu Aurora']),
+        $campaign
+    );
 }
 
 function blueprint_page_for_path(string $path): ?array {

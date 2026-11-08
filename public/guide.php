@@ -122,11 +122,7 @@ $longForm = [
         ['label' => (string)($guide['clinic'][0] ?? 'Vision Plus information'), 'url' => (string)($guide['clinic'][1] ?? ''), 'external' => true],
     ],
     'faqs' => is_array($guideCopy['faqs'] ?? null) ? $guideCopy['faqs'] : [],
-    'notice' => [
-        'title' => 'This guide is under clinic review',
-        'body' => 'This is an educational draft. Clinic review is pending; it is not individual medical advice.',
-    ],
-    'disclaimer' => 'This guide is general education, is under clinic review and does not diagnose or recommend treatment for an individual. For personal guidance, speak with a qualified eye-care professional.',
+    'disclaimer' => 'This guide is general education. It does not diagnose or recommend treatment for an individual. For personal guidance, speak with a qualified eye-care professional.',
     'cta' => [
         'title' => 'Speak with Vision Plus',
         'body' => 'For guidance about your own eye health, please speak with an eye-care professional.',

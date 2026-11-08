@@ -21,7 +21,11 @@ $lfSafeUrl = static function (string $url, bool $external = false): string {
     if (!$external && str_starts_with($url, '/') && !str_starts_with($url, '//')) {
         return rtrim(APP_URL, '/') . $url;
     }
-    return preg_match('~^https?://~i', $url) ? $url : '';
+    if (!preg_match('~^https?://~i', $url)) {
+        return '';
+    }
+    $campaign = trim(current_path(), '/') ?: 'home';
+    return visionplus_tracking_url($url, $campaign);
 };
 $lfSlug = static function (string $value): string {
     $slug = strtolower(trim((string)preg_replace('/[^a-z0-9]+/i', '-', $value), '-'));

@@ -12,6 +12,7 @@ $blueprintFaqs = seo_blueprint()['faqs'];
 $homeQuestions = array_values(array_filter($blueprintFaqs, static fn(array $faq): bool => str_contains($faq['page'], 'Home')));
 $blueprintPages = seo_blueprint()['pages'];
 $guidePages = seo_blueprint()['guides'];
+$docxRoutes = require dirname(__DIR__) . '/app/data/docx-page-routes.php';
 $approvedHomeQuestions = array_unique(array_map(
     static fn(array $faq): string => strtolower(trim((string)$faq['question'])),
     faqs_for('homepage')
@@ -43,7 +44,12 @@ if ($isFinalHost) {
         foreach (array_keys($guidePages) as $slug) {
             $urls[] = '/patient-guides/' . trim((string)$slug, '/') . '/';
         }
-        if (count($approvedHomeQuestions) >= count($homeQuestions)) { $urls[] = '/'; }
+        foreach ($docxRoutes as $route) {
+            if (!in_array($route, ['/privacy/', '/disclaimer/'], true)) {
+                $urls[] = $route;
+            }
+        }
+        if (count($approvedHomeQuestions) >= count($homeQuestions) || in_array('/', $docxRoutes, true)) { $urls[] = '/'; }
         if (count($approvedFaqQuestions) >= count($blueprintFaqs)) { $urls[] = '/faq/'; }
 
         $conditions = published('eye_conditions');
@@ -82,6 +88,8 @@ if ($isFinalHost) {
         $urls[] = '/privacy-policy/';
         $urls[] = '/medical-disclaimer/';
         $urls[] = '/terms/';
+        $urls[] = '/privacy/';
+        $urls[] = '/disclaimer/';
     }
 }
 $urls = array_values(array_unique($urls));

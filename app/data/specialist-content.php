@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Educational drafts for specialist pages.
+ * Supplementary specialist-page education.
  * Keep these pages noindex until clinic and clinician-specific details are approved.
  */
 return [
@@ -80,7 +80,7 @@ return [
     ],
     'paediatric-cataract-surgery' => [
         'meta_description' => 'White pupil or poor tracking in a baby or child can mean cataract. Dr. Ritu Aurora explains signs, timing of surgery and follow-up for children in Noida.',
-        'intro' => 'A cataract in a baby or child needs assessment by an eye-care professional. Children may not be able to describe blurred vision, so parents’ observations can help start the conversation. The child’s age, examination and visual development affect any recommendation. This page is an educational draft, not a diagnosis or a substitute for a paediatric ophthalmology consultation.',
+        'intro' => 'A cataract in a baby or child needs assessment by an eye-care professional. Children may not be able to describe blurred vision, so parents’ observations can help start the conversation. The child’s age, examination and visual development affect any recommendation. This page offers general information and cannot diagnose a child or replace a paediatric ophthalmology consultation.',
         'sections' => [
             ['heading' => 'Signs parents may notice', 'paragraphs' => [
                 'A caregiver may notice an unusual white or grey pupil reflection, an eye that turns, difficulty fixing on a face or following objects, or a child behaving as though vision differs between sides. These observations have different possible causes and do not confirm cataract. A photograph cannot identify the reason for an unusual reflection.',

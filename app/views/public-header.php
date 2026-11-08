@@ -47,11 +47,11 @@ $standardSeo = [
     ],
     '/blogs' => [
         'meta_title' => 'Eye Health Blog | Dr. Ritu Aurora',
-        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre, published after clinic review.',
+        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre.',
     ],
     '/blog' => [
         'meta_title' => 'Eye Health Blog | Dr. Ritu Aurora',
-        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre, published after clinic review.',
+        'meta_description' => 'Browse eye-health articles and patient education from Dr. Ritu Aurora and Vision Plus Eye Centre.',
     ],
     '/gallery' => [
         'meta_title' => 'Clinic Gallery | Dr. Ritu Aurora',
@@ -133,6 +133,13 @@ foreach ($specialtySlugs as $slug) {
         ];
     }
 }
+$specialtyItems = array_merge($specialtyItems, [
+    ['label' => 'Cataract surgeon in Noida', 'url' => '/cataract-surgery-noida/'],
+    ['label' => 'Complex cataract surgery', 'url' => '/complicated-cataract-surgery-noida/'],
+    ['label' => 'Paediatric ophthalmologist in Noida', 'url' => '/pediatric-ophthalmologist-noida/'],
+    ['label' => 'Refractive surgery consultation', 'url' => '/refractive-surgery-noida/'],
+    ['label' => 'Second opinion for eye surgery', 'url' => '/second-opinion-eye-surgery-noida/'],
+]);
 $treatmentItems = [
     ['label' => 'All treatments', 'url' => '/treatments/'],
     ['label' => 'Cataract care and consultation', 'url' => '/cataract-surgeon-noida/#treatments'],
@@ -142,6 +149,29 @@ foreach (published('treatments') as $treatment) {
         'label' => (string)$treatment['title'],
         'url' => '/treatments/' . (string)$treatment['slug'] . '/',
     ];
+}
+$docxTreatmentItems = [
+    ['Cataract surgery in Noida', '/cataract-surgery-noida/'],
+    ['Phacoemulsification cataract surgery', '/phacoemulsification-surgery-noida/'],
+    ['Complicated cataract surgery', '/complicated-cataract-surgery-noida/'],
+    ['Child cataract surgery', '/child-cataract-surgery-noida/'],
+    ['Multifocal and toric lens cataract surgery', '/multifocal-toric-lens-cataract-surgery-noida/'],
+    ['Motiyabind ka operation', '/motiyabind-ka-operation-noida/'],
+    ['Secondary cataract and PCO laser', '/secondary-cataract-pco-laser-noida/'],
+    ['LASIK surgery in Noida', '/lasik-surgery-noida/'],
+    ['ICL surgery in Noida', '/icl-surgery-noida/'],
+    ['Chashma hatane ka operation', '/chashma-hatane-ka-operation-noida/'],
+    ['Refractive surgery', '/refractive-surgery-noida/'],
+    ['Squint surgery', '/squint-surgery-noida/'],
+    ['Lazy eye treatment', '/lazy-eye-treatment-noida/'],
+    ['Myopia control for children', '/myopia-control-children-noida/'],
+    ['Glaucoma surgery', '/glaucoma-surgery-noida/'],
+    ['Dry eye treatment', '/dry-eye-treatment-noida/'],
+    ['Pterygium surgery', '/pterygium-surgery-noida/'],
+    ['Eye check-up in Noida', '/eye-checkup-noida/'],
+];
+foreach ($docxTreatmentItems as [$label, $url]) {
+    $treatmentItems[] = ['label' => $label, 'url' => $url];
 }
 $diseaseItems = [
     ['label' => 'All eye conditions', 'url' => '/eye-conditions/'],
@@ -170,10 +200,25 @@ foreach ($blueprintNav['guides'] as $slug => $guide) {
         'url' => '/patient-guides/' . $slug . '/',
     ];
 }
+$docxGuideItems = [
+    ['How to choose a cataract surgeon in Noida', '/patient-guides/how-to-choose-a-cataract-surgeon-noida/'],
+    ['Questions to ask before cataract surgery', '/patient-guides/questions-to-ask-before-cataract-surgery/'],
+    ['LASIK eligibility and tests', '/patient-guides/lasik-eligibility-noida/'],
+    ['LASIK vs ICL', '/patient-guides/lasik-vs-icl-noida/'],
+    ['When to have motiyabind surgery', '/patient-guides/motiyabind-kab-karayen/'],
+    ['When a child should see an eye doctor', '/patient-guides/when-to-take-child-to-eye-doctor-noida/'],
+    ['When glaucoma needs surgery', '/patient-guides/when-glaucoma-needs-surgery/'],
+    ['Dry eye after eye surgery', '/patient-guides/dry-eye-after-eye-surgery/'],
+    ['School eye screening and myopia', '/patient-guides/school-eye-screening-and-myopia-noida/'],
+];
+foreach ($docxGuideItems as [$label, $url]) {
+    $guideItems[] = ['label' => $label, 'url' => $url];
+}
 $navDropdowns = [
     ['label' => 'About', 'groups' => [[
         'title' => 'Dr. Ritu Aurora',
         'items' => [
+            ['label' => 'About Dr. Ritu Aurora', 'url' => '/about-dr-ritu-aurora/'],
             ['label' => 'Professional profile', 'url' => '/about/#profile'],
             ['label' => 'Qualifications', 'url' => '/qualifications/'],
             ['label' => 'Professional experience', 'url' => '/professional-experience/'],
@@ -195,8 +240,13 @@ $navDropdowns = [
     ['label' => 'Contact', 'groups' => [[
         'title' => 'Contact & clinic locations',
         'items' => [
+            ['label' => 'Contact Dr. Ritu Aurora', 'url' => '/contact-dr-ritu-aurora-noida/'],
             ['label' => 'Contact the clinic', 'url' => '/contact/'],
             ['label' => 'Clinic locations', 'url' => '/locations/'],
+            ['label' => 'Sector 51, Noida centre', 'url' => '/eye-surgeon-sector-51-noida/'],
+            ['label' => 'Noida Extension and Gaur City', 'url' => '/eye-surgeon-noida-extension-gaur-city/'],
+            ['label' => 'Greater Noida', 'url' => '/eye-surgeon-greater-noida/'],
+            ['label' => 'Second opinion for eye surgery', 'url' => '/second-opinion-eye-surgery-noida/'],
         ],
     ]]],
 ];
@@ -226,7 +276,7 @@ $brandTokens = [
 <meta property="og:description" content="<?= e($pageDesc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="<?= e(($pageHtmlLang ?? 'en-IN') === 'hi-IN' ? 'hi_IN' : 'en_IN') ?>">
+<meta property="og:locale" content="<?= e(str_starts_with((string)($pageHtmlLang ?? 'en-IN'), 'hi') ? 'hi_IN' : 'en_IN') ?>">
 <meta property="og:site_name" content="Dr. Ritu Aurora | Vision Plus Eye Centre">
 <meta property="og:image" content="<?= e($siteOrigin) ?>/assets/images/og-dr-ritu-aurora.jpg">
 <meta property="og:image:alt" content="Dr. Ritu Aurora and Vision Plus Eye Centre">
@@ -243,6 +293,7 @@ $brandTokens = [
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/vision-plus-theme.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/public-pages.css">
 <?php if (!empty($useLongFormStyles)): ?><link rel="stylesheet" href="<?= APP_URL ?>/assets/css/long-form.css"><?php endif; ?>
+<?php if ($isDocxPage): ?><link rel="stylesheet" href="<?= APP_URL ?>/assets/css/docx-pages.css"><?php endif; ?>
 <style>:root{<?= e(implode(';', $brandTokens)) ?>}</style>
 <?php
 $physicianId = $siteOrigin . ($isDocxPage ? '/#ritu' : '/#physician');
@@ -324,7 +375,7 @@ echo jsonld([
       '@id' => $websiteId,
       'url' => $siteOrigin,
       'name' => 'Dr. Ritu Aurora',
-      'inLanguage' => 'en-IN',
+      'inLanguage' => (string)($pageHtmlLang ?? 'en-IN'),
     ],
     [
       '@type' => $isDocxPage ? ['Physician', 'Person'] : 'Physician',
@@ -364,7 +415,7 @@ echo jsonld([
       'url' => $canonical,
       'name' => $pageTitle,
       'description' => $pageDesc,
-      'inLanguage' => 'en-IN',
+      'inLanguage' => (string)($pageHtmlLang ?? 'en-IN'),
       'isPartOf' => ['@id' => $websiteId],
       'mainEntity' => $pageMainEntity,
        ...($pageMedicalTopic ? ['about' => $pageMedicalTopic] : []),
@@ -474,7 +525,7 @@ if ($path !== '/') {
     <div class="ts-brand"><strong><?= e($doc['full_name'] ?? 'Dr. Ritu Aurora') ?></strong> · Cataract &amp; Refractive Consultant</div>
     <div class="ts-right">
       <?php if ($sitePhone): ?><span><a href="tel:<?= e($telPhone) ?>"><?= e($sitePhone) ?></a></span><?php endif; ?>
-      <span>Sector 51 hours: <?= e($verifiedLocations[0]['hours_weekday'] ?? '') ?> · <?= e($verifiedLocations[0]['hours_sunday'] ?? '') ?></span>
+      <span>Sector 51 hours: <?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)($verifiedLocations[0]['hours_weekday'] ?? '')) : (string)($verifiedLocations[0]['hours_weekday'] ?? '')) ?> · <?= e($isDocxPage ? str_replace(['—', '–'], '-', (string)($verifiedLocations[0]['hours_sunday'] ?? '')) : (string)($verifiedLocations[0]['hours_sunday'] ?? '')) ?></span>
     </div>
   </div>
 </div>

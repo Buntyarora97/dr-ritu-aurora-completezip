@@ -212,7 +212,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
         <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
           <a class="btn btn-primary btn-sm" href="tel:<?= e(preg_replace('/[^0-9+]/','',$l['phone1'])) ?>">Call Clinic</a>
           <?php if ($l['map_link']): ?><a class="btn btn-outline btn-sm" href="<?= e($l['map_link']) ?>" target="_blank" rel="noopener">Directions</a><?php endif; ?>
-          <a class="btn btn-outline btn-sm" href="https://visionplus.net.in/contact.php#locations" target="_blank" rel="noopener noreferrer">Clinic details</a>
+          <a class="btn btn-outline btn-sm" href="<?= e(visionplus_tracking_url('https://visionplus.net.in/contact.php#locations', 'home-location')) ?>" target="_blank" rel="noopener noreferrer">Clinic details</a>
           <a class="btn btn-outline btn-sm" href="<?= e(visionplus_booking_url('home-location')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="home-location">Book</a>
         </div>
       </div>

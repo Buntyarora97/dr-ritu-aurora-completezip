@@ -21,9 +21,8 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
 <h2>Advice</h2>
 <p>Always seek the advice of a qualified ophthalmologist with any questions you may have regarding a medical condition. Never disregard professional medical advice because of something you have read on this website.</p>
 <h2>Review and update policy</h2>
-<p>Clinical information must be reviewed by an authorised medical reviewer before publication and updated when the underlying guidance or clinic services change. The clinic must approve the reviewer name and review date shown on each page.</p>
+<p>Eye conditions can look alike and need different treatment. No web page can tell which condition you have. Do not start, stop or change treatment based on this site. For personal advice, arrange an examination with a qualified eye-care professional.</p>
 <h2>Advertising-rule statement</h2>
 <p>This website is informational and does not guarantee outcomes, promise that a procedure is suitable for you, or replace a personal consultation. Treatment availability and suitability must be confirmed by the clinic and treating clinician.</p>
-<?php if (!$legalApproved): ?><div class="card" style="border-left:5px solid var(--gold);margin-top:24px"><strong>Legal review pending</strong><p style="margin:8px 0 0">The clinic must approve emergency wording, review dates and applicable advertising language before launch.</p></div><?php endif; ?>
 </div></section>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

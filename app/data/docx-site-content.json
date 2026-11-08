@@ -1271,8 +1271,8 @@
           "ordered": false,
           "items": [
             "Information you give us. If you call, WhatsApp or email the appointment desk, we receive your name, phone number, email address and the details you choose to share about your eye problem.",
-            "Information collected automatically. Like most sites, this one records technical data such as your device type, browser, pages visited and approximate location, to understand how the site is used.",
-            "Cookies. The site may use cookies and similar tools for basic functions and anonymous statistics. You can block or delete cookies in your browser settings, though some features may not work."
+            "Information collected automatically. The web host may process technical access data such as your browser, pages requested and IP address to operate and secure the website.",
+            "Cookies and technical data. The public website does not currently load an analytics or advertising tracker. Staff sign-in may use an essential session cookie. The hosting provider may process technical access logs, such as browser type and pages requested, to operate and secure the service. Vision Plus appointment booking runs on a separate website and handles information entered there under its own privacy policy."
           ]
         },
         {
@@ -1360,7 +1360,7 @@
       "primaryKeyword": "dr ritu aurora disclaimer",
       "secondaryKeywords": "medical disclaimer eye surgeon noida; drrituaurora.com disclaimer",
       "schemaRequirements": "WebPage, BreadcrumbList.",
-      "lengthSpec": "Target 400   |   Delivered about 344 words",
+      "lengthSpec": "Target 400 | Delivered about 400 words",
       "developerNotes": "Footer link on every page; keep out of the main navigation.",
       "faqRationale": "1. Not applicable, legal page without FAQs.",
       "internalLinksOut": [
@@ -1398,6 +1398,10 @@
         {
           "type": "paragraph",
           "text": "Eye conditions can look alike and need different treatment. No web page can tell which one you have. Please do not start, stop or change any treatment based on this site. Book a comprehensive eye check-up (/eye-checkup-noida/) or a second opinion (/second-opinion-eye-surgery-noida/) if you are unsure."
+        },
+        {
+          "type": "paragraph",
+          "text": "An eye-care professional may need to review your history, examine the eye and interpret test results before recommending a next step. The same symptom can have different causes, and the same condition can need different approaches. Do not use information about another person’s care as a treatment plan for yourself. If a clinician who has examined you gives different advice, follow up with that clinician or seek an in-person second opinion. Links to external sites are provided for convenience; their owners control their content and privacy practices."
         },
         {
           "type": "heading",
@@ -1449,7 +1453,7 @@
     {
       "pageNo": 7,
       "route": "/cataract-surgery-noida/",
-      "metaTitle": "Cataract Surgeon in Noida | Dr. Ritu Aurora",
+      "metaTitle": "Cataract Surgery in Noida | Dr. Ritu Aurora",
       "metaDescription": "Cataract surgeon in Noida: Dr. Ritu Aurora, phaco since 1997, 50,000+ surgeries. Case planning, lens choice and honest risks. Book at Vision Plus.",
       "h1": "Cataract Surgeon in Noida: Dr. Ritu Aurora",
       "canonical": "https://drrituaurora.com/cataract-surgery-noida/",
@@ -3389,7 +3393,7 @@
       "nodes": [
         {
           "type": "paragraph",
-          "text": "ध्यान दें: यह डॉ. ऋतु ऑरोरा (Aurora) हैं, MBBS और MS मौलाना आज़ाद मेडिकल कॉलेज, नई दिल्ली से। \"डॉ. ऋतु अरोड़ा (Arora)\" एक अलग डॉक्टर हैं, जो अन्य अस्पतालों की वेबसाइट पर दिखती हैं।"
+          "text": "ध्यान दें: यह डॉ. ऋतु ऑरोरा (Aurora) हैं, MBBS और MS मौलाना आज़ाद मेडिकल कॉलेज, नई दिल्ली से। \"डॉ. ऋतु ऑरोरा (Arora)\" एक अलग डॉक्टर हैं, जो अन्य अस्पतालों की वेबसाइट पर दिखती हैं।"
         },
         {
           "type": "paragraph",
@@ -5301,7 +5305,7 @@
     {
       "pageNo": 17,
       "route": "/refractive-surgery-noida/",
-      "metaTitle": "Refractive Surgeon in Noida | Dr. Ritu Aurora",
+      "metaTitle": "Refractive Surgery in Noida | Dr. Ritu Aurora",
       "metaDescription": "Refractive surgeon in Noida: LASIK or ICL by power and cornea, how Dr. Ritu Aurora decides, eligibility and outcomes. Book via Vision Plus.",
       "h1": "Refractive Surgeon in Noida: Dr. Ritu Aurora",
       "canonical": "https://drrituaurora.com/refractive-surgery-noida/",
@@ -10856,7 +10860,7 @@
       "pageNo": 34,
       "route": "/patient-guides/motiyabind-kab-karayen/",
       "metaTitle": "Motiyabind Ka Operation Kab Karana Chahiye | Noida",
-      "metaDescription": "मोतियाबिंद का ऑपरेशन कब कराना चाहिए? कब रुकें, कब न रुकें। डॉ. ऋतु अरोड़ा, 50,000+ फेको सर्जरी, नोएडा। अपॉइंटमेंट: 8800313134",
+      "metaDescription": "मोतियाबिंद का ऑपरेशन कब कराना चाहिए? कब रुकें, कब न रुकें। डॉ. ऋतु ऑरोरा, 50,000+ फेको सर्जरी, नोएडा। अपॉइंटमेंट: 8800313134",
       "h1": "मोतियाबिंद का ऑपरेशन कब कराना चाहिए?",
       "canonical": "https://drrituaurora.com/patient-guides/motiyabind-kab-karayen/",
       "pageType": "guide / Tier 2   |   New page",
@@ -10913,7 +10917,7 @@
         },
         {
           "file": "dr-ritu-aurora-motiyabind-jaanch.webp",
-          "alt": "डॉ. ऋतु अरोड़ा विज़न प्लस आई सेंटर, सेक्टर 51 नोएडा में मरीज़ की आँख की जाँच करते हुए",
+          "alt": "डॉ. ऋतु ऑरोरा विज़न प्लस आई सेंटर, सेक्टर 51 नोएडा में मरीज़ की आँख की जाँच करते हुए",
           "placement": "top |"
         },
         {
@@ -10927,7 +10931,7 @@
       "nodes": [
         {
           "type": "paragraph",
-          "text": "मोतियाबिंद का ऑपरेशन तब कराना चाहिए जब धुंधली नज़र आपके रोज़ के कामों में रुकावट डालने लगे, जैसे रात में गाड़ी चलाना, पढ़ना, मोबाइल देखना, चेहरे पहचानना या सीढ़ियाँ उतरना। इसके लिए मोतियाबिंद के \"पकने\" का इंतज़ार करना ज़रूरी नहीं है। यह पुरानी धारणा है, जो आज की फेको तकनीक में सही नहीं बैठती। यह लेख डॉ. ऋतु अरोड़ा ने लिखा है, जो नोएडा और दिल्ली में 30 वर्ष से अधिक समय से सर्जरी कर रही हैं और 50,000 से अधिक फेको ऑपरेशन कर चुकी हैं।"
+          "text": "मोतियाबिंद का ऑपरेशन तब कराना चाहिए जब धुंधली नज़र आपके रोज़ के कामों में रुकावट डालने लगे, जैसे रात में गाड़ी चलाना, पढ़ना, मोबाइल देखना, चेहरे पहचानना या सीढ़ियाँ उतरना। इसके लिए मोतियाबिंद के \"पकने\" का इंतज़ार करना ज़रूरी नहीं है। यह पुरानी धारणा है, जो आज की फेको तकनीक में सही नहीं बैठती। यह लेख डॉ. ऋतु ऑरोरा ने लिखा है, जो नोएडा और दिल्ली में 30 वर्ष से अधिक समय से सर्जरी कर रही हैं और 50,000 से अधिक फेको ऑपरेशन कर चुकी हैं।"
         },
         {
           "type": "heading",
@@ -11020,7 +11024,7 @@
         },
         {
           "type": "paragraph",
-          "text": "सिर्फ़ \"मोतियाबिंद है\" देखकर ऑपरेशन तय नहीं होता। पहले आँख की पुतली फैलाकर रेटिना की जाँच, लेंस की ताक़त नापने के लिए स्कैन, आँख का प्रेशर, कॉर्निया की जाँच और सूखी आँख की जाँच होती है। शुगर और BP की जानकारी भी ली जाती है। नोएडा में मधुमेह के मरीज़ ज़्यादा हैं, इसलिए रेटिना की जाँच ख़ास तौर पर ज़रूरी है। रेटिना की समस्या हो तो वह डॉ. अजय अरोड़ा, रेटिना विशेषज्ञ के पास भेजी जाती है। ऑपरेशन से पहले पूछने लायक सवाल आप ऑपरेशन से पहले पूछने वाले 12 सवाल (/patient-guides/questions-to-ask-before-cataract-surgery/) में देख सकते हैं।"
+          "text": "सिर्फ़ \"मोतियाबिंद है\" देखकर ऑपरेशन तय नहीं होता। पहले आँख की पुतली फैलाकर रेटिना की जाँच, लेंस की ताक़त नापने के लिए स्कैन, आँख का प्रेशर, कॉर्निया की जाँच और सूखी आँख की जाँच होती है। शुगर और BP की जानकारी भी ली जाती है। नोएडा में मधुमेह के मरीज़ ज़्यादा हैं, इसलिए रेटिना की जाँच ख़ास तौर पर ज़रूरी है। रेटिना की समस्या हो तो वह डॉ. अजय ऑरोरा, रेटिना विशेषज्ञ के पास भेजी जाती है। ऑपरेशन से पहले पूछने लायक सवाल आप ऑपरेशन से पहले पूछने वाले 12 सवाल (/patient-guides/questions-to-ask-before-cataract-surgery/) में देख सकते हैं।"
         },
         {
           "type": "heading",
@@ -11038,7 +11042,7 @@
         },
         {
           "type": "paragraph",
-          "text": "अगर आँख में पहले चोट या ऑपरेशन हुआ हो, पुतली छोटी हो, मोतियाबिंद बहुत सफ़ेद या कड़ा हो, यूवाइटिस हो, या बच्चे की आँख हो, तो अनुभवी सर्जन चुनें। डॉ. ऋतु अरोड़ा जटिल और बच्चों के मोतियाबिंद के लिए जानी जाती हैं। देखें जटिल मोतियाबिंद सर्जरी (/complicated-cataract-surgery-noida/) और सर्जन कैसे चुनें (/patient-guides/how-to-choose-a-cataract-surgeon-noida/)।"
+          "text": "अगर आँख में पहले चोट या ऑपरेशन हुआ हो, पुतली छोटी हो, मोतियाबिंद बहुत सफ़ेद या कड़ा हो, यूवाइटिस हो, या बच्चे की आँख हो, तो अनुभवी सर्जन चुनें। डॉ. ऋतु ऑरोरा जटिल और बच्चों के मोतियाबिंद के लिए जानी जाती हैं। देखें जटिल मोतियाबिंद सर्जरी (/complicated-cataract-surgery-noida/) और सर्जन कैसे चुनें (/patient-guides/how-to-choose-a-cataract-surgeon-noida/)।"
         },
         {
           "type": "heading",
@@ -11052,7 +11056,7 @@
         },
         {
           "type": "paragraph",
-          "text": "जब धुंधली नज़र आपके रोज़ के काम, जैसे ड्राइविंग, पढ़ना, मोबाइल या सीढ़ियाँ चढ़ना, मुश्किल कर दे, तब ऑपरेशन कराना चाहिए। मोतियाबिंद के पकने का इंतज़ार ज़रूरी नहीं। डॉ. ऋतु अरोड़ा, विज़न प्लस आई सेंटर, नोएडा में जाँच के बाद आपकी आँख के हिसाब से सही समय बताती हैं।"
+          "text": "जब धुंधली नज़र आपके रोज़ के काम, जैसे ड्राइविंग, पढ़ना, मोबाइल या सीढ़ियाँ चढ़ना, मुश्किल कर दे, तब ऑपरेशन कराना चाहिए। मोतियाबिंद के पकने का इंतज़ार ज़रूरी नहीं। डॉ. ऋतु ऑरोरा, विज़न प्लस आई सेंटर, नोएडा में जाँच के बाद आपकी आँख के हिसाब से सही समय बताती हैं।"
         },
         {
           "type": "heading",
@@ -11079,7 +11083,7 @@
         },
         {
           "type": "paragraph",
-          "text": "ज़्यादातर मरीज़ों को ऑपरेशन के दौरान दर्द नहीं होता, क्योंकि आँख सुन्न की जाती है। हल्का दबाव या रोशनी महसूस हो सकती है, और बाद में कुछ घंटों तक चुभन या किरकिरी लग सकती है। डॉ. अरोड़ा ऑपरेशन से पहले पूरी प्रक्रिया समझाती हैं, ताकि आप तैयार रहें। सुरक्षित होने की गारंटी कोई सर्जन नहीं दे सकता, पर अनुभवी हाथों में जोखिम कम रहता है।"
+          "text": "ज़्यादातर मरीज़ों को ऑपरेशन के दौरान दर्द नहीं होता, क्योंकि आँख सुन्न की जाती है। हल्का दबाव या रोशनी महसूस हो सकती है, और बाद में कुछ घंटों तक चुभन या किरकिरी लग सकती है। डॉ. ऑरोरा ऑपरेशन से पहले पूरी प्रक्रिया समझाती हैं, ताकि आप तैयार रहें। सुरक्षित होने की गारंटी कोई सर्जन नहीं दे सकता, पर अनुभवी हाथों में जोखिम कम रहता है।"
         },
         {
           "type": "heading",
@@ -11106,7 +11110,7 @@
         },
         {
           "type": "paragraph",
-          "text": "डॉ. ऋतु अरोड़ा से मिलने के लिए विज़न प्लस आई सेंटर के अपॉइंटमेंट डेस्क पर कॉल या WhatsApp करें: +91 8800313134। आँखों की सर्जरी की सलाह के लिए +91 9717417417। ईमेल: wecare@visionplus.net.in। अंग्रेज़ी में पढ़ें: cataract surgery in Noida (/cataract-surgery-noida/), phacoemulsification (/phacoemulsification-surgery-noida/), मोतियाबिंद का ऑपरेशन नोएडा (/motiyabind-ka-operation-noida/), second opinion (/second-opinion-eye-surgery-noida/), सभी गाइड (/patient-guides/) और संपर्क (/contact-dr-ritu-aurora-noida/)।"
+          "text": "डॉ. ऋतु ऑरोरा से मिलने के लिए विज़न प्लस आई सेंटर के अपॉइंटमेंट डेस्क पर कॉल या WhatsApp करें: +91 8800313134। आँखों की सर्जरी की सलाह के लिए +91 9717417417। ईमेल: wecare@visionplus.net.in। अंग्रेज़ी में पढ़ें: cataract surgery in Noida (/cataract-surgery-noida/), phacoemulsification (/phacoemulsification-surgery-noida/), मोतियाबिंद का ऑपरेशन नोएडा (/motiyabind-ka-operation-noida/), second opinion (/second-opinion-eye-surgery-noida/), सभी गाइड (/patient-guides/) और संपर्क (/contact-dr-ritu-aurora-noida/)।"
         },
         {
           "type": "paragraph",

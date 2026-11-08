@@ -96,7 +96,7 @@ foreach (($page['external'] ?? []) as $label => $url) {
 }
 $longForm = [
     'title' => (string)$page['h1'],
-    'intro' => (string)($page['intro'] ?? 'This specialist topic page is an educational draft under clinic review. Contact the clinic for current services and personalised guidance.'),
+    'intro' => (string)($page['intro'] ?? ''),
     'breadcrumbs' => [
         ['label' => 'Home', 'url' => '/'],
         ['label' => 'Specialist topics', 'url' => '/treatments/'],
@@ -105,11 +105,7 @@ $longForm = [
     'sections' => $pageSections,
     'related' => $longFormRelated,
     'faqs' => is_array($page['faqs'] ?? null) ? $page['faqs'] : [],
-    'notice' => [
-        'title' => 'This information is under clinic review',
-        'body' => 'This educational draft does not confirm doctor-specific services or a personal care plan. Contact Vision Plus for current availability and clinic details.',
-    ],
-    'disclaimer' => (string)($page['disclaimer'] ?? 'General education only; not a diagnosis or personal medical advice. Clinic-specific and clinician-specific details require verification before publication.'),
+    'disclaimer' => (string)($page['disclaimer'] ?? 'General education only; not a diagnosis or personal medical advice. Treatment decisions require an examination and discussion with a qualified eye-care professional.'),
     'cta' => [
         'title' => 'Book through Vision Plus',
         'body' => 'Dr. Aurora’s clinic availability is confirmed by the Vision Plus appointment team.',

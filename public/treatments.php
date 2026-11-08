@@ -102,8 +102,8 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       </div>
       <aside class="treatment-review-card">
         <span class="treatment-review-icon" aria-hidden="true">i</span>
-        <h2>Availability is confirmed by the clinic</h2>
-        <p>Some treatment details are still under clinical review. Ask the Vision Plus team to confirm the provider, location, current options, fees and what to bring before you travel or make a decision.</p>
+        <h2>Confirm the right service before you visit</h2>
+        <p>The appropriate service, clinician, centre and treatment options depend on an examination. Contact Vision Plus to confirm current availability, preparation instructions and fees before you travel.</p>
         <a href="<?= APP_URL ?>/contact/">Contact Vision Plus <span aria-hidden="true">→</span></a>
       </aside>
     </div>
@@ -223,9 +223,9 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
           <h2>Ask Vision Plus for current cost details</h2>
           <p>Fees, inclusions and available payment or insurance information can change and may depend on the assessment and chosen care plan. This website does not publish treatment prices. Request a current, itemised estimate from Vision Plus before making a financial decision.</p>
         </div>
-        <a class="btn btn-primary" href="https://visionplus.net.in/" target="_blank" rel="noopener noreferrer">Visit Vision Plus</a>
+        <a class="btn btn-primary" href="<?= e(visionplus_tracking_url('https://visionplus.net.in/', 'treatments')) ?>" target="_blank" rel="noopener noreferrer">Visit Vision Plus</a>
       </div>
-      <p class="treatment-disclaimer">This page is for general education, is not a diagnosis or treatment recommendation, and is not an emergency service. Information and service availability require confirmation by the clinic and your treating eye-care professional. The page remains under clinical review.</p>
+      <p class="treatment-disclaimer">This page is for general education, is not a diagnosis or treatment recommendation, and is not an emergency service. Confirm service availability and treatment suitability with the clinic and your treating eye-care professional.</p>
     </div>
   </section>
 

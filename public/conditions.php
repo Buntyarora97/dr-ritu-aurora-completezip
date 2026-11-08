@@ -96,8 +96,8 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
       </div>
       <aside class="treatment-review-card">
         <span class="treatment-review-icon" aria-hidden="true">i</span>
-        <h2>Condition-specific copy is under review</h2>
-        <p>Clinic approval and source checks are required before detailed condition advice is published. Contact the clinic for current appointment information; seek urgent care for sudden or severe symptoms.</p>
+        <h2>Use this guide to prepare for an eye examination</h2>
+        <p>These pages explain common eye conditions in general terms. They cannot diagnose your symptoms or replace an examination. Sudden loss of vision, severe eye pain, injury or chemical exposure needs urgent medical care.</p>
         <a href="<?= APP_URL ?>/contact/">Contact Vision Plus <span aria-hidden="true">→</span></a>
       </aside>
     </div>
@@ -213,9 +213,9 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
           <h2>Confirm details directly with Vision Plus</h2>
           <p>This library does not confirm that a particular test or treatment is offered at a centre, nor does it publish fees. Contact the clinic for current service availability, the clinician’s schedule, location, preparation instructions and an up-to-date estimate where relevant.</p>
         </div>
-        <a class="btn btn-primary" href="https://visionplus.net.in/" target="_blank" rel="noopener noreferrer">Visit Vision Plus</a>
+        <a class="btn btn-primary" href="<?= e(visionplus_tracking_url('https://visionplus.net.in/', 'eye-conditions')) ?>" target="_blank" rel="noopener noreferrer">Visit Vision Plus</a>
       </div>
-      <p class="treatment-disclaimer">The information on this page is general education, not a diagnosis or personal treatment advice. Condition-specific content is under clinical review. This website is not an emergency service.</p>
+      <p class="treatment-disclaimer">The information on this page is general education, not a diagnosis or personal treatment advice. This website is not an emergency service.</p>
     </div>
   </section>
 

@@ -264,7 +264,7 @@ return [
             ]],
             ['heading' => 'Cataract and lens education', 'paragraphs' => [
                 'Cataract education can help viewers learn terms such as natural lens, intraocular lens and phacoemulsification. A responsible explanation should describe that assessment and lens choices depend on individual eye measurements, health and visual goals, without promising a particular result.',
-                'For written information, see the patient guide on choosing a cataract surgeon and the guide comparing phaco with small-incision approaches. These pages are educational drafts under review; contact Vision Plus to confirm current services and appointment details.',
+                'For written information, see the patient guide on choosing a cataract surgeon and the guide comparing phaco with small-incision approaches. The guides explain treatment terms and questions to discuss; contact Vision Plus to confirm current services and appointment details.',
             ]],
             ['heading' => 'Children’s vision and myopia topics', 'paragraphs' => [
                 'For children, videos should help caregivers understand why a child may need an age-appropriate assessment and what observations to share. They should not diagnose a child from a photograph or recommend a medicine, glasses product or schedule without a qualified examination.',
