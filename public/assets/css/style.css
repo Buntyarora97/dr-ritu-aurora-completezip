@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
-
 :root {
   --navy: #0b2a44;
   --teal: #0e6b6a;
@@ -20,8 +18,8 @@
   --shadow: 0 18px 44px rgba(11, 42, 68, .10);
   --shadow-sm: 0 6px 22px rgba(11, 42, 68, .055);
   --maxw: 1180px;
-  --font: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Libre Baskerville', Georgia, serif;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }

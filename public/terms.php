@@ -17,6 +17,6 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
   <h2>External links</h2>
   <p>Links to external sites are provided for convenience. The clinic does not control the content or privacy practices of third-party sites.</p>
   <h2>Contact</h2>
-  <p>For questions about this website, use the <a href="<?= APP_URL ?>/contact.php">contact form</a>.</p>
+  <p>For questions about this website, use the <a href="<?= APP_URL ?>/contact/">contact page</a>.</p>
 </div></section>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

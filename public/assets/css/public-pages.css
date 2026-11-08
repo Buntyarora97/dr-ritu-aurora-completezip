@@ -19,12 +19,7 @@ body:not(:has(.vp-home)) .page-hero {
     linear-gradient(118deg, #12345d 0%, #174783 62%, #225a91 100%);
 }
 body:not(:has(.vp-home)) .page-hero::after {
-  right: 6%;
-  top: 50%;
-  width: clamp(170px, 23vw, 300px);
-  height: clamp(170px, 23vw, 300px);
-  border-color: rgba(255,255,255,.13);
-  transform: translateY(-50%);
+  display: none;
 }
 body:not(:has(.vp-home)) .page-hero .container { position: relative; z-index: 1; }
 body:not(:has(.vp-home)) .page-hero h1 {
@@ -313,7 +308,6 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
 }
 @media (max-width: 640px) {
   body:not(:has(.vp-home)) .page-hero { padding: 40px 0 45px; }
-  body:not(:has(.vp-home)) .page-hero::after { right: -90px; top: 10%; transform: none; opacity: .65; }
   body:not(:has(.vp-home)) .page-hero h1 { max-width: 100%; font-size: clamp(1.95rem, 9vw, 2.65rem); }
   body:not(:has(.vp-home)) .section { padding-top: 58px; padding-bottom: 58px; }
   body:not(:has(.vp-home)) .content-body { padding: 23px 20px; }

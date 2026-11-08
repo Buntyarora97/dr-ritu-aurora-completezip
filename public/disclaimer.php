@@ -5,10 +5,8 @@ require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 $legalApproved = setting('legal_content_approved') === '1';
 $pageNoindex = !$legalApproved;
-$seoTitle = $legalApproved ? 'Medical Disclaimer | Dr. Ritu Aurora' : 'Medical disclaimer review draft | Dr. Ritu Aurora';
-$seoDescription = $legalApproved
-    ? 'Information on this website is educational and does not replace a consultation. Read the full medical disclaimer and review policy.'
-    : 'Educational-use and emergency information. Clinic and legal review is required before publication.';
+$seoTitle = 'Medical Disclaimer | Dr. Ritu Aurora';
+$seoDescription = 'Information on this website is educational and does not replace a consultation. Read the full medical disclaimer and review policy.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container"><h1>Medical Disclaimer</h1><p>Important information about the content on this website.</p></div></section>

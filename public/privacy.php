@@ -5,10 +5,8 @@ require_once dirname(__DIR__) . '/app/config/db.php';
 require_once dirname(__DIR__) . '/app/core/functions.php';
 $legalApproved = setting('legal_content_approved') === '1';
 $pageNoindex = !$legalApproved;
-$seoTitle = $legalApproved ? 'Privacy Policy | Dr. Ritu Aurora' : 'Privacy policy review draft | Dr. Ritu Aurora';
-$seoDescription = $legalApproved
-    ? 'How this website collects and uses your information, including appointment enquiries submitted to Vision Plus Eye Centre.'
-    : 'Privacy information for this website; clinic and legal review is required before publication.';
+$seoTitle = 'Privacy Policy | Dr. Ritu Aurora';
+$seoDescription = 'How this website collects and uses your information, including appointment enquiries submitted to Vision Plus Eye Centre.';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 ?>
 <section class="page-hero"><div class="container">

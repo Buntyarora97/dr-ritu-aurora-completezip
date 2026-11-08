@@ -95,6 +95,11 @@ $siteOrigin = site_origin();
 $pageTitle = $seoTitle ?? ($meta['meta_title'] ?? ($doc['meta_title'] ?? 'Dr. Ritu Aurora | Vision Plus Eye Centre, Noida'));
 $pageDesc  = $seoDescription ?? ($meta['meta_description'] ?? 'Dr. Ritu Aurora at Vision Plus Eye Centre, Noida. Book a consultation through the clinic appointment system.');
 $canonicalPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
+if (rtrim($path, '/') === '/conditions') {
+    $canonicalPath = '/eye-conditions/';
+} elseif (rtrim($path, '/') === '/blog') {
+    $canonicalPath = '/blogs/';
+}
 $canonical = $siteOrigin . $canonicalPath;
 $verifiedLocations = official_clinic_locations();
 $sitePhone = (string)($verifiedLocations[0]['phone1'] ?? '');

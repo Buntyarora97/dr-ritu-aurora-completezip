@@ -20,7 +20,19 @@ foreach ($docxNodes as $node) {
     }
 }
 $docxHasToc = $docxRoute !== '/' && $docxRoute !== '/patient-guides/' && count($docxHeadings) >= 4;
-$docxRelated = is_array($docxPage['internalLinksOut'] ?? null) ? $docxPage['internalLinksOut'] : [];
+$docxSourceLinks = is_array($docxPage['internalLinksOut'] ?? null) ? $docxPage['internalLinksOut'] : [];
+$docxLinkLabels = [];
+foreach ($docxSourceLinks as $sourceLink) {
+    if (!isset($sourceLink['label'], $sourceLink['url'])) {
+        continue;
+    }
+    $sourceUrl = trim((string)$sourceLink['url']);
+    $sourceLabel = trim((string)$sourceLink['label']);
+    if ($sourceUrl !== '' && $sourceLabel !== '') {
+        $docxLinkLabels[rtrim($sourceUrl, '.,;:!?')] = $sourceLabel;
+    }
+}
+$docxRelated = $docxSourceLinks;
 $docxRelated = array_values(array_filter($docxRelated, static function (array $link): bool {
     return isset($link['label'], $link['url'])
         && str_starts_with((string)$link['url'], '/')
@@ -30,64 +42,126 @@ $docxRelated = array_slice($docxRelated, 0, 8);
 
 $docxVisionLinks = 0;
 $docxRetinaLinks = 0;
-$docxRenderText = static function (string $value) use ($docxBaseUrl, &$docxVisionLinks, &$docxRetinaLinks): string {
+$docxRenderText = static function (string $value) use ($docxBaseUrl, $docxLinkLabels, &$docxVisionLinks, &$docxRetinaLinks): string {
     $value = str_replace(['—', '–'], '-', $value);
-    $pattern = '~\((/[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)|https?://[^\s<>()]+|mailto:[^\s<>()]+|tel:\+?[0-9() -]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}~iu';
+    $pattern = '~(\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)|\((?:https?://[^\s<>()]+)\)|https?://[^\s<>()]+|mailto:[^\s<>()]+|tel:\+?[0-9() -]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})~iu';
     $parts = preg_split($pattern, $value, -1, PREG_SPLIT_DELIM_CAPTURE);
     if (!is_array($parts)) {
         return e($value);
     }
-    $out = '';
-    foreach ($parts as $part) {
-        if ($part === '') {
-            continue;
+    $linkText = static function (
+        string $prefix,
+        string $suffix,
+        string $sourceKey,
+        string $href,
+        string $fallbackLabel,
+        bool $stripParens = false,
+        bool $external = false
+    ) use ($docxLinkLabels): string {
+        if ($stripParens) {
+            $prefix = preg_replace('/\s*\($/u', '', $prefix) ?? $prefix;
+            $suffix = preg_replace('/^\)/u', '', $suffix) ?? $suffix;
         }
-        if (preg_match('~^\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)$~i', $part) === 1) {
-            $path = trim(substr($part, 1, -1));
-            $out .= '(<a href="' . e($docxBaseUrl . $path) . '">related page</a>)';
-            continue;
+        if (preg_match('/\[([^\[\]]+)\]\s*$/u', $prefix, $bracketMatch, PREG_OFFSET_CAPTURE) === 1) {
+            $label = (string)$bracketMatch[1][0];
+            $labelOffset = (int)$bracketMatch[1][1];
+            $before = substr($prefix, 0, max(0, $labelOffset - 1));
+            $after = substr($prefix, $labelOffset + strlen($label) + 1);
+            $link = '<a href="' . e($href) . '"' . ($external ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . e($label) . '</a>';
+            return e($before) . $link . e($after . $suffix);
         }
-        if (preg_match('~^https?://~i', $part) === 1) {
-            $url = rtrim($part, '.,;:!?');
-            $suffix = substr($part, strlen($url));
-            $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?? ''));
-            $path = (string)(parse_url($url, PHP_URL_PATH) ?? '/');
-            if (in_array($host, ['drrituaurora.com', 'www.drrituaurora.com'], true)) {
-                $out .= '<a href="' . e($docxBaseUrl . $path) . '">related page</a>' . e($suffix);
-            } elseif (str_contains($host, 'visionplus.net.in')) {
-                if ($docxVisionLinks < 2) {
-                    $docxVisionLinks++;
-                    $campaign = trim($docxRoute, '/') ?: 'home';
-                    $out .= '<a href="' . e(visionplus_tracking_url($url, $campaign)) . '" target="_blank" rel="noopener noreferrer">Vision Plus Eye Centre</a>' . e($suffix);
-                } else {
-                    $out .= e('Vision Plus Eye Centre' . $suffix);
-                }
-            } elseif (str_contains($host, 'drajayaurora.com')) {
-                if ($docxRetinaLinks < 1) {
-                    $docxRetinaLinks++;
-                    $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">Dr. Ajay Aurora</a>' . e($suffix);
-                } else {
-                    $out .= e('Dr. Ajay Aurora' . $suffix);
-                }
-            } else {
-                $out .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer">' . e($url) . '</a>' . e($suffix);
+        $targetLabel = trim((string)($docxLinkLabels[$sourceKey] ?? $fallbackLabel));
+        $label = $targetLabel;
+        $offset = null;
+        if ($targetLabel !== '' && preg_match_all('~' . preg_quote($targetLabel, '~') . '~iu', $prefix, $matches, PREG_OFFSET_CAPTURE) > 0) {
+            $lastMatch = end($matches[0]);
+            if (is_array($lastMatch)) {
+                $label = (string)$lastMatch[0];
+                $offset = (int)$lastMatch[1];
             }
+        }
+        if ($offset === null) {
+            $trimmedPrefix = rtrim($prefix);
+            $words = preg_split('/\s+/u', $trimmedPrefix, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+            $tailWords = array_slice($words, -8);
+            $stopWords = ['a', 'an', 'and', 'about', 'at', 'details', 'for', 'from', 'here', 'in', 'learn', 'more', 'of', 'on', 'page', 'read', 'see', 'the', 'to', 'visit', 'with'];
+            while ($tailWords && in_array(strtolower((string)$tailWords[0]), $stopWords, true)) {
+                array_shift($tailWords);
+            }
+            $derivedLabel = trim(implode(' ', $tailWords), " \t\n\r\0\x0B.,;:");
+            if ($derivedLabel !== '') {
+                $label = $derivedLabel;
+                $labelPattern = '~' . preg_quote($derivedLabel, '~') . '\s*$~iu';
+                if (preg_match($labelPattern, $prefix, $derivedMatch, PREG_OFFSET_CAPTURE) === 1) {
+                    $offset = (int)$derivedMatch[0][1];
+                }
+            }
+        }
+        if ($label === '') {
+            return e($prefix . $suffix);
+        }
+        $link = '<a href="' . e($href) . '"' . ($external ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . e($label) . '</a>';
+        if ($offset !== null) {
+            $out = e(substr($prefix, 0, $offset)) . $link;
+            $out .= e(rtrim(substr($prefix, $offset + strlen($label))));
+        } else {
+            $out = e($prefix) . $link;
+        }
+        return $out . e($suffix);
+    };
+    $out = '';
+    for ($i = 0, $count = count($parts); $i < $count; $i++) {
+        $part = (string)$parts[$i];
+        $token = $parts[$i + 1] ?? null;
+        if (is_string($token) && preg_match('~^\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)$~i', $token) === 1) {
+            $path = trim(substr($token, 1, -1));
+            $out .= $linkText($part, '', $path, $docxBaseUrl . $path, $docxLinkLabels[$path] ?? '');
+            $i += 1;
             continue;
         }
-        if (preg_match('~^mailto:~i', $part) === 1) {
-            $out .= '<a href="' . e($part) . '">' . e(substr($part, 7)) . '</a>';
+        if (is_string($token) && preg_match('~^\(?https?://~i', $token) === 1) {
+            $parenthesized = str_starts_with($token, '(') && str_ends_with($token, ')');
+            $urlToken = $parenthesized ? substr($token, 1, -1) : $token;
+            $url = rtrim($urlToken, '.,;:!?');
+            $urlSuffix = substr($urlToken, strlen($url));
+            $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?? ''));
+            $campaign = trim($docxRoute, '/') ?: 'home';
+            if (in_array($host, ['drrituaurora.com', 'www.drrituaurora.com'], true)) {
+                $target = $docxBaseUrl . (string)(parse_url($url, PHP_URL_PATH) ?? '/');
+                $out .= $linkText($part, $urlSuffix, $url, $target, $docxLinkLabels[$url] ?? 'page information');
+            } elseif (str_contains($host, 'visionplus.net.in') && $docxVisionLinks < 2) {
+                $docxVisionLinks++;
+                $out .= $linkText($part, $urlSuffix, $url, visionplus_tracking_url($url, $campaign), $docxLinkLabels[$url] ?? 'Vision Plus Eye Centre', false, true);
+            } elseif (str_contains($host, 'drajayaurora.com') && $docxRetinaLinks < 1) {
+                $docxRetinaLinks++;
+                $out .= $linkText($part, $urlSuffix, $url, $url, $docxLinkLabels[$url] ?? 'Dr. Ajay Aurora', false, true);
+            } elseif (str_contains($host, 'visionplus.net.in') || str_contains($host, 'drajayaurora.com')) {
+                $out .= e($part . $urlSuffix);
+            } else {
+                $out .= $linkText($part, $urlSuffix, $url, $url, $docxLinkLabels[$url] ?? $url, false, true);
+            }
+            $i += 1;
             continue;
         }
-        if (preg_match('~^tel:~i', $part) === 1) {
-            $phone = preg_replace('/[^0-9+]/', '', substr($part, 4));
-            $out .= '<a href="tel:' . e((string)$phone) . '">call</a>';
+        if (is_string($token) && preg_match('~^mailto:~i', $token) === 1) {
+            $out .= e($part) . '<a href="' . e($token) . '">' . e(substr($token, 7)) . '</a>';
+            $i += 1;
             continue;
         }
-        if (preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i', $part) === 1) {
-            $out .= '<a href="mailto:' . e($part) . '">' . e($part) . '</a>';
+        if (is_string($token) && preg_match('~^tel:~i', $token) === 1) {
+            $phone = preg_replace('/[^0-9+]/', '', substr($token, 4));
+            $out .= e($part) . '<a href="tel:' . e((string)$phone) . '">call</a>';
+            $i += 1;
             continue;
         }
-        $out .= e($part);
+        if (is_string($token) && preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i', $token) === 1) {
+            $out .= e($part) . '<a href="mailto:' . e($token) . '">' . e($token) . '</a>';
+            $i += 1;
+            continue;
+        }
+        if ($part !== '') {
+            $out .= e($part);
+        }
     }
     return $out;
 };

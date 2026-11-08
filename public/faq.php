@@ -72,7 +72,7 @@ require_once dirname(__DIR__) . '/app/views/public-header.php';
           </div>
         </div>
         <aside class="faq-hero-visual" aria-label="Helpful questions to take to your appointment">
-          <img src="<?= APP_URL ?>/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp" alt="" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
+          <img src="<?= APP_URL ?>/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp" alt="Dr. Ritu Aurora in the Vision Plus Eye Centre examination room" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
           <div class="faq-hero-visual-card">
             <span class="faq-hero-visual-label">FOR YOUR NEXT VISIT</span>
             <strong>Questions worth asking</strong>
