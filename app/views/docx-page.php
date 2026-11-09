@@ -42,8 +42,30 @@ $docxRelated = array_slice($docxRelated, 0, 8);
 
 $docxVisionLinks = 0;
 $docxRetinaLinks = 0;
-$docxRenderText = static function (string $value) use ($docxBaseUrl, $docxLinkLabels, &$docxVisionLinks, &$docxRetinaLinks): string {
+$docxRenderText = static function (string $value) use ($docxBaseUrl, $docxLinkLabels, $docxRoute, &$docxVisionLinks, &$docxRetinaLinks): string {
     $value = str_replace(['—', '–'], '-', $value);
+    $linkTokens = [];
+    $makeToken = static function (string $html) use (&$linkTokens): string {
+        $token = '__DOCX_LINK_' . count($linkTokens) . '__';
+        $linkTokens[$token] = $html;
+        return $token;
+    };
+    $value = preg_replace_callback(
+        '~(\+?\d[\d ()-]{6,})\s+\(tel:(\+?[0-9() -]+)\)~iu',
+        static function (array $match) use ($makeToken): string {
+            $display = trim($match[1]);
+            $phone = preg_replace('/[^0-9+]/', '', $match[2]) ?? '';
+            return $makeToken('<a href="tel:' . e($phone) . '">' . e($display) . '</a>');
+        },
+        $value
+    ) ?? $value;
+    $value = preg_replace_callback(
+        '~\b(Email)\s*\(mailto:([^\s()]+)\)~iu',
+        static function (array $match) use ($makeToken): string {
+            return $makeToken('<a href="mailto:' . e($match[2]) . '">' . e($match[1]) . '</a>');
+        },
+        $value
+    ) ?? $value;
     $pattern = '~(\(/[a-z0-9-]+(?:/[a-z0-9-]+)*/\)|\((?:https?://[^\s<>()]+)\)|https?://[^\s<>()]+|mailto:[^\s<>()]+|tel:\+?[0-9() -]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})~iu';
     $parts = preg_split($pattern, $value, -1, PREG_SPLIT_DELIM_CAPTURE);
     if (!is_array($parts)) {
@@ -149,9 +171,11 @@ $docxRenderText = static function (string $value) use ($docxBaseUrl, $docxLinkLa
             continue;
         }
         if (is_string($token) && preg_match('~^tel:~i', $token) === 1) {
-            $phone = preg_replace('/[^0-9+]/', '', substr($token, 4));
-            $out .= e($part) . '<a href="tel:' . e((string)$phone) . '">call</a>';
-            $i += 1;
+            $prefix = preg_replace('/\s*\($/u', '', $part) ?? $part;
+            $suffix = (string)($parts[$i + 2] ?? '');
+            $suffix = preg_replace('/^\)/u', '', $suffix) ?? $suffix;
+            $out .= e($prefix . $suffix);
+            $i += 2;
             continue;
         }
         if (is_string($token) && preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i', $token) === 1) {
@@ -162,6 +186,11 @@ $docxRenderText = static function (string $value) use ($docxBaseUrl, $docxLinkLa
         if ($part !== '') {
             $out .= e($part);
         }
+    }
+    $out = preg_replace('/\s+([.,;:!?)}\]’”\'।])/u', '$1', $out) ?? $out;
+    $out = preg_replace('/([(\[])\s+/u', '$1', $out) ?? $out;
+    foreach ($linkTokens as $token => $link) {
+        $out = str_replace($token, $link, $out);
     }
     return $out;
 };

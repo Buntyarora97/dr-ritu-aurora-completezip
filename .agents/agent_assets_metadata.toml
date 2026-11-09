@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "mHzYOO_uhshagz_pAdj0a"
+uri = "file://generated-artifacts/Dr-Ritu-Aurora-Website-Content-Verification.pdf"
+type = "pdf"
+title = "Dr. Ritu Aurora Website Verification Report"
+description = "184-page audit with screenshots for all 68 source-defined preview routes, 38 DOCX page-copy comparisons, 32 Excel SEO checks, internal-link results, and current public-domain status."
+logical_id = "80c73ef3-0a3e-4022-8da0-04020d3f5ef0"
+content_hash = "sha256:f647ad5a956d448544640e9cf4ece39ca78c04f51e278baeb6edb19711842465"
+size = 9856793
+mtime_ms = 1794260850021
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/80c73ef3-0a3e-4022-8da0-04020d3f5ef0/746e7f75-f4e1-450e-8962-9f5a1f60af27"
+storage_version_token = "1794260984162613"
+content_type = "application/pdf"

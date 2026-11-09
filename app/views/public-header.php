@@ -7,6 +7,18 @@ send_security_headers();
 
 $doc = get_doctor();
 $path = current_path();
+$seoKeywordPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
+$seoKeywordMap = require dirname(__DIR__) . '/data/seo-keywords.php';
+if (array_key_exists($seoKeywordPath, $seoKeywordMap)) {
+    $seoKeywords = (string)$seoKeywordMap[$seoKeywordPath];
+} elseif (isset($docxPage) && is_array($docxPage)) {
+    $keywordParts = array_merge(
+        [trim((string)($docxPage['primaryKeyword'] ?? ''))],
+        array_map('trim', explode(';', (string)($docxPage['secondaryKeywords'] ?? '')))
+    );
+    $keywordParts = array_values(array_filter($keywordParts, static fn(string $keyword): bool => $keyword !== ''));
+    $seoKeywords = implode(', ', $keywordParts);
+}
 $docxCanonicalPath = $path === '/' ? '/' : rtrim($path, '/') . '/';
 $isDocxPage = isset($docxPage) && is_array($docxPage);
 $isDocxLegalPage = $isDocxPage && in_array($docxCanonicalPath, ['/privacy/', '/disclaimer/'], true);
@@ -275,6 +287,7 @@ $brandTokens = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDesc) ?>">
+<?php if (isset($seoKeywords) && trim((string)$seoKeywords) !== ''): ?><meta name="keywords" content="<?= e((string)$seoKeywords) ?>"><?php endif; ?>
 <meta name="robots" content="<?= e($robotsDirective) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
@@ -406,7 +419,9 @@ echo jsonld([
       ] : []),
     ],
     [
-      '@type' => $isDocxPage ? 'Organization' : 'MedicalClinic',
+      '@type' => $isDocxPage
+        ? ($path === '/' ? ['Organization', 'MedicalBusiness'] : 'Organization')
+        : 'MedicalClinic',
       '@id' => $clinicId,
       'name' => 'Vision Plus Eye Centre',
       'url' => 'https://visionplus.net.in/',
@@ -440,7 +455,9 @@ if ($guideListItems) {
   ]);
 }
 $faqItems = match ($path) {
-  '/' => faqs_for('homepage'),
+  '/' => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems)
+    ? $pageFaqSchemaItems
+    : faqs_for('homepage'),
   '/faq' => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems) ? $pageFaqSchemaItems : all_approved_faqs(),
   default => isset($pageFaqSchemaItems) && is_array($pageFaqSchemaItems) ? $pageFaqSchemaItems : [],
 };

@@ -90,7 +90,7 @@ function docx_page_faqs(array $nodes): array
 function docx_schema_plain_text(string $text): string
 {
     $text = str_replace(['—', '–'], '-', $text);
-    $text = preg_replace('~\((/[a-z0-9-]+(?:/[a-z0-9-]+)*/)\)~i', '(related page)', $text) ?? $text;
+    $text = preg_replace('~\s*\((?:/[a-z0-9-]+(?:/[a-z0-9-]+)*/|https?://[^()\s]+)\)~iu', '', $text) ?? $text;
     $text = preg_replace_callback('~https?://[^\s<>()]+~iu', static function (array $match): string {
         $url = rtrim($match[0], '.,;:!?');
         $suffix = substr($match[0], strlen($url));
@@ -106,8 +106,9 @@ function docx_schema_plain_text(string $text): string
         }
         return $match[0];
     }, $text) ?? $text;
-    $text = preg_replace('~mailto:([^\s<>()]+)~iu', '$1', $text) ?? $text;
-    $text = preg_replace('~tel:\+?[0-9() -]+~iu', 'call', $text) ?? $text;
+    $text = preg_replace('~\s*\(mailto:[^\s<>()]+\)~iu', '', $text) ?? $text;
+    $text = preg_replace('~\s*\(tel:\+?[0-9() -]+\)~iu', '', $text) ?? $text;
+    $text = preg_replace('~mailto:[^\s<>()]+|tel:\+?[0-9() -]+~iu', '', $text) ?? $text;
     return trim($text);
 }
 

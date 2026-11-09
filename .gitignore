@@ -1,4 +1,5 @@
 .env
 .dev-data/
 storage/uploads/
+generated-artifacts/
 *.log

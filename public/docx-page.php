@@ -53,6 +53,12 @@ if ($docxPageFaqs) {
     ], $pageFaqSchemaItems);
 }
 
+if ($route === '/') {
+    define('DOCX_HOME_RENDER', true);
+    require __DIR__ . '/home-template.php';
+    return;
+}
+
 require dirname(__DIR__) . '/app/views/public-header.php';
 require dirname(__DIR__) . '/app/views/docx-page.php';
 require dirname(__DIR__) . '/app/views/public-footer.php';

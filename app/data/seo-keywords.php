@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+// Keyword targets transcribed from the supplied SEO Blueprint workbook.
+return [
+    '/' => 'dr ritu aurora, dr ritu aurora noida, dr ritu aurora vision plus, cataract surgeon in noida, refractive surgeon in noida, eye surgeon noida',
+    '/about/' => 'dr ritu aurora ophthalmologist, dr ritu aurora qualifications, dr ritu aurora experience, dr ritu aurora mamc, ritu aurora eye surgeon',
+    '/cataract-surgeon-noida/' => 'cataract surgeon in noida, cataract specialist in noida, cataract doctor noida, phaco surgeon noida, best cataract surgeon in noida',
+    '/phaco-cataract-surgery-noida/' => 'phaco cataract surgery noida, phacoemulsification surgery noida, phaco surgery, stitchless cataract surgery, small incision cataract surgery noida',
+    '/complicated-cataract-surgery/' => 'complicated cataract surgery in noida, hard cataract surgery, small pupil cataract, subluxated lens cataract, cataract after eye injury, cataract with uveitis, traumatic cataract noida',
+    '/paediatric-cataract-surgery/' => 'child cataract surgery noida, paediatric cataract surgery, congenital cataract treatment, cataract in babies, childhood cataract specialist delhi ncr',
+    '/refractive-surgeon-noida/' => 'refractive surgeon in noida, lasik surgeon in noida, glasses removal surgeon noida, spectacle removal doctor noida, refractive surgery doctor',
+    '/glaucoma-surgery-migs-noida/' => 'migs glaucoma surgery noida, glaucoma surgeon in noida, minimally invasive glaucoma surgery india, trabeculectomy noida, glaucoma specialist noida',
+    '/child-eye-specialist-noida/' => 'child eye specialist noida, paediatric ophthalmologist noida, pediatric eye doctor noida, kids eye doctor noida, children eye hospital noida, squint doctor child',
+    '/dry-eye-specialist-noida/' => 'dry eye specialist noida, dry eye doctor noida, dry eye management, dry eye after cataract surgery, burning eyes doctor',
+    '/myopia-management-children/' => 'myopia control in children noida, myopia management noida, atropine drops for myopia, slow myopia progression child, myopia specialist delhi ncr',
+    '/second-opinion/' => 'eye surgery second opinion noida, cataract second opinion, glaucoma surgery second opinion, second opinion ophthalmologist noida',
+    '/community-eye-camps/' => 'free eye camp noida, charitable eye opd noida, eye camp for underprivileged, dr ritu aurora eye camp',
+    '/teaching-and-talks/' => 'dr ritu aurora phaco trainer, ophthalmology faculty noida, phaco training india, aios dos isckrs speaker',
+    '/patient-guides/' => 'eye health guides by dr ritu aurora, cataract guide, glaucoma guide, child eye care guide',
+    '/faq/' => 'dr ritu aurora faq, dr ritu aurora timings, dr ritu aurora appointment, dr ritu aurora fees',
+    '/contact/' => 'dr ritu aurora contact number, dr ritu aurora appointment, dr ritu aurora timings, dr ritu aurora address',
+    '/book-appointment/' => 'book appointment dr ritu aurora, dr ritu aurora online appointment',
+    '/privacy-policy/' => '',
+    '/medical-disclaimer/' => '',
+    '/patient-guides/how-to-choose-a-cataract-surgeon/' => 'how to choose a cataract surgeon',
+    '/patient-guides/complicated-cataract-what-makes-it-hard/' => 'what is complicated cataract',
+    '/patient-guides/phaco-vs-sics-cataract-surgery/' => 'phaco vs sics cataract surgery',
+    '/patient-guides/cataract-surgery-after-lasik-or-high-myopia/' => 'cataract surgery after lasik',
+    '/patient-guides/cataract-surgery-in-diabetes/' => 'cataract surgery in diabetic patients',
+    '/patient-guides/congenital-cataract-signs-parents-miss/' => 'cataract in children symptoms',
+    '/patient-guides/preparing-your-child-for-eye-surgery/' => 'child eye surgery anaesthesia',
+    '/patient-guides/what-is-migs-glaucoma-surgery/' => 'what is migs surgery',
+    '/patient-guides/glaucoma-surgery-vs-drops-vs-laser/' => 'glaucoma surgery vs drops',
+    '/patient-guides/atropine-drops-for-myopia-in-children/' => 'atropine drops for myopia control india',
+    '/patient-guides/dry-eye-after-cataract-or-lasik/' => 'dry eye after cataract surgery',
+    '/patient-guides/who-is-suitable-for-refractive-surgery/' => 'who is suitable for lasik',
+];

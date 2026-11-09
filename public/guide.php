@@ -16,21 +16,7 @@ $pageNoindex = false;
 $pageNeedsClinicalReview = true;
 $useLongFormStyles = true;
 $seoTitle = (string)($guide['meta_title'] ?? ($guide['title'] . ' | Dr. Ritu Aurora'));
-$guideMetaDescriptions = [
-    'how-to-choose-a-cataract-surgeon' => 'Learn how to choose a cataract surgeon: questions about qualifications, care teams, options, safety, follow-up and second opinions.',
-    'complicated-cataract-what-makes-it-hard' => 'What can make a cataract complicated? Learn about dense lenses, small pupils, prior injury and why assessment guides planning.',
-    'phaco-vs-sics-cataract-surgery' => 'Learn how phaco and small-incision cataract surgery (SICS) differ, what to ask your ophthalmologist and why technique depends on the eye.',
-    'cataract-surgery-after-lasik-or-high-myopia' => 'Understand cataract assessment after LASIK or with high myopia, which records may help and questions to discuss with an ophthalmologist.',
-    'cataract-surgery-in-diabetes' => 'Questions about cataract surgery and diabetes: health history to share, what an eye-care team may assess and what to ask before planning.',
-    'congenital-cataract-signs-parents-miss' => 'Learn signs of cataract in babies and children, why prompt assessment matters and questions parents can ask an eye-care professional.',
-    'preparing-your-child-for-eye-surgery' => 'A parent-friendly guide to preparing for a child’s eye-surgery consultation: questions about tests, anaesthesia, recovery and follow-up.',
-    'what-is-migs-glaucoma-surgery' => 'Learn what minimally invasive glaucoma surgery (MIGS) means, how it may be discussed alongside other options and what to ask at a consultation.',
-    'glaucoma-surgery-vs-drops-vs-laser' => 'Understand how clinicians may compare glaucoma drops, laser and surgery, and which questions to ask about an individual care plan.',
-    'atropine-drops-for-myopia-in-children' => 'Learn about low-dose atropine and childhood myopia-management discussions, questions to ask and why follow-up matters.',
-    'dry-eye-after-cataract-or-lasik' => 'Learn why dry eye may be discussed after cataract or LASIK surgery, which symptoms to mention and what to ask at follow-up.',
-    'who-is-suitable-for-refractive-surgery' => 'Find out what suitability discussions for glasses-removal surgery can involve, which tests may be considered and questions to ask.',
-];
-$seoDescription = $guideMetaDescriptions[$slug] ?? 'Read this eye-health guide to understand key terms and prepare questions for a discussion with a qualified eye-care professional.';
+$seoDescription = (string)($guide['meta_description'] ?? '');
 $guidePracticalSections = [
     [
         'heading' => 'How to use this guide',
