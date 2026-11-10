@@ -630,10 +630,10 @@ require dirname(__DIR__) . '/app/views/public-header.php';
   <?php endif; ?>
 
   <?php if ($homeFaqs): ?>
-    <section class="section home-source-faq">
+    <section class="section home-source-faq" id="home-faq" aria-labelledby="home-faq-title">
       <div class="container">
         <div class="center home-source-heading">
-          <h2 class="section-title"><?= e('Frequently asked questions') ?></h2>
+          <h2 class="section-title" id="home-faq-title"><?= e('Frequently asked questions') ?></h2>
         </div>
         <div class="faq">
           <?php foreach ($homeFaqs as $faq): ?>
