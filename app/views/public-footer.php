@@ -110,5 +110,6 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
   <a href="https://wa.me/918800313134" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <a class="appt" href="<?= e(visionplus_booking_url('mobile-bar')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="mobile-bar">Book</a>
 </div>
+<script src="<?= APP_URL ?>/assets/js/header-navigation.js" defer></script>
 </body>
 </html>

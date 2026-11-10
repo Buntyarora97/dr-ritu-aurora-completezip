@@ -537,7 +537,11 @@ require dirname(__DIR__) . '/app/views/public-header.php';
               </thead>
               <tbody>
                 <?php foreach (array_slice($homeTrainingRows, 1) as $row): ?>
-                  <tr><?php foreach ($row as $cell): ?><td><?= e((string)$cell) ?></td><?php endforeach; ?></tr>
+                    <tr>
+                      <?php foreach ($row as $columnIndex => $cell): ?>
+                        <td data-label="<?= e((string)(($homeTrainingRows[0] ?? [])[$columnIndex] ?? '')) ?>"><?= e((string)$cell) ?></td>
+                      <?php endforeach; ?>
+                    </tr>
                 <?php endforeach; ?>
               </tbody>
             </table>

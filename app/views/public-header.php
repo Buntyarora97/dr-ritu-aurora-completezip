@@ -561,8 +561,9 @@ if ($path !== '/') {
         <span>Vision Plus Eye Centre</span>
       </span>
     </a>
-    <input type="checkbox" id="nav-check">
-    <label class="nav-toggle" for="nav-check" aria-label="Toggle menu" aria-controls="site-navigation"><span></span><span></span><span></span></label>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
       <a class="nav-primary-link" href="<?= e(rtrim(APP_URL, '/') . '/') ?>">Home</a>
       <?php foreach ($navDropdowns as $dropdown): ?>
