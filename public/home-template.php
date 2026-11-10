@@ -74,11 +74,11 @@ $homeTreatmentImage = static function (string $text): array {
         'glasses' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
         'myopia' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office', 'position' => 'center 15%'],
         'phaco' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Slit-lamp eye examination'],
-        'complicated' => ['src' => '/assets/images/ophthalmologist-with-magnifying-loupe-1793612074387.webp', 'alt' => 'Ophthalmologist using magnifying examination equipment', 'position' => 'center 22%'],
-        'premium lens' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
+        'complicated' => ['src' => '/assets/images/ophthalmologist-with-magnifying-loupe-1793612074387.webp', 'alt' => 'Ophthalmologist using magnifying examination equipment', 'position' => 'center 40%'],
+        'premium lens' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Dr. Ritu Aurora in her clinical office', 'position' => 'center 18%'],
         'secondary' => ['src' => '/assets/images/professional-eye-clinic-examination-room-1793612074389.webp', 'alt' => 'Professional eye clinic examination room', 'position' => 'center 12%'],
         'cataract' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
-        'motiyabind' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
+        'motiyabind' => ['src' => '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp', 'alt' => 'Dr. Ritu Aurora at the eye clinic', 'position' => 'center 35%'],
         'default' => ['src' => '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp', 'alt' => 'Eye doctor at the clinic'],
     ];
     foreach (array_slice($photos, 0, -1, true) as $keyword => $photo) {
