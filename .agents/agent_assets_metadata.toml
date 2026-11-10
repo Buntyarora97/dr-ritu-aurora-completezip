@@ -28,3 +28,45 @@ mtime_ms = 1794297563311
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/a7a778f9-e329-4e4c-92ab-acbcb3b3a70b/e1811d17-b2ad-425a-93e9-9c9cc3ee59c0"
 storage_version_token = "1794297576491848"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "RDhesu07N0P0t4VE4xVIY"
+uri = "file://generated-artifacts/Dr-Ritu-Aurora-Final-Live-Verification.pdf"
+type = "pdf"
+title = "Final live website verification — 46 pages"
+description = "Client-facing report with all 68 desktop/mobile page screenshots, DOCX/Excel comparison, verified results and remaining corrections."
+logical_id = "c050ddb5-e3bc-4c70-a2fe-a326f2274977"
+content_hash = "sha256:a0634891462f1448700b940a80e4a807005ecbfa21585cc3a751eb3c78e04c38"
+size = 12967508
+mtime_ms = 1794299808399
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/c050ddb5-e3bc-4c70-a2fe-a326f2274977/ef26ed37-ad98-46d3-9c56-c8d80d6bae4f"
+storage_version_token = "1794299878963065"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "4D-KkE9S4oQkP5-v2xmnl"
+uri = "file://generated-artifacts/Dr-Ritu-Aurora-Detailed-Page-by-Page-Audit.pdf"
+type = "pdf"
+title = "Complete line-by-line audit — 477 pages"
+description = "Every DOCX content block, metadata comparison, keywords, contextual links, schema and image-plan checks, plus all Excel rows."
+logical_id = "f454390f-6a6b-4f41-96a3-efdcb828fe15"
+content_hash = "sha256:363b3c8c7644f52ee4e4b9e252edd797a5273d6104f634d12c1ea9dc8d97f4ac"
+size = 10028093
+mtime_ms = 1794299807995
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/f454390f-6a6b-4f41-96a3-efdcb828fe15/83a63a1b-54bd-442d-a76a-fc94fe2ee844"
+storage_version_token = "1794299880540211"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "p5KKkzKu5w3bP9ATZSidk"
+uri = "file://generated-artifacts/Dr-Ritu-Aurora-Live-Audit-Evidence.zip"
+type = "unspecified"
+title = "Live audit screenshots and supporting evidence"
+description = "Full-page, desktop and mobile captures for all 68 routes; captured live HTML; machine-readable audit results; detailed PDF appendix."
+logical_id = "95369b59-1018-4bfb-a1bd-ef682d5b8dda"
+content_hash = "sha256:bb594344d5b4d9978544a3b3acbedc12a9e6b853fa0858089cc07ee2cd947a20"
+size = 42972071
+mtime_ms = 1794299809803
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/95369b59-1018-4bfb-a1bd-ef682d5b8dda/0aebf7ad-62cf-450e-a2ec-6bba864f53f4"
+storage_version_token = "1794299882125554"
+content_type = "application/octet-stream"
