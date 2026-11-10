@@ -1069,29 +1069,44 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
 }
 #services-strip .home-services-group-copy { display: none; }
 #services-strip .home-service-link {
+  --service-bg: #eaf3ff;
+  --service-border: #b7d1ef;
+  --service-ink: #194a80;
   display: inline-flex;
   width: max-content;
-  max-width: min(310px, calc(100vw - 78px));
-  min-height: 58px;
+  max-width: min(360px, calc(100vw - 60px));
+  min-height: 78px;
   flex: 0 0 auto;
   align-items: center;
-  gap: 11px;
-  padding: 9px 16px 9px 10px;
-  border: 1px solid #dce5ed;
-  border-radius: 9px;
-  background: #fffefa;
+  gap: 14px;
+  padding: 14px 22px 14px 14px;
+  border: 1px solid var(--service-border);
+  border-radius: 12px;
+  background: var(--service-bg);
   box-shadow: 0 5px 14px rgba(23,71,131,.045);
-  color: #26435f;
-  font-size: .83rem;
+  color: var(--service-ink);
+  font-size: .98rem;
   font-weight: 700;
   line-height: 1.35;
   text-decoration: none;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
+#services-strip .home-service-link:nth-child(5n + 2) {
+  --service-bg: #fff0e1; --service-border: #efc8a2; --service-ink: #914516;
+}
+#services-strip .home-service-link:nth-child(5n + 3) {
+  --service-bg: #e5f5ef; --service-border: #afd8c9; --service-ink: #21624e;
+}
+#services-strip .home-service-link:nth-child(5n + 4) {
+  --service-bg: #f0eaff; --service-border: #cebfeb; --service-ink: #634396;
+}
+#services-strip .home-service-link:nth-child(5n + 5) {
+  --service-bg: #ffebf0; --service-border: #eebfcc; --service-ink: #96445e;
+}
 #services-strip .home-service-link:hover {
   transform: translateY(-2px);
-  border-color: #c1d0dc;
-  background: #fff9f3;
+  border-color: var(--service-ink);
+  background: var(--service-bg);
   box-shadow: 0 9px 19px rgba(23,71,131,.09);
 }
 #services-strip .home-service-link:focus-visible {
@@ -1102,14 +1117,14 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
 }
 #services-strip .home-service-icon {
   display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   place-items: center;
-  border: 1px solid #d8e4ed;
+  border: 1px solid var(--service-border);
   border-radius: 50%;
-  background: linear-gradient(145deg, #edf4f9, #fff4e9);
-  color: #174783;
+  background: rgba(255,255,255,.75);
+  color: var(--service-ink);
 }
 #services-strip .home-service-icon svg {
   display: block;
