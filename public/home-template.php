@@ -59,10 +59,11 @@ foreach ($homeTreatmentNodes as $node) {
 $homeTreatmentImage = static function (string $text): array {
     $search = mb_strtolower($text, 'UTF-8');
     $photos = [
+        'squint' => ['src' => '/assets/images/clinical-eye-examination-in-progress-1793612074379.webp', 'alt' => 'Dr. Ritu Aurora carrying out a clinical eye examination', 'position' => 'center 30%'],
+        'lazy eye' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
+        'myopia' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Dr. Ritu Aurora discussing eye care with a patient', 'position' => 'center 45%'],
         'child' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
         'paediatric' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
-        'squint' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
-        'lazy eye' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
         'glaucoma' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 35%'],
         'dry eye' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Dr. Ritu Aurora consulting with a patient', 'position' => 'center 35%'],
         'pterygium' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Dr. Ritu Aurora using clinical examination equipment', 'position' => 'center 18%'],
@@ -72,7 +73,6 @@ $homeTreatmentImage = static function (string $text): array {
         'icl' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Dr. Ritu Aurora discussing eye care with a patient', 'position' => 'center 45%'],
         'chashma' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
         'glasses' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
-        'myopia' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office', 'position' => 'center 15%'],
         'phaco' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Slit-lamp eye examination'],
         'complicated' => ['src' => '/assets/images/ophthalmologist-with-magnifying-loupe-1793612074387.webp', 'alt' => 'Ophthalmologist using magnifying examination equipment', 'position' => 'center 40%'],
         'premium lens' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Dr. Ritu Aurora in her clinical office', 'position' => 'center 18%'],
@@ -296,23 +296,36 @@ require dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </section>
 
-  <section class="section home-source-training">
+  <section class="section home-source-training" id="training">
     <div class="container">
       <div class="center home-source-heading">
         <h2 class="section-title"><?= e('Where did she train?') ?></h2>
       </div>
-      <div class="home-training-table-wrap">
-        <table class="home-training-table">
-          <thead><tr>
-            <?php foreach (($homeTrainingRows[0] ?? []) as $cell): ?><th scope="col"><?= e((string)$cell) ?></th><?php endforeach; ?>
-          </tr></thead>
-          <tbody>
-            <?php foreach (array_slice($homeTrainingRows, 1) as $row): ?>
-              <tr><?php foreach ($row as $cell): ?><td><?= e((string)$cell) ?></td><?php endforeach; ?></tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </div>
+      <?php
+        $homeTrainingHeaders = array_values($homeTrainingRows[0] ?? []);
+        $homeTrainingEntries = array_slice($homeTrainingRows, 1);
+      ?>
+      <?php if ($homeTrainingEntries): ?>
+        <ol class="home-training-timeline">
+          <?php foreach ($homeTrainingEntries as $row): $row = array_values($row); ?>
+            <li class="home-training-entry">
+              <div class="home-training-year"><?= e((string)($row[0] ?? '')) ?></div>
+              <article class="home-training-record">
+                <?php foreach (array_slice($row, 1, null, true) as $column => $cell): ?>
+                  <?php if ((string)$cell !== ''): ?>
+                    <div class="home-training-detail">
+                      <?php if (isset($homeTrainingHeaders[$column])): ?>
+                        <span class="home-training-label"><?= e((string)$homeTrainingHeaders[$column]) ?></span>
+                      <?php endif; ?>
+                      <span class="home-training-value"><?= e((string)$cell) ?></span>
+                    </div>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </article>
+            </li>
+          <?php endforeach; ?>
+        </ol>
+      <?php endif; ?>
     </div>
   </section>
 
