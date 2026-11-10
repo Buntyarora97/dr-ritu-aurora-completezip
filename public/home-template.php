@@ -56,6 +56,36 @@ foreach ($homeTreatmentNodes as $node) {
         }
     }
 }
+$homeTreatmentImage = static function (string $text): array {
+    $search = mb_strtolower($text, 'UTF-8');
+    $photos = [
+        'child' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
+        'paediatric' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
+        'squint' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
+        'lazy eye' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
+        'glaucoma' => ['src' => '/assets/images/ophthalmologist-at-the-slit-lamp-workstation-1793612074387.webp', 'alt' => 'Ophthalmologist at a slit-lamp workstation'],
+        'dry eye' => ['src' => '/assets/images/clinical-eye-examination-in-progress-1793612074379.webp', 'alt' => 'Clinical eye examination in progress'],
+        'refractive' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Ophthalmologist in the clinical examination room'],
+        'lasik' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Ophthalmologist in the clinical examination room'],
+        'icl' => ['src' => '/assets/images/optometrist-with-surgical-loupes-at-work-1793612074388.webp', 'alt' => 'Eye-care professional using clinical examination equipment'],
+        'chashma' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
+        'glasses' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
+        'myopia' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
+        'phaco' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Slit-lamp eye examination'],
+        'complicated' => ['src' => '/assets/images/ophthalmologist-with-magnifying-loupe-1793612074387.webp', 'alt' => 'Ophthalmologist using magnifying examination equipment'],
+        'premium lens' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
+        'secondary' => ['src' => '/assets/images/professional-eye-clinic-examination-room-1793612074389.webp', 'alt' => 'Professional eye clinic examination room'],
+        'cataract' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
+        'motiyabind' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Eye clinic consultation with a patient'],
+        'default' => ['src' => '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp', 'alt' => 'Eye doctor at the clinic'],
+    ];
+    foreach (array_slice($photos, 0, -1, true) as $keyword => $photo) {
+        if (str_contains($search, $keyword)) {
+            return $photo;
+        }
+    }
+    return $photos['default'];
+};
 $homeLocationList = $homeFind('Where in Noida does she see patients?', 'list')['items'] ?? [];
 $homeLocationItems = [];
 foreach ($homeLocationList as $item) {
@@ -185,15 +215,26 @@ require dirname(__DIR__) . '/app/views/public-header.php';
       <div class="home-topic-groups">
         <?php foreach ($homeTreatmentGroups as $groupTitle => $items): ?>
           <section class="home-topic-group" aria-label="<?= e($groupTitle) ?>">
-            <h3><?= e($groupTitle) ?></h3>
-            <div class="home-topic-grid">
-              <?php foreach ($items as $item): ?>
-                <a class="home-topic-card" href="<?= e($homeBaseUrl . $item['url']) ?>">
-                  <span><?= e($item['title']) ?>:</span>
-                  <p><?= e($item['description']) ?></p>
-                  <span class="home-topic-arrow" aria-hidden="true">→</span>
-                </a>
-              <?php endforeach; ?>
+            <div class="home-topic-group-heading">
+              <h3><?= e($groupTitle) ?></h3>
+              <div class="home-topic-controls" aria-label="<?= e($groupTitle) ?> carousel controls">
+                <button class="home-topic-control" type="button" data-carousel-prev aria-label="Previous topics">‹</button>
+                <button class="home-topic-control" type="button" data-carousel-next aria-label="Next topics">›</button>
+              </div>
+            </div>
+            <div class="home-topic-carousel" data-home-carousel role="region" aria-roledescription="carousel" aria-label="<?= e($groupTitle) ?> topics" tabindex="0">
+              <div class="home-topic-track">
+                <?php foreach ($items as $item): $photo = $homeTreatmentImage((string)$item['title']); ?>
+                  <a class="home-topic-card" href="<?= e($homeBaseUrl . $item['url']) ?>">
+                    <img class="home-topic-image" src="<?= e($homeBaseUrl . $photo['src']) ?>" alt="<?= e($photo['alt']) ?>" loading="lazy" decoding="async">
+                    <div class="home-topic-copy">
+                      <span><?= e($item['title']) ?>:</span>
+                      <p><?= e($item['description']) ?></p>
+                      <span class="home-topic-arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                <?php endforeach; ?>
+              </div>
             </div>
           </section>
         <?php endforeach; ?>
@@ -273,16 +314,21 @@ require dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </section>
 
-  <section class="section soft">
-    <div class="container split home-source-community">
-      <div>
+  <section class="section soft home-source-community" id="teaching-community">
+    <div class="container">
+      <article class="home-source-community-card">
         <h2 class="section-title"><?= e('Teaching and community work') ?></h2>
         <p><?= $homeVisibleText($homeTeachingParagraph) ?></p>
-      </div>
-      <div class="card home-source-identity">
+      </article>
+    </div>
+  </section>
+
+  <section class="section home-source-identity-section" id="name-clarification">
+    <div class="container">
+      <article class="card home-source-identity">
         <h2><?= e('Dr. Ritu Aurora or Dr. Ritu Arora?') ?></h2>
         <p><?= $homeVisibleText($homeIdentityParagraph) ?></p>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -320,4 +366,5 @@ require dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </section>
 </main>
+<script src="<?= e($homeBaseUrl) ?>/assets/js/home-treatment-carousel.js" defer></script>
 <?php require_once dirname(__DIR__) . '/app/views/public-footer.php'; ?>

@@ -180,7 +180,7 @@ button, input, select, textarea { font: inherit; }
 .hero .tagline { color: var(--vp-orange-deep); font-size: 1rem; letter-spacing: .015em; }
 .hero p.lead { max-width: 560px; color: #53677d; line-height: 1.85; }
 .hero-photo .frame {
-  border-radius: 180px 180px 16px 16px;
+  border-radius: 14px;
   background: linear-gradient(155deg, #2a65a5, #123969);
   border: 8px solid rgba(255,255,255,.92);
   box-shadow: 0 28px 60px rgba(18,57,105,.2);
@@ -222,7 +222,7 @@ button, input, select, textarea { font: inherit; }
 .treat-card .num { color: #dce7f2; }
 .provider-note { color: #6b7c8d; font-size: .79rem; margin: -3px 0 10px; }
 .about-photo {
-  border-radius: 180px 180px 16px 16px;
+  border-radius: 14px;
   background: linear-gradient(155deg, #2b66a5, #123969);
   border-color: #edf3f8;
   box-shadow: 0 20px 48px rgba(23,71,131,.15);
@@ -784,18 +784,21 @@ button, input, select, textarea { font: inherit; }
 .hero-photo { max-width: 520px; }
 .hero-photo .frame {
   display: block;
-  aspect-ratio: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   padding: 0;
-  border: 5px solid rgba(255,255,255,.94);
-  border-radius: 20px;
+  border: 0;
+  border-radius: 14px;
   background: #fff;
+  box-shadow: 0 20px 44px rgba(18,57,105,.18);
 }
 .hero-photo .frame img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 14px;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 38%;
+  border-radius: inherit;
 }
 .hero-photo .badge {
   position: static;
@@ -900,20 +903,20 @@ button, input, select, textarea { font: inherit; }
 }
 .vp-home .hero-photo .frame {
   position: relative;
-  aspect-ratio: 1.16 / 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   padding: 0;
-  border: 7px solid rgba(255,255,255,.91);
-  border-radius: 11rem 11rem 16px 16px;
+  border: 0;
+  border-radius: 14px;
   background: #d8e3ec;
-  box-shadow: 0 26px 56px rgba(18,57,105,.2);
+  box-shadow: 0 20px 44px rgba(18,57,105,.18);
 }
 .vp-home .hero-photo .frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 57% center;
+  object-position: 55% 38%;
   border-radius: inherit;
 }
 .vp-home .hero-photo .badge {
@@ -1021,21 +1024,21 @@ button, input, select, textarea { font: inherit; }
 .vp-home .about-photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3.8;
+  aspect-ratio: 4 / 3;
   padding: 0;
-  border: 7px solid #edf3f8;
-  border-radius: 13rem 13rem 14px 14px;
+  border: 0;
+  border-radius: 14px;
   background: #dce5ec;
   box-shadow: 0 20px 46px rgba(23,71,131,.15);
 }
 .vp-home .about-photo img {
   position: absolute;
-  inset: 7px;
+  inset: 0;
   display: block;
-  width: calc(100% - 14px);
-  height: calc(100% - 14px);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 36%;
+  object-position: center 32%;
   border-radius: inherit;
 }
 .vp-home .photo-note { color: #6a7b8c; letter-spacing: .04em; }
@@ -1104,7 +1107,7 @@ button, input, select, textarea { font: inherit; }
   .vp-home .hero .tagline { font-size: .94rem; }
   .vp-home .hero p.lead { font-size: .96rem; }
   .vp-home .hero-photo { max-width: 450px; justify-self: center; }
-  .vp-home .hero-photo .frame { aspect-ratio: 1.12 / 1; border-radius: 9rem 9rem 13px 13px; }
+  .vp-home .hero-photo .frame { aspect-ratio: 4 / 3; border-radius: 14px; }
   .vp-home .hero-photo .badge { left: 8px; bottom: 14px; }
   .vp-home .qual-strip .container { padding-top: 17px; padding-bottom: 17px; }
   .vp-home .qual-strip .q { font-size: .73rem; }
@@ -1114,7 +1117,7 @@ button, input, select, textarea { font: inherit; }
   .vp-home .card, .vp-home .loc-card { padding: 23px; }
   .vp-home .split { grid-template-columns: 1fr; gap: 34px; }
   .vp-home .split > div:first-child { order: 0; }
-  .vp-home .about-photo { max-width: 440px; margin-inline: auto; aspect-ratio: 1 / 1.03; }
+  .vp-home .about-photo { max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 3; }
   .vp-home .timeline { padding: 23px 20px 1px 39px; }
   .vp-home .band { padding: 36px 21px; }
 }
@@ -1225,17 +1228,18 @@ button, input, select, textarea { font: inherit; }
   display: block;
   overflow: hidden;
   padding: 0;
-  aspect-ratio: 4 / 4.5;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
 }
 .about-photo img {
   position: absolute;
-  inset: 8px;
+  inset: 0;
   display: block;
-  width: calc(100% - 16px);
-  height: calc(100% - 16px);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  border-radius: 160px 160px 8px 8px;
+  object-position: center 32%;
+  border-radius: inherit;
 }
 
 /* Treatment directory: service information is separate from clinic-verified availability. */

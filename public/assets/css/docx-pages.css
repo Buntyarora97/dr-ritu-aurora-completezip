@@ -141,25 +141,26 @@
   max-width: 440px;
   justify-self: end;
   margin: 0;
-  padding: 10px;
-  border: 1px solid rgba(255,255,255,.72);
-  border-radius: 26px;
-  background: rgba(255,255,255,.1);
-  box-shadow: 0 25px 60px rgba(7, 28, 52, .28);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: 0 20px 44px rgba(7, 28, 52, .26);
 }
 
 .docx-page .docx-hero-image img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.35;
-  border-radius: 19px;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
   background: #e9eff4;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: 54% 38%;
 }
 
 .docx-page .docx-hero-image figcaption {
-  padding: 10px 5px 2px;
+  padding: 10px 2px 0;
   color: #e5edf5;
   font-size: .76rem;
 }
