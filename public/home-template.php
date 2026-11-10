@@ -56,6 +56,37 @@ foreach ($homeTreatmentNodes as $node) {
         }
     }
 }
+$homeFeatureTreatmentOrder = [
+    '/cataract-surgery-noida/',
+    '/lasik-surgery-noida/',
+    '/pediatric-ophthalmologist-noida/',
+];
+$homeTreatmentItemsByUrl = [];
+foreach ($homeTreatmentGroups as $items) {
+    foreach ($items as $item) {
+        $homeTreatmentItemsByUrl[(string)$item['url']] = $item;
+    }
+}
+$homeFeatureTreatments = [];
+foreach ($homeFeatureTreatmentOrder as $url) {
+    if (isset($homeTreatmentItemsByUrl[$url])) {
+        $homeFeatureTreatments[] = $homeTreatmentItemsByUrl[$url];
+    }
+}
+$homeFeatureImages = [
+    '/cataract-surgery-noida/' => [
+        'src' => '/assets/images/eye-care-optics.webp',
+        'alt' => 'Illustrative image of eye-care optics equipment',
+    ],
+    '/lasik-surgery-noida/' => [
+        'src' => '/assets/images/adult-vision-care.webp',
+        'alt' => 'Illustrative portrait of an adult wearing glasses',
+    ],
+    '/pediatric-ophthalmologist-noida/' => [
+        'src' => '/assets/images/child-vision-care.webp',
+        'alt' => 'Illustrative portrait of a child wearing glasses',
+    ],
+];
 $homeTreatmentImage = static function (string $text): array {
     $search = mb_strtolower($text, 'UTF-8');
     $photos = [
@@ -107,10 +138,52 @@ foreach ($homeSection('How does a consultation with Dr. Ritu Aurora work?') as $
 }
 $homeTrainingRows = $homeFind('Where did she train?', 'table')['rows'] ?? [];
 $homeTeachingParagraph = (string)($homeFind('Teaching and community work', 'paragraph')['text'] ?? '');
-$homeIdentityParagraph = (string)($homeFind('Dr. Ritu Aurora or Dr. Ritu Arora?', 'paragraph')['text'] ?? '');
 $homeFaqs = $docxPageFaqs;
 $homeBookingParagraph = (string)($homeFind('Book a consultation with Dr. Ritu Aurora', 'paragraph')['text'] ?? '');
 $homeReviewLine = (string)($homeFind('Book a consultation with Dr. Ritu Aurora', 'paragraph', 1)['text'] ?? '');
+$homeArticleRoutes = [
+    '/patient-guides/how-to-choose-a-cataract-surgeon-noida/',
+    '/patient-guides/lasik-vs-icl-noida/',
+    '/patient-guides/when-to-take-child-to-eye-doctor-noida/',
+    '/patient-guides/when-glaucoma-needs-surgery/',
+];
+$homeArticlePages = [];
+foreach (docx_site_pages() as $page) {
+    if (is_array($page) && in_array((string)($page['route'] ?? ''), $homeArticleRoutes, true)) {
+        $homeArticlePages[(string)$page['route']] = $page;
+    }
+}
+$homeArticleImages = [
+    '/patient-guides/how-to-choose-a-cataract-surgeon-noida/' => [
+        'src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp',
+        'alt' => 'Dr. Ritu Aurora discussing eye care with a patient',
+    ],
+    '/patient-guides/lasik-vs-icl-noida/' => [
+        'src' => '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp',
+        'alt' => 'Dr. Ritu Aurora at the eye examination workstation',
+    ],
+    '/patient-guides/when-to-take-child-to-eye-doctor-noida/' => [
+        'src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp',
+        'alt' => 'Dr. Ritu Aurora examining a child at a slit lamp',
+    ],
+    '/patient-guides/when-glaucoma-needs-surgery/' => [
+        'src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp',
+        'alt' => 'Dr. Ritu Aurora examining a patient at a slit lamp',
+    ],
+];
+$homeArticlePreviews = [];
+foreach ($homeArticleRoutes as $route) {
+    $page = $homeArticlePages[$route] ?? null;
+    if (!is_array($page) || trim((string)($page['h1'] ?? '')) === '') {
+        continue;
+    }
+    $homeArticlePreviews[] = [
+        'route' => $route,
+        'title' => (string)$page['h1'],
+        'intro' => (string)($page['intro'] ?? ''),
+        'image' => $homeArticleImages[$route],
+    ];
+}
 $homeKeywords = array_filter(array_merge(
     [trim((string)($docxPage['primaryKeyword'] ?? ''))],
     array_map('trim', explode(';', (string)($docxPage['secondaryKeywords'] ?? '')))
@@ -191,19 +264,126 @@ require dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split home-source-profile">
-      <div>
-        <h2 class="section-title"><?= e('Who is Dr. Ritu Aurora?') ?></h2>
-        <?php foreach ($homeSection('Who is Dr. Ritu Aurora?') as $node): ?>
-          <?php if (($node['type'] ?? '') === 'paragraph'): ?>
-            <p><?= $homeVisibleText((string)($node['text'] ?? '')) ?></p>
-          <?php endif; ?>
-        <?php endforeach; ?>
+  <section class="home-services-strip" id="services-strip" aria-labelledby="home-services-title">
+    <div class="container home-services-container">
+      <div class="home-services-heading">
+        <h2 id="home-services-title">Our services</h2>
+        <button class="home-services-toggle" type="button" data-services-toggle aria-pressed="false" aria-label="Pause automatic service movement" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-services-pause-icon><path d="M7 4v12M13 4v12"></path></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-services-play-icon hidden><path d="m7 4 9 6-9 6z"></path></svg>
+          <span data-services-toggle-label>Pause</span>
+        </button>
       </div>
-      <div class="home-source-profile-image">
-        <img src="<?= e($homeBaseUrl . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp') ?>"
-             alt="Dr. Ritu Aurora at Vision Plus Eye Centre" width="1024" height="1536" loading="eager" decoding="async">
+      <div class="home-services-marquee" data-services-marquee>
+        <div class="home-services-viewport" data-services-viewport role="region" aria-label="Eye-care services" tabindex="0">
+          <div class="home-services-track" data-services-track>
+            <div class="home-services-group">
+              <?php foreach ($homeTreatmentGroups as $serviceItems): ?>
+                <?php foreach ($serviceItems as $service): ?>
+                  <a class="home-service-link" href="<?= e($homeBaseUrl . $service['url']) ?>">
+                    <span class="home-service-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12s3.3-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.3 6.2-9.5 6.2S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg>
+                    </span>
+                    <span><?= e($service['title']) ?></span>
+                  </a>
+                <?php endforeach; ?>
+              <?php endforeach; ?>
+            </div>
+            <div class="home-services-group home-services-group-copy" aria-hidden="true">
+              <?php foreach ($homeTreatmentGroups as $serviceItems): ?>
+                <?php foreach ($serviceItems as $service): ?>
+                  <a class="home-service-link" href="<?= e($homeBaseUrl . $service['url']) ?>" tabindex="-1">
+                    <span class="home-service-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12s3.3-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.3 6.2-9.5 6.2S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg>
+                    </span>
+                    <span><?= e($service['title']) ?></span>
+                  </a>
+                <?php endforeach; ?>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const strip = document.getElementById('services-strip');
+      if (!strip) return;
+      const track = strip.querySelector('[data-services-track]');
+      const viewport = strip.querySelector('[data-services-viewport]');
+      const button = strip.querySelector('[data-services-toggle]');
+      const label = strip.querySelector('[data-services-toggle-label]');
+      const pauseIcon = strip.querySelector('[data-services-pause-icon]');
+      const playIcon = strip.querySelector('[data-services-play-icon]');
+      if (!track || !viewport || !button || !label || !pauseIcon || !playIcon) return;
+      if (typeof window.matchMedia !== 'function') return;
+
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = motionPreference.matches;
+      const syncControls = () => {
+        strip.classList.add('is-enhanced');
+        strip.classList.toggle('is-paused', paused);
+        strip.classList.toggle('is-motion-opt-in', motionPreference.matches && !paused);
+        button.setAttribute('aria-pressed', String(paused));
+        button.setAttribute('aria-label', paused ? 'Resume automatic service movement' : 'Pause automatic service movement');
+        label.textContent = paused ? 'Resume' : 'Pause';
+        pauseIcon.hidden = paused;
+        playIcon.hidden = !paused;
+        button.hidden = false;
+      };
+
+      button.addEventListener('click', () => {
+        paused = !paused;
+        syncControls();
+      });
+      const onMotionPreferenceChange = (event) => {
+        if (event.matches) paused = true;
+        syncControls();
+      };
+      if (typeof motionPreference.addEventListener === 'function') {
+        motionPreference.addEventListener('change', onMotionPreferenceChange);
+      } else if (typeof motionPreference.addListener === 'function') {
+        motionPreference.addListener(onMotionPreferenceChange);
+      }
+      syncControls();
+    })();
+  </script>
+
+  <section class="section home-source-profile-section" id="doctor-profile">
+    <div class="container">
+      <div class="home-profile-layout">
+        <div class="home-profile-visual">
+          <figure class="home-profile-main-photo">
+            <img src="<?= e($homeBaseUrl . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp') ?>"
+                 alt="Dr. Ritu Aurora at Vision Plus Eye Centre" width="1024" height="1536" loading="eager" decoding="async">
+          </figure>
+          <figure class="home-profile-inset-photo">
+            <img src="<?= e($homeBaseUrl . '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp') ?>"
+                 alt="Dr. Ritu Aurora consulting with a patient" width="1536" height="1024" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="home-profile-content">
+          <h2 class="section-title"><?= e('Who is Dr. Ritu Aurora?') ?></h2>
+          <div class="home-profile-copy">
+            <?php foreach ($homeSection('Who is Dr. Ritu Aurora?') as $node): ?>
+              <?php if (($node['type'] ?? '') === 'paragraph'): ?>
+                <p><?= $homeVisibleText((string)($node['text'] ?? '')) ?></p>
+              <?php endif; ?>
+            <?php endforeach; ?>
+          </div>
+          <div class="home-profile-facts">
+            <?php foreach ($homeGlanceRows as $row): ?>
+              <div class="home-profile-fact">
+                <strong><?= e((string)($row[0] ?? '')) ?></strong>
+                <span><?= e((string)($row[1] ?? '')) ?></span>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <a class="home-profile-read-more" href="<?= e($homeBaseUrl . '/about-dr-ritu-aurora/') ?>">
+            <span>Read more</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -255,44 +435,79 @@ require dirname(__DIR__) . '/app/views/public-header.php';
     </div>
   </section>
 
-  <section class="section home-source-locations">
-    <div class="container">
-      <div class="center home-source-heading">
+  <section class="section home-source-locations" id="locations">
+    <div class="home-location-banner">
+      <div class="home-location-copy">
         <h2 class="section-title"><?= e('Where in Noida does she see patients?') ?></h2>
-        <p class="section-sub"><?= $homeVisibleText((string)($homeFind('Where in Noida does she see patients?', 'paragraph')['text'] ?? '')) ?></p>
+        <div class="home-location-content">
+          <p><?= e((string)($homeFind('Where in Noida does she see patients?', 'paragraph')['text'] ?? '')) ?></p>
+          <p><?= e((string)($homeFind('Where in Noida does she see patients?', 'paragraph', 1)['text'] ?? '')) ?></p>
+        </div>
+        <div class="home-location-links">
+          <?php foreach ($homeLocationItems as $item): ?>
+            <a class="home-location-link" href="<?= e($homeBaseUrl . $item['url']) ?>">
+              <span><?= e($item['title']) ?></span>
+              <span class="home-location-link-arrow" aria-hidden="true">→</span>
+            </a>
+          <?php endforeach; ?>
+        </div>
       </div>
-      <div class="home-location-grid">
-        <?php foreach ($homeLocationItems as $item): ?>
-          <a class="home-location-card" href="<?= e($homeBaseUrl . $item['url']) ?>">
-            <span><?= e($item['title']) ?></span>
-            <span class="home-topic-arrow" aria-hidden="true">→</span>
-          </a>
-        <?php endforeach; ?>
+      <div class="home-location-photo">
+        <img src="<?= e($homeBaseUrl . '/assets/images/slit-lamp-eye-examination-1793612074389.webp') ?>"
+             alt="Dr. Ritu Aurora examining a patient at the slit lamp"
+             width="1536" height="1024" loading="lazy" decoding="async">
       </div>
-      <?php $homeLocalContext = (string)($homeFind('Where in Noida does she see patients?', 'paragraph', 1)['text'] ?? ''); ?>
-      <?php if ($homeLocalContext !== ''): ?><p class="home-source-note"><?= $homeVisibleText($homeLocalContext) ?></p><?php endif; ?>
     </div>
   </section>
 
-  <section class="section soft home-source-consult">
-    <div class="container">
-      <div class="center home-source-heading">
-        <h2 class="section-title"><?= e('How does a consultation with Dr. Ritu Aurora work?') ?></h2>
-        <p class="section-sub"><?= e((string)($homeFind('How does a consultation with Dr. Ritu Aurora work?', 'paragraph')['text'] ?? '')) ?></p>
+  <section class="section soft home-source-consult" id="consultation">
+    <div class="container home-consult-layout">
+      <div class="home-consult-content">
+        <div class="home-consult-heading">
+          <h2 class="section-title"><?= e('How does a consultation with Dr. Ritu Aurora work?') ?></h2>
+          <p class="section-sub"><?= e((string)($homeFind('How does a consultation with Dr. Ritu Aurora work?', 'paragraph')['text'] ?? '')) ?></p>
+        </div>
+        <div class="home-consult-grid">
+          <?php foreach ($homeConsultationSteps as $index => $step): ?>
+            <article class="home-consult-card">
+              <div class="home-consult-card-topline">
+                <span class="home-consult-icon" aria-hidden="true">
+                  <?php if ($index === 0): ?>
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5h16v11H9l-5 3v-14Z"></path><path d="M8 9h8M8 13h5"></path></svg>
+                  <?php elseif ($index === 1): ?>
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  <?php elseif ($index === 2): ?>
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 15.5h6"></path></svg>
+                  <?php elseif ($index === 3): ?>
+                    <svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="12" r="2"></circle><circle cx="18" cy="6" r="2"></circle><circle cx="18" cy="18" r="2"></circle><path d="M8 12h4l4-5M12 12l4 5"></path></svg>
+                  <?php else: ?>
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M6 4h12v17H6zM9 4V2.5h6V4M9 9h6M9 13h6M9 17h3"></path></svg>
+                  <?php endif; ?>
+                </span>
+                <span class="home-consult-step-number" aria-hidden="true"><?= e(sprintf('%02d', (int)$index + 1)) ?></span>
+              </div>
+              <h3><?= e($step['title']) ?></h3>
+              <p><?= e($step['text']) ?></p>
+            </article>
+          <?php endforeach; ?>
+        </div>
+        <p class="home-source-note">
+          Want another view on advice you have already been given?
+          <a href="<?= e($homeBaseUrl . '/second-opinion-eye-surgery-noida/') ?>">See the second opinion page</a>.
+        </p>
       </div>
-      <div class="home-consult-grid">
-        <?php foreach ($homeConsultationSteps as $index => $step): ?>
-          <article class="home-consult-card">
-            <span class="home-consult-number"><?= e((string)($index + 1)) ?>.</span>
-            <h3><?= e($step['title']) ?></h3>
-            <p><?= e($step['text']) ?></p>
-          </article>
-        <?php endforeach; ?>
+      <div class="home-consult-visual">
+        <figure class="home-consult-photo-main">
+          <img src="<?= e($homeBaseUrl . '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp') ?>"
+               alt="Dr. Ritu Aurora consulting with a patient"
+               width="1536" height="1024" loading="lazy" decoding="async">
+        </figure>
+        <figure class="home-consult-photo-inset">
+          <img src="<?= e($homeBaseUrl . '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp') ?>"
+               alt="Dr. Ritu Aurora examining a child at a slit lamp"
+               width="1536" height="1024" loading="lazy" decoding="async">
+        </figure>
       </div>
-      <p class="home-source-note">
-        Want another view on advice you have already been given?
-        <a href="<?= e($homeBaseUrl . '/second-opinion-eye-surgery-noida/') ?>">See the second opinion page</a>.
-      </p>
     </div>
   </section>
 
@@ -304,9 +519,9 @@ require dirname(__DIR__) . '/app/views/public-header.php';
       <div class="home-training-layout">
         <figure class="home-training-video">
           <img
-            src="<?= e($homeBaseUrl . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp') ?>"
+            src="<?= e($homeBaseUrl . '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp') ?>"
             alt="Dr. Ritu Aurora at Vision Plus Eye Centre"
-            width="1024" height="1536" loading="lazy" decoding="async">
+            width="1536" height="1024" loading="lazy" decoding="async">
           <figcaption class="home-training-video-label">Video coming soon</figcaption>
         </figure>
         <?php if ($homeTrainingRows): ?>
@@ -338,16 +553,76 @@ require dirname(__DIR__) . '/app/views/public-header.php';
 
   <section class="section home-source-identity-section" id="name-clarification">
     <div class="container">
-      <article class="card home-source-identity">
-        <h2><?= e('Dr. Ritu Aurora or Dr. Ritu Arora?') ?></h2>
-        <p><?= $homeVisibleText($homeIdentityParagraph) ?></p>
-      </article>
+      <div class="home-name-feature-strip">
+        <div class="home-name-feature-meta"><span>Illustrative images</span></div>
+        <div class="home-name-feature-grid">
+          <?php foreach ($homeFeatureTreatments as $item): $image = $homeFeatureImages[$item['url']]; ?>
+            <article class="home-name-feature-card">
+              <div class="home-name-feature-copy">
+                <h3><?= e($item['title']) ?></h3>
+                <p><?= e($item['description']) ?></p>
+                <a class="home-name-feature-link" href="<?= e($homeBaseUrl . $item['url']) ?>">
+                  <span>Read more</span><span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="home-name-feature-image">
+                <img src="<?= e($homeBaseUrl . $image['src']) ?>" alt="<?= e($image['alt']) ?>" width="640" height="640" loading="lazy" decoding="async">
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
     </div>
   </section>
 
+  <?php if ($homeArticlePreviews): ?>
+    <section class="section home-source-articles" id="home-articles" aria-labelledby="home-articles-title">
+      <div class="container home-articles-container">
+        <div class="home-articles-heading">
+          <h2 class="section-title" id="home-articles-title"><?= e('Blog & patient guides') ?></h2>
+        </div>
+        <div class="home-articles-layout">
+          <?php $homeFeaturedArticle = $homeArticlePreviews[0]; ?>
+          <a class="home-article-feature" href="<?= e($homeBaseUrl . $homeFeaturedArticle['route']) ?>">
+            <span class="home-article-feature-image">
+              <img src="<?= e($homeBaseUrl . $homeFeaturedArticle['image']['src']) ?>"
+                   alt="<?= e($homeFeaturedArticle['image']['alt']) ?>"
+                   width="1536" height="1024" loading="lazy" decoding="async">
+            </span>
+            <span class="home-article-feature-copy">
+              <strong><?= e($homeFeaturedArticle['title']) ?></strong>
+              <?php if ($homeFeaturedArticle['intro'] !== ''): ?>
+                <span class="home-article-feature-intro"><?= e($homeFeaturedArticle['intro']) ?></span>
+              <?php endif; ?>
+              <span class="home-article-open" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <div class="home-article-list">
+            <?php foreach (array_slice($homeArticlePreviews, 1) as $article): ?>
+              <a class="home-article-row" href="<?= e($homeBaseUrl . $article['route']) ?>">
+                <span class="home-article-row-image">
+                  <img src="<?= e($homeBaseUrl . $article['image']['src']) ?>"
+                       alt="<?= e($article['image']['alt']) ?>"
+                       width="1536" height="1024" loading="lazy" decoding="async">
+                </span>
+                <span class="home-article-row-copy">
+                  <strong><?= e($article['title']) ?></strong>
+                  <span class="home-article-row-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <div class="home-articles-footer">
+          <a class="home-articles-all" href="<?= e($homeBaseUrl . '/patient-guides/') ?>">View all blogs <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  <?php endif; ?>
+
   <?php if ($homeFaqs): ?>
     <section class="section home-source-faq">
-      <div class="container" style="max-width:900px">
+      <div class="container">
         <div class="center home-source-heading">
           <h2 class="section-title"><?= e('Frequently asked questions') ?></h2>
         </div>
