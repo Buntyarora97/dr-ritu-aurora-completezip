@@ -14,3 +14,17 @@ mtime_ms = 1794260850021
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/80c73ef3-0a3e-4022-8da0-04020d3f5ef0/746e7f75-f4e1-450e-8962-9f5a1f60af27"
 storage_version_token = "1794260984162613"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "KWvNf8D881LEAe3QmK8BZ"
+uri = "file://generated-artifacts/Dr-Ritu-Aurora-Hostinger-Final.zip"
+type = "unspecified"
+title = "Final website ZIP — Hostinger"
+description = "Current website files, content-only database export and Hostinger setup guide. All 38 DOCX routes tested with an imported database. No passwords or appointment/enquiry data included."
+logical_id = "a7a778f9-e329-4e4c-92ab-acbcb3b3a70b"
+content_hash = "sha256:107e7f7df4ae09c7650ae89fe36fe5a023edf103c0e487aaa95ba6a68b654b7c"
+size = 2255701
+mtime_ms = 1794297563311
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:2429f656-3020-45bd-a079-5bc847540f36/a7a778f9-e329-4e4c-92ab-acbcb3b3a70b/e1811d17-b2ad-425a-93e9-9c9cc3ee59c0"
+storage_version_token = "1794297576491848"
+content_type = "application/octet-stream"

@@ -2,3 +2,4 @@
 - [Public website wording](public-copy-language.md) — keep internal SEO planning terms out of visitor-facing pages.
 - [Approved doctor-site content rules](approved-doctor-site-content.md) — follow workbook page targets, keep prices on Vision Plus, and require clinician sign-off.
 - [Photo framing](photo-framing.md) — keep doctor and clinic photos rectangular with cover cropping; avoid arched, device-like frames.
+- [Hosting exports](hosting-export.md) — keep shared-hosting route behavior aligned with the source-aware preview dispatcher.
