@@ -160,6 +160,10 @@
   object-position: 54% 38%;
 }
 
+.docx-page .docx-hero-image img[src*="professional-eye-clinic-examination-room"] {
+  object-position: center 10%;
+}
+
 .docx-page .docx-hero-image figcaption {
   padding: 10px 2px 0;
   color: #e5edf5;
