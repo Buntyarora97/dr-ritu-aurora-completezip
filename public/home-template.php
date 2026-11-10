@@ -65,11 +65,11 @@ $homeTreatmentImage = static function (string $text): array {
         'lazy eye' => ['src' => '/assets/images/paediatric-eye-examination-with-slit-lamp-1793612074388.webp', 'alt' => 'Paediatric eye examination at the clinic'],
         'glaucoma' => ['src' => '/assets/images/ophthalmologist-at-the-slit-lamp-workstation-1793612074387.webp', 'alt' => 'Ophthalmologist at a slit-lamp workstation'],
         'dry eye' => ['src' => '/assets/images/clinical-eye-examination-in-progress-1793612074379.webp', 'alt' => 'Clinical eye examination in progress'],
-        'refractive' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Ophthalmologist in the clinical examination room'],
-        'lasik' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Ophthalmologist in the clinical examination room'],
-        'icl' => ['src' => '/assets/images/optometrist-with-surgical-loupes-at-work-1793612074388.webp', 'alt' => 'Eye-care professional using clinical examination equipment'],
-        'chashma' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
-        'glasses' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
+        'refractive' => ['src' => '/assets/images/focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'alt' => 'Dr. Ritu Aurora using clinical eye-examination equipment', 'position' => 'center 18%'],
+        'lasik' => ['src' => '/assets/images/friendly-eye-doctor-in-modern-clinic-1793612074386.webp', 'alt' => 'Dr. Ritu Aurora at the eye clinic', 'position' => 'center 48%'],
+        'icl' => ['src' => '/assets/images/eye-clinic-consultation-with-document-1793612074385.webp', 'alt' => 'Dr. Ritu Aurora discussing eye care with a patient', 'position' => 'center 45%'],
+        'chashma' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
+        'glasses' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Dr. Ritu Aurora examining a patient at the slit lamp', 'position' => 'center 45%'],
         'myopia' => ['src' => '/assets/images/optometrist-portrait-in-clinical-office-1793612074387.webp', 'alt' => 'Optometrist in the clinical office'],
         'phaco' => ['src' => '/assets/images/slit-lamp-eye-examination-1793612074389.webp', 'alt' => 'Slit-lamp eye examination'],
         'complicated' => ['src' => '/assets/images/ophthalmologist-with-magnifying-loupe-1793612074387.webp', 'alt' => 'Ophthalmologist using magnifying examination equipment'],
@@ -226,7 +226,7 @@ require dirname(__DIR__) . '/app/views/public-header.php';
               <div class="home-topic-track">
                 <?php foreach ($items as $item): $photo = $homeTreatmentImage((string)$item['title']); ?>
                   <a class="home-topic-card" href="<?= e($homeBaseUrl . $item['url']) ?>">
-                    <img class="home-topic-image" src="<?= e($homeBaseUrl . $photo['src']) ?>" alt="<?= e($photo['alt']) ?>" loading="lazy" decoding="async">
+                  <img class="home-topic-image" src="<?= e($homeBaseUrl . $photo['src']) ?>" alt="<?= e($photo['alt']) ?>" style="object-position: <?= e($photo['position'] ?? 'center 50%') ?>" loading="lazy" decoding="async">
                     <div class="home-topic-copy">
                       <span><?= e($item['title']) ?>:</span>
                       <p><?= e($item['description']) ?></p>
