@@ -1087,7 +1087,7 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
 #training.home-source-training {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(62px, 8vw, 104px);
+  padding-block: clamp(48px, 6vw, 72px);
   background:
     radial-gradient(ellipse at 92% 12%, rgba(237,116,30,.075), transparent 23rem),
     linear-gradient(180deg, #f6f9fc 0%, #eef4f9 100%);
@@ -1100,7 +1100,7 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
   content: "";
 }
 #training .container { position: relative; z-index: 1; }
-#training .home-source-heading { margin-bottom: clamp(30px, 4.4vw, 48px); }
+#training .home-source-heading { margin-bottom: clamp(22px, 3vw, 30px); }
 #training .section-title {
   display: inline-block;
   position: relative;
@@ -1118,101 +1118,116 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
   background: #ed741e;
   content: "";
 }
-.home-training-timeline {
-  position: relative;
+#training .home-training-layout {
   display: grid;
-  gap: 15px;
-  max-width: 940px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.home-training-timeline::before {
-  position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: 112px;
-  width: 1px;
-  background: #c9d8e7;
-  content: "";
-}
-.home-training-entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr);
   align-items: stretch;
-  gap: 40px;
+  gap: clamp(20px, 3vw, 34px);
+  max-width: 1080px;
+  margin: 0 auto;
 }
-.home-training-year {
+#training .home-training-video {
   position: relative;
-  z-index: 1;
-  align-self: start;
-  padding-top: 25px;
-  color: #174783;
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.035em;
-  text-align: right;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  align-self: center;
+  margin: 0;
+  border: 1px solid #d3dfeb;
+  border-radius: 11px;
+  background: #dce6ef;
+  box-shadow: 0 12px 30px rgba(23,71,131,.11);
+  transition: box-shadow .2s ease, border-color .2s ease;
 }
-.home-training-year::after {
+#training .home-training-video::after {
   position: absolute;
-  top: 32px;
-  right: -28px;
-  width: 11px;
-  height: 11px;
-  border: 3px solid #f1f6fa;
-  border-radius: 50%;
-  background: #ed741e;
-  box-shadow: 0 0 0 1px #e5a16f;
+  inset: 48% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(15,39,65,.53));
   content: "";
-  transition: transform .2s ease, background-color .2s ease;
+  pointer-events: none;
 }
-.home-training-record {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(190px, .75fr);
-  align-items: center;
-  gap: 18px 26px;
-  min-height: 104px;
-  padding: 21px 27px;
-  border: 1px solid #d9e4ed;
-  border-left: 3px solid #ed741e;
-  border-radius: 9px;
-  background: rgba(255,254,250,.92);
-  box-shadow: 0 7px 22px rgba(23,71,131,.055);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+#training .home-training-video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
 }
-.home-training-entry:hover .home-training-record {
-  transform: translateY(-2px);
-  border-color: #b8cbdc;
-  border-left-color: #ed741e;
-  box-shadow: 0 13px 28px rgba(23,71,131,.095);
+#training .home-training-video:hover {
+  border-color: #b9cbdc;
+  box-shadow: 0 15px 32px rgba(23,71,131,.14);
 }
-.home-training-entry:hover .home-training-year::after {
-  transform: scale(1.16);
-  background-color: #174783;
-}
-.home-training-detail {
-  display: grid;
-  gap: 6px;
-  align-content: center;
-}
-.home-training-label {
-  color: #a9511c;
-  font-size: .67rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.home-training-value {
-  color: #263f59;
-  font-size: .99rem;
+#training .home-training-video-label {
+  position: absolute;
+  z-index: 1;
+  right: 13px;
+  bottom: 13px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 4px;
+  background: rgba(20,52,89,.86);
+  color: #fffefa;
+  font-size: .7rem;
   font-weight: 700;
-  line-height: 1.55;
+  letter-spacing: .025em;
 }
-.home-training-link { margin-top: 22px; }
+#training .home-training-table-wrap {
+  overflow: hidden;
+  align-self: center;
+  border: 1px solid #d2deea;
+  border-radius: 10px;
+  background: #fffefa;
+  box-shadow: 0 8px 24px rgba(23,71,131,.065);
+}
+#training .home-training-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+#training .home-training-table th,
+#training .home-training-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #e1e8ef;
+  vertical-align: top;
+  line-height: 1.45;
+}
+#training .home-training-table th {
+  background: #eaf1f7;
+  color: #173e68;
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+#training .home-training-table td {
+  color: #334a61;
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+#training .home-training-table tbody tr:nth-child(even) { background: #f8fafc; }
+#training .home-training-table tbody tr:last-child td { border-bottom: 0; }
+#training .home-training-table th:first-child,
+#training .home-training-table td:first-child {
+  width: 21%;
+  color: #174783;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+#training .home-training-table th:nth-child(2),
+#training .home-training-table td:nth-child(2) { width: 32%; }
+#training .home-training-table tbody tr {
+  transition: background-color .18s ease;
+}
+#training .home-training-table tbody tr:hover { background: #fff4ea; }
+@media (max-width: 860px) {
+  #training .home-training-layout {
+    grid-template-columns: minmax(220px, .82fr) minmax(0, 1.18fr);
+    gap: 18px;
+  }
+  #training .home-training-table th,
+  #training .home-training-table td { padding: 10px 9px; }
+  #training .home-training-table td { font-size: .76rem; }
+}
 .home-source-community-card {
   max-width: 1000px;
   margin-inline: auto;
@@ -1272,40 +1287,20 @@ body:not(:has(.vp-home)) .not-found-page .container > div { gap: 12px !important
 }
 
 @media (max-width: 640px) {
-  #training.home-source-training { padding-block: 54px 62px; }
-  #training .home-source-heading { margin-bottom: 29px; }
-  .home-training-timeline { gap: 12px; }
-  .home-training-timeline::before { top: 25px; bottom: 25px; left: 76px; }
-  .home-training-entry {
-    grid-template-columns: 62px minmax(0, 1fr);
-    gap: 14px;
-  }
-  .home-training-year {
-    padding-top: 19px;
-    font-size: .72rem;
-    letter-spacing: -.02em;
-    text-align: right;
-    line-height: 1.4;
-  }
-  .home-training-year::after {
-    top: 23px;
-    right: -20px;
-    width: 10px;
-    height: 10px;
-  }
-  .home-training-record {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 13px;
-    min-height: 0;
-    padding: 18px 17px;
-  }
-  .home-training-detail + .home-training-detail {
-    padding-top: 12px;
-    border-top: 1px solid #e9eef3;
-  }
-  .home-training-value { font-size: .92rem; }
+  #training.home-source-training { padding-block: 48px 54px; }
+  #training .home-source-heading { margin-bottom: 24px; }
+  #training .home-training-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #training .home-training-video { width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 16 / 10; }
+  #training .home-training-table-wrap { overflow: hidden; }
+  #training .home-training-table { min-width: 0; }
+  #training .home-training-table th,
+  #training .home-training-table td { padding: 9px 7px; }
+  #training .home-training-table th { font-size: .68rem; }
+  #training .home-training-table td { font-size: .72rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #training .home-training-record,
-  #training .home-training-year::after { transition: none; }
+  #training .home-training-video,
+  #training .home-training-table tbody tr,
+  #training .home-training-table th,
+  #training .home-training-table td { transition: none; }
 }

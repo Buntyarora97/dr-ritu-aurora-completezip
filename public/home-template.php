@@ -301,31 +301,29 @@ require dirname(__DIR__) . '/app/views/public-header.php';
       <div class="center home-source-heading">
         <h2 class="section-title"><?= e('Where did she train?') ?></h2>
       </div>
-      <?php
-        $homeTrainingHeaders = array_values($homeTrainingRows[0] ?? []);
-        $homeTrainingEntries = array_slice($homeTrainingRows, 1);
-      ?>
-      <?php if ($homeTrainingEntries): ?>
-        <ol class="home-training-timeline">
-          <?php foreach ($homeTrainingEntries as $row): $row = array_values($row); ?>
-            <li class="home-training-entry">
-              <div class="home-training-year"><?= e((string)($row[0] ?? '')) ?></div>
-              <article class="home-training-record">
-                <?php foreach (array_slice($row, 1, null, true) as $column => $cell): ?>
-                  <?php if ((string)$cell !== ''): ?>
-                    <div class="home-training-detail">
-                      <?php if (isset($homeTrainingHeaders[$column])): ?>
-                        <span class="home-training-label"><?= e((string)$homeTrainingHeaders[$column]) ?></span>
-                      <?php endif; ?>
-                      <span class="home-training-value"><?= e((string)$cell) ?></span>
-                    </div>
-                  <?php endif; ?>
+      <div class="home-training-layout">
+        <figure class="home-training-video">
+          <img
+            src="<?= e($homeBaseUrl . '/assets/images/portrait-of-a-south-asian-female-doctor-1793612074389.webp') ?>"
+            alt="Dr. Ritu Aurora at Vision Plus Eye Centre"
+            width="1024" height="1536" loading="lazy" decoding="async">
+          <figcaption class="home-training-video-label">Video coming soon</figcaption>
+        </figure>
+        <?php if ($homeTrainingRows): ?>
+          <div class="home-training-table-wrap">
+            <table class="home-training-table">
+              <thead>
+                <tr><?php foreach (($homeTrainingRows[0] ?? []) as $cell): ?><th scope="col"><?= e((string)$cell) ?></th><?php endforeach; ?></tr>
+              </thead>
+              <tbody>
+                <?php foreach (array_slice($homeTrainingRows, 1) as $row): ?>
+                  <tr><?php foreach ($row as $cell): ?><td><?= e((string)$cell) ?></td><?php endforeach; ?></tr>
                 <?php endforeach; ?>
-              </article>
-            </li>
-          <?php endforeach; ?>
-        </ol>
-      <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+      </div>
     </div>
   </section>
 
