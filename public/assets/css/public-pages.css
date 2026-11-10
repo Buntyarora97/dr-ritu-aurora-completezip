@@ -2562,3 +2562,269 @@ html:has(#training:target) { scroll-behavior: auto; }
   #training .home-training-video:hover img,
   #training .home-training-table tbody tr:hover { transform: none; }
 }
+
+/* Home source hero — premium editorial introduction for Dr. Ritu Aurora. */
+.vp-home.home-from-source .home-source-hero {
+  --home-hero-ink: #183b62;
+  --home-hero-muted: #536a7f;
+  --home-hero-orange: #b84b0a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 79% 45%, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 43%),
+    linear-gradient(108deg, #f8f5ed 0%, #f8f7f1 48%, #f4f5f1 100%);
+}
+.vp-home.home-from-source .home-source-hero::before { display: none; }
+.vp-home.home-from-source .home-source-hero::after {
+  z-index: 1;
+  width: min(31vw, 430px);
+  height: 2px;
+  background: linear-gradient(90deg, #ed741e 0%, rgba(237,116,30,.3) 62%, transparent 100%);
+  opacity: .9;
+}
+.vp-home.home-from-source .home-source-hero .hero-grid {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(42px, 6.2vw, 96px);
+  min-height: min(720px, calc(100svh - 154px));
+  padding-top: clamp(52px, 6.2vw, 84px);
+  padding-bottom: clamp(58px, 6.5vw, 88px);
+}
+.vp-home.home-from-source .home-source-hero .hero-copy {
+  min-width: 0;
+  max-width: 760px;
+  padding-block: 12px;
+  animation: home-source-hero-rise .72s cubic-bezier(.2,.72,.22,1) both;
+}
+.vp-home.home-from-source .home-source-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(17px, 2vw, 25px);
+  color: var(--home-hero-orange);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+.vp-home.home-from-source .home-source-hero .eyebrow::before {
+  width: 29px;
+  height: 2px;
+  margin: 0;
+  background: #ed741e;
+}
+.vp-home.home-from-source .home-source-hero h1 {
+  max-width: 790px;
+  margin: 0;
+  color: var(--home-hero-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.7vw, 5.05rem);
+  font-weight: 600;
+  letter-spacing: -.052em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.vp-home.home-from-source .home-source-hero p.lead {
+  max-width: 600px;
+  margin: clamp(20px, 2.4vw, 31px) 0 0;
+  color: var(--home-hero-muted);
+  font-size: clamp(1rem, 1.24vw, 1.12rem);
+  line-height: 1.85;
+}
+.vp-home.home-from-source .home-source-hero .hero-actions {
+  margin-top: clamp(25px, 3vw, 37px);
+}
+.vp-home.home-from-source .home-source-hero .hero-actions .btn-primary {
+  min-height: 54px;
+  padding: 14px 25px;
+  border: 1px solid rgba(16,55,98,.12);
+  border-radius: 5px;
+  background: #174783;
+  box-shadow: 0 9px 22px rgba(23,71,131,.17);
+  font-size: .91rem;
+  letter-spacing: .015em;
+  transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease;
+}
+.vp-home.home-from-source .home-source-hero .hero-actions .btn-primary:hover {
+  transform: translateY(-2px);
+  background: #123969;
+  box-shadow: 0 13px 27px rgba(23,71,131,.22);
+}
+.vp-home.home-from-source .home-source-hero .home-source-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin-top: 17px;
+  color: #718092;
+  font-size: .83rem;
+  line-height: 1.6;
+}
+.vp-home.home-from-source .home-source-hero .home-source-contact a {
+  color: #294d72;
+  font-weight: 700;
+  text-decoration-color: rgba(41,77,114,.34);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.vp-home.home-from-source .home-source-hero .home-source-contact a:hover {
+  color: var(--home-hero-orange);
+  text-decoration-color: currentColor;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 590px;
+  min-width: 0;
+  animation: home-source-hero-rise .86s .08s cubic-bezier(.2,.72,.22,1) both;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 720 / 760;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(23,71,131,.18);
+  border-radius: 3px;
+  background: #e9edf0;
+  box-shadow: 0 28px 64px rgba(22,55,93,.17), 0 5px 14px rgba(22,55,93,.07);
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .badge {
+  left: clamp(12px, 2.15vw, 29px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  max-width: calc(100% - 24px);
+  padding: 13px 18px 13px 14px;
+  border: 1px solid rgba(23,71,131,.11);
+  border-left: 3px solid #ed741e;
+  border-radius: 4px;
+  background: rgba(255,254,250,.97);
+  box-shadow: 0 12px 32px rgba(18,57,105,.15);
+  backdrop-filter: blur(8px);
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo:hover .badge {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(18,57,105,.18);
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .badge .ic {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(23,71,131,.08);
+  border-radius: 3px;
+  background: #edf3f8;
+  color: #174783;
+  font-size: .86rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .badge strong {
+  color: #183b62;
+  font-size: .81rem;
+  line-height: 1.35;
+}
+.vp-home.home-from-source .home-source-hero .hero-photo .badge > span:last-child > span {
+  display: block;
+  color: #64758a;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+@keyframes home-source-hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .vp-home.home-from-source .home-source-hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 35px;
+    padding-top: clamp(42px, 9vw, 62px);
+    padding-bottom: 53px;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-copy {
+    max-width: 680px;
+    padding-block: 0;
+  }
+  .vp-home.home-from-source .home-source-hero h1 {
+    max-width: 640px;
+    font-size: clamp(2.35rem, 8.6vw, 3.7rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+  }
+  .vp-home.home-from-source .home-source-hero p.lead {
+    margin-top: 18px;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-actions { margin-top: 23px; }
+  .vp-home.home-from-source .home-source-hero .hero-photo {
+    justify-self: center;
+    width: min(100%, 510px);
+  }
+}
+@media (max-width: 680px) {
+  .vp-home.home-from-source .home-source-hero .hero-grid {
+    grid-template-areas: "eyebrow" "title" "image" "lead" "actions" "contact";
+    row-gap: 20px;
+  }
+  .vp-home.home-from-source .home-source-hero .home-source-contact {
+    grid-area: contact;
+    margin-top: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-actions { margin-top: 0; }
+}
+@media (max-width: 420px) {
+  .vp-home.home-from-source .home-source-hero .hero-grid {
+    gap: 29px;
+    padding-top: 37px;
+    padding-bottom: 43px;
+  }
+  .vp-home.home-from-source .home-source-hero .eyebrow {
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: .64rem;
+    letter-spacing: .12em;
+  }
+  .vp-home.home-from-source .home-source-hero .eyebrow::before { width: 21px; }
+  .vp-home.home-from-source .home-source-hero h1 {
+    font-size: clamp(2.1rem, 9.7vw, 2.5rem);
+    letter-spacing: -.043em;
+  }
+  .vp-home.home-from-source .home-source-hero .home-source-contact {
+    gap: 4px 8px;
+    font-size: .78rem;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-photo .badge {
+    left: 10px;
+    bottom: 11px;
+    gap: 8px;
+    padding: 9px 12px 9px 10px;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-photo .badge .ic {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+  .vp-home.home-from-source .home-source-hero .hero-photo .badge strong { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-home.home-from-source .home-source-hero .hero-copy,
+  .vp-home.home-from-source .home-source-hero .hero-photo {
+    animation: none;
+  }
+}
