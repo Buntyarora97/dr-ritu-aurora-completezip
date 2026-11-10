@@ -20,7 +20,7 @@ $contribs = db()->query("SELECT * FROM doctor_contributions WHERE status='publis
   </div>
 </section>
 <section class="section" id="profile">
-  <div class="container split">
+  <div class="container split about-profile-layout">
     <div>
       <div class="about-photo">
         <img src="<?= APP_URL ?>/assets/images/professional-eye-clinic-examination-room-1793612074389.webp"
