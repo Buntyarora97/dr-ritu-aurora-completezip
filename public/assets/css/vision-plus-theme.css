@@ -900,6 +900,9 @@ button, input, select, textarea { font: inherit; }
   max-width: 520px;
   justify-self: end;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .vp-home .hero-photo .frame {
   position: relative;
@@ -916,17 +919,17 @@ button, input, select, textarea { font: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 38%;
+  object-position: 53% 36%;
   border-radius: inherit;
 }
 .vp-home .hero-photo .badge {
-  position: absolute;
-  left: -34px;
-  bottom: 24px;
+  position: static;
+  left: auto;
+  bottom: auto;
   display: flex;
   width: max-content;
   max-width: calc(100% + 10px);
-  margin: 0;
+  margin: 14px 0 0;
   padding: 13px 17px;
   border: 1px solid rgba(217,227,238,.95);
   border-left: 3px solid var(--gold);
@@ -1117,7 +1120,7 @@ button, input, select, textarea { font: inherit; }
   .vp-home .card, .vp-home .loc-card { padding: 23px; }
   .vp-home .split { grid-template-columns: 1fr; gap: 34px; }
   .vp-home .split > div:first-child { order: 0; }
-  .vp-home .about-photo { max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 3; }
+  .vp-home .about-photo { max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 5; }
   .vp-home .timeline { padding: 23px 20px 1px 39px; }
   .vp-home .band { padding: 36px 21px; }
 }
