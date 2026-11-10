@@ -402,6 +402,11 @@ require dirname(__DIR__) . '/app/views/public-header.php';
               <div class="home-topic-controls" aria-label="<?= e($groupTitle) ?> carousel controls">
                 <button class="home-topic-control" type="button" data-carousel-prev aria-label="Previous topics">‹</button>
                 <button class="home-topic-control" type="button" data-carousel-next aria-label="Next topics">›</button>
+                <button class="home-topic-control home-topic-toggle" type="button" data-carousel-toggle aria-pressed="false" aria-label="Pause automatic movement">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-carousel-pause-icon><path d="M7 4v12M13 4v12"></path></svg>
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-carousel-play-icon hidden><path d="m7 4 9 6-9 6z"></path></svg>
+                  <span data-carousel-toggle-label>Pause</span>
+                </button>
               </div>
             </div>
             <div class="home-topic-carousel" data-home-carousel role="region" aria-roledescription="carousel" aria-label="<?= e($groupTitle) ?> topics" tabindex="0">
