@@ -6,6 +6,8 @@ $profilePageKey = 'gallery';
 require_once dirname(__DIR__) . '/app/views/public-header.php';
 $images = published('galleries');
 $providedImages = [
+    ['file' => 'friendly-eye-doctor-in-modern-clinic-1793612074386.webp', 'width' => 1536, 'height' => 1024, 'alt' => 'Dr. Ritu Aurora at Vision Plus Eye Centre', 'title' => 'Dr. Ritu Aurora', 'caption' => 'Dr. Ritu Aurora at the clinic.'],
+    ['file' => 'portrait-of-a-south-asian-female-doctor-1793612074389.webp', 'width' => 1024, 'height' => 1536, 'alt' => 'Portrait of Dr. Ritu Aurora at the clinic', 'title' => 'Doctor Portrait', 'caption' => 'Dr. Ritu Aurora at Vision Plus Eye Centre.'],
     ['file' => 'eye-clinic-consultation-with-document-1793612074385.webp', 'width' => 1536, 'height' => 1024, 'alt' => 'Dr. Ritu Aurora speaking with a patient during an eye-care consultation', 'title' => 'Patient Consultation', 'caption' => 'A one-to-one conversation about eye-care questions and next steps.'],
     ['file' => 'clinical-eye-examination-in-progress-1793612074379.webp', 'width' => 1024, 'height' => 1536, 'alt' => 'Eye examination taking place at Vision Plus Eye Centre', 'title' => 'Clinical Eye Examination', 'caption' => 'An examination in progress in the clinic.'],
     ['file' => 'focused-ophthalmologist-in-clinical-exam-room-1793612074386.webp', 'width' => 1024, 'height' => 1536, 'alt' => 'Dr. Ritu Aurora using examination equipment in the clinic', 'title' => 'Eye Examination', 'caption' => 'Clinical assessment with ophthalmic examination equipment.'],
