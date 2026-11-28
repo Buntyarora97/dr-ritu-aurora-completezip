@@ -297,7 +297,7 @@ foreach ($docxNodes as $index => $node) {
           <?php if (!$isDocxLegalPage): ?>
             <div class="docx-hero-actions">
               <a class="btn btn-primary" href="<?= e(visionplus_booking_url('docx-page')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="docx-page">Book at Vision Plus <span aria-hidden="true">↗</span></a>
-              <a class="docx-call-link" href="tel:+918800313134">Call +91 88003 13134</a>
+              <a class="docx-call-link" href="tel:+919717417417">Call +91 97174 17417</a>
             </div>
           <?php endif; ?>
           <div class="docx-meta-line">
