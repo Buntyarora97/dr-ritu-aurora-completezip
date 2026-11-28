@@ -96,7 +96,7 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
       </section>
     </div>
     <div class="footer-bottom">
-      <span>© <?= date('Y') ?> Dr. Ritu Aurora · Vision Plus Eye Centre, Noida. All rights reserved.</span>
+      <span>© <?= date('Y') ?> Dr. Ritu Aurora · Vision Plus Eye Centre, Noida. All rights reserved. · Developed by <a href="https://digitaldots.in/" target="_blank" rel="noopener noreferrer">Digital Dots</a></span>
       <nav class="footer-legal-links" aria-label="Legal information">
         <?php foreach ($footerLegalLinks as $n): $navExternal=str_starts_with((string)$n['url'],'https://'); $navHref=$navExternal?(string)$n['url']:APP_URL.(string)$n['url']; ?>
           <a href="<?= e($navHref) ?>"<?= $navExternal?' target="_blank" rel="noopener noreferrer"':'' ?>><?= e($n['label']) ?></a>
@@ -106,8 +106,7 @@ $siteEmail = (string)($locs[0]['email'] ?? '');
   </div>
 </footer>
 <div class="action-bar">
-  <a class="call" href="tel:<?= e($telPhone) ?>">Call</a>
-  <a href="https://wa.me/918800313134" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="call" href="tel:<?= e($telPhone) ?>" data-track="mobile-call">Call <?= e($sitePhone) ?></a>
   <a class="appt" href="<?= e(visionplus_booking_url('mobile-bar')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="mobile-bar">Book</a>
 </div>
 <script src="<?= APP_URL ?>/assets/js/header-navigation.js" defer></script>
