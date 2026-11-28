@@ -425,7 +425,7 @@ echo jsonld([
       '@id' => $clinicId,
       'name' => 'Vision Plus Eye Centre',
       'url' => 'https://visionplus.net.in/',
-      'telephone' => '+91-8800313134',
+      'telephone' => '+91 97174 17417',
       'email' => 'wecare@visionplus.net.in',
       'address' => $clinicAddresses,
     ],
