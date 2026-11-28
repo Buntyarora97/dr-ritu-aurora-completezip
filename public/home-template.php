@@ -204,14 +204,9 @@ $homeVisibleText = static function (string $text): string {
 $homeContactLine = static function (string $text) use ($homeBaseUrl): string {
     $text = preg_replace('~\s*\(tel:\+?[0-9]+\)~i', '', $text) ?? $text;
     $text = e($text);
-    $text = str_replace(
-        '+91 8800313134',
-        '<a href="tel:+918800313134">+91 8800313134</a>',
-        $text
-    );
-    $text = str_replace(
-        '+91 9717417417',
-        '<a href="tel:+919717417417">+91 9717417417</a>',
+$text = str_replace(
+        '+91 97174 17417',
+        '<a href="tel:+919717417417">+91 97174 17417</a>',
         $text
     );
     $text = str_replace(
@@ -239,7 +234,7 @@ require dirname(__DIR__) . '/app/views/public-header.php';
         <div class="hero-actions">
           <a class="btn btn-primary" href="<?= e(visionplus_booking_url('home')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="home">Book a consultation</a>
         </div>
-        <p class="home-source-contact"><a href="https://wa.me/918800313134" target="_blank" rel="noopener noreferrer">Call or WhatsApp +91 8800313134</a> | <a href="<?= e($homeBaseUrl . '/contact-dr-ritu-aurora-noida/') ?>">Contact page</a></p>
+        <p class="home-source-contact"><a href="tel:+919717417417">Call +91 97174 17417</a> | <a href="<?= e($homeBaseUrl . '/contact-dr-ritu-aurora-noida/') ?>">Contact page</a></p>
       </div>
       <div class="hero-photo">
         <div class="frame">
@@ -656,7 +651,7 @@ require dirname(__DIR__) . '/app/views/public-header.php';
         </div>
         <div class="home-booking-actions">
           <a class="btn btn-gold" href="<?= e(visionplus_booking_url('home-bottom')) ?>" target="_blank" rel="noopener noreferrer" data-track-event="booking_start" data-track-source="home-bottom">Book a consultation</a>
-          <a class="btn btn-outline" href="tel:+918800313134">Call or WhatsApp +91 8800313134</a>
+          <a class="btn btn-outline" href="tel:+919717417417">Call +91 97174 17417</a>
         </div>
       </div>
       <?php if ($homeReviewLine !== ''): ?><p class="home-review-line"><?= e($homeReviewLine) ?></p><?php endif; ?>
